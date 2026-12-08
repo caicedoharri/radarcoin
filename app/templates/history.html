@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_labels.html' import mode_badge, report_status, time_utc %}
+{% block title %}Historial · MEME RADAR AI{% endblock %}
+{% block content %}
+<section class="page-heading history-heading" aria-labelledby="page-title">
+  <div>
+    <h1 id="page-title">Historial</h1>
+    <p class="intro">Informes guardados en este equipo.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('main.index') }}">Nueva consulta <span aria-hidden="true">↗</span></a>
+</section>
+
+{% if reports %}
+  <section class="panel section-panel" aria-label="Consultas guardadas">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de consultas guardadas">
+      <table class="history-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Modo</th><th scope="col">Resultado</th><th scope="col">Fecha del informe</th><th scope="col">Informe</th></tr></thead>
+        <tbody>
+        {% for item in reports %}
+          <tr>
+            <th scope="row">
+              {% if item.name or item.symbol %}<span class="history-token">{{ item.name or item.symbol }}{% if item.name and item.symbol %} <span class="fine-print">({{ item.symbol }})</span>{% endif %}</span>{% endif %}
+              <code class="breakable history-address">{{ item.mint }}</code>
+            </th>
+            <td>{{ mode_badge(item.mode) }}</td>
+            <td>{{ report_status(item.status) }}</td>
+            <td class="nowrap">{{ time_utc(item.created_at) }}</td>
+            <td><a class="inline-link nowrap" href="{{ url_for('main.report', report_id=item.id) }}" aria-label="Abrir informe de {{ item.name or item.symbol or item.mint }}">Abrir <span aria-hidden="true">→</span></a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% else %}
+  <section class="panel empty-state">
+    <h2>{% if page|default(1) > 1 %}No hay informes en esta página{% else %}Todavía no hay informes{% endif %}</h2>
+    <p>{% if page|default(1) > 1 %}Puedes volver a la primera página del historial.{% else %}Realiza una consulta o abre una demo para guardar tu primer informe.{% endif %}</p>
+    {% if page|default(1) > 1 %}<a class="button secondary" href="{{ url_for('main.history') }}">Primera página</a>{% endif %}
+  </section>
+{% endif %}
+
+{% if page|default(1) > 1 or has_next %}
+  <nav class="pagination" aria-label="Páginas del historial">
+    {% if page > 1 %}<a class="button secondary" href="{{ url_for('main.history', pagina=page-1) }}">Anterior</a>{% endif %}
+    <span>Página {{ page }}</span>
+    {% if has_next %}<a class="button secondary" href="{{ url_for('main.history', pagina=page+1) }}">Siguiente</a>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

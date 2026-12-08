@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-28T01:13:08Z",
+  "rpc_principal": "public-solana-mainnet.rpcnode.dev",
+  "rpc_independiente": "solana-rpc.publicnode.com",
+  "mints_consultadas": 100,
+  "informes_guardados": 100,
+  "estado_http": {
+    "303": 100
+  },
+  "programas": {
+    "SPL Token": 85,
+    "Token-2022": 15
+  },
+  "programas_coinciden_con_muestra": 100,
+  "suministros_disponibles": 100,
+  "nombres_verificados": 97,
+  "autoridades_disponibles": 100,
+  "concentraciones_disponibles": 0,
+  "errores_cuentas": {
+    "unsupported_public_rpc": 100
+  },
+  "contrastes_intentados": 20,
+  "contrastes_con_datos": 20,
+  "campos_comparados": 143,
+  "campos_coincidentes": 143,
+  "contrastes_con_diferencias": 0,
+  "errores_contraste": {},
+  "latencia_p50_ms": 1625,
+  "latencia_p95_ms": 1688,
+  "sqlite_local": "qa-mainnet-20261128T011032Z.sqlite3"
+}

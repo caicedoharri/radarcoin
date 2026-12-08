@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-28T01:12:04Z",
+  "rpc": "public-solana-mainnet.rpcnode.dev",
+  "escenarios": [
+    {
+      "caso": "Demo",
+      "mint": "DEMO-FICTICIA",
+      "modo": "demo",
+      "utc_informe": "2026-11-28T01:12:04Z",
+      "programa": "SPL Token",
+      "estado": "Alertas detectadas",
+      "metadatos": "demo",
+      "suministro": "demo",
+      "concentracion": "demo",
+      "json_http": 200,
+      "csv_http": 200,
+      "filas_csv": 18,
+      "id_informe_temporal": "ee8385d6-81e8-4268-b04b-fc7d8422a9c3",
+      "slot_mint": null
+    },
+    {
+      "caso": "BONK",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "modo": "real",
+      "utc_informe": "2026-11-28T01:12:06Z",
+      "programa": "SPL Token",
+      "estado": "Información insuficiente",
+      "metadatos": "verificado",
+      "suministro": "verificado",
+      "concentracion": "no disponible",
+      "json_http": 200,
+      "csv_http": 200,
+      "filas_csv": 22,
+      "id_informe_temporal": "94e8a4ff-691b-415d-a140-11baeb3d0d79",
+      "slot_mint": 474763555
+    },
+    {
+      "caso": "USDG",
+      "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "modo": "real",
+      "utc_informe": "2026-11-28T01:12:07Z",
+      "programa": "Token-2022",
+      "estado": "Alertas detectadas",
+      "metadatos": "verificado",
+      "suministro": "verificado",
+      "concentracion": "no disponible",
+      "json_http": 200,
+      "csv_http": 200,
+      "filas_csv": 22,
+      "id_informe_temporal": "e27a2925-3b0a-4e7e-93f3-d41a0f649470",
+      "slot_mint": 474763564
+    }
+  ],
+  "mint_invalida_http": 422,
+  "persistencia_verificada_al_reabrir": true
+}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Analizar billeteras · MEME RADAR AI{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <h1>Analizar billeteras</h1>
+    <p class="intro">Consulta el saldo de SOL y los tokens de varias direcciones públicas de Solana.</p>
+  </div>
+</header>
+
+<section class="panel analyze-panel section-panel" aria-labelledby="wallet-query-title">
+  <h2 id="wallet-query-title">Direcciones públicas</h2>
+  <form method="post" action="{{ url_for('main.wallets') }}">
+    <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+    <label for="addresses">Billeteras de Solana</label>
+    <textarea class="wallet-addresses" name="addresses" id="addresses" rows="5" maxlength="1024" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="wallet-hint{% if error %} wallet-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}>{{ addresses }}</textarea>
+    {% if error %}<p class="form-error" id="wallet-error" role="alert">{{ error }}</p>{% endif %}
+    <p class="field-hint" id="wallet-hint">Hasta {{ max_wallets }} direcciones, separadas por líneas, comas o espacios. Usa únicamente direcciones públicas.</p>
+    <button class="button primary" type="submit">Analizar billeteras</button>
+  </form>
+</section>
+
+{% for wallet in results %}
+<section class="panel section-panel wallet-result" aria-labelledby="wallet-title-{{ loop.index }}">
+  <div class="section-heading">
+    <h2 id="wallet-title-{{ loop.index }}">Billetera {{ loop.index }}</h2>
+    <span class="badge {{ 'good' if wallet.status == 'verificado' else 'warning' }}">{{ wallet.status|capitalize }}</span>
+  </div>
+  <p class="address-line"><code>{{ wallet.address }}</code></p>
+  <p>
+    Saldo nativo · {% if wallet.sol.amount is not none %}<strong>{{ wallet.sol.amount }} SOL</strong>{% else %}<strong>No disponible</strong>{% endif %}
+    {% if wallet.sol.observed_at %}<span class="muted"> · <time datetime="{{ wallet.sol.observed_at }}">{{ wallet.sol.observed_at }}</time></span>{% endif %}
+    {% if wallet.sol.error %}<br><span class="muted">{{ wallet.sol.error }}</span>{% endif %}
+  </p>
+  {% for program in wallet.token_programs %}
+  <div class="wallet-program">
+    <h3>{{ program.program }}</h3>
+    <p class="fine-print">
+      {{ program.status|capitalize }}{% if program.observed_at %} · <time datetime="{{ program.observed_at }}">{{ program.observed_at }}</time>{% endif %}
+      {% if program.error %}<br>{{ program.error }}{% endif %}
+      {% if program.rows_rejected %}<br>Registros omitidos por datos inválidos · {{ program.rows_rejected }}{% endif %}
+    </p>
+    {% if program.tokens %}
+    <div class="table-wrap" role="region" aria-label="Saldos de {{ program.program }} de {{ wallet.address }}" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Mint del token</th><th scope="col">Saldo</th><th scope="col">Cuentas</th></tr></thead>
+        <tbody>
+          {% for token in program.tokens %}
+          <tr><td class="breakable"><code>{{ token.mint }}</code></td><td>{{ token.amount }}</td><td>{{ token.accounts }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% elif program.status == 'verificado' %}
+    <p class="muted">Sin cuentas de tokens en este programa.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

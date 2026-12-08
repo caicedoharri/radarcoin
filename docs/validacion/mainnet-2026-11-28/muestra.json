@@ -1,0 +1,1726 @@
+{
+  "date_utc": "2026-11-28T01:08:43.051018+00:00",
+  "seed": "meme-radar-mvp-qa-v1",
+  "references": [
+    "https://github.com/raydium-io/raydium-docs-v1/blob/main/sdk-api/rest-api.mdx",
+    "https://github.com/raydium-io/raydium-docs-v1/blob/main/api-reference/api-v3/overview.mdx",
+    "https://github.com/raydium-io/raydium-sdk-V2/blob/master/src/api/type.ts",
+    "https://github.com/raydium-io/raydium-docs-v1/blob/main/api-reference/openapi/launch-mint-v1.yaml",
+    "https://solana.com/docs/rpc/http/getmultipleaccounts"
+  ],
+  "observed_sources": {
+    "catalogo_raydium": {
+      "url": "https://api-v3.raydium.io/mint/list",
+      "estado": "consultado",
+      "filas": 231
+    },
+    "pools_actividad_raydium": {
+      "url": "https://api-v3.raydium.io/pools/info/list?poolType=all&poolSortField=volume24h&sortType=desc&pageSize=400&page=1",
+      "estado": "consultado",
+      "filas": 400
+    },
+    "pools_liquidez_raydium": {
+      "url": "https://api-v3.raydium.io/pools/info/list?poolType=all&poolSortField=liquidity&sortType=desc&pageSize=400&page=1",
+      "estado": "consultado",
+      "filas": 400
+    },
+    "pools_liquidez_baja_raydium": {
+      "url": "https://api-v3.raydium.io/pools/info/list?poolType=all&poolSortField=liquidity&sortType=asc&pageSize=400&page=1",
+      "estado": "consultado",
+      "filas": 400
+    },
+    "fecha_launchlab": {
+      "url": "https://launch-mint-v1.raydium.io/get/list?sort=new",
+      "estado": "consultado",
+      "filas": 100
+    }
+  },
+  "resolved_by_spl_control": {},
+  "candidate_count": 1310,
+  "rpc_verified_candidate_count": 280,
+  "counts": {
+    "especial": 5,
+    "token_2022": 15,
+    "spl_varios_pools": 5,
+    "spl_reciente": 20,
+    "spl_cobertura_mercado_baja": 15,
+    "spl_suministro_menor_submuestra": 10,
+    "spl_actividad_24h": 30
+  },
+  "mints": [
+    {
+      "mint": "3HCp6NoJnUaG6JtEDmRkxTM3uA8YB6JiM9C3HcUSEHe8",
+      "group": "especial",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "decimales_rpc": 10,
+        "símbolo_del_catálogo_disponible": true
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 10,
+      "supply_raw": "4257996",
+      "slot": 474762667
+    },
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "group": "especial",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_actividad_raydium",
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "decimales_rpc": 9,
+        "símbolo_del_catálogo_disponible": true
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "0",
+      "slot": 474762653
+    },
+    {
+      "mint": "2wmKXX1xsxLfrvjEPrt2UHiqj8Gbzwxvffr9qmNjsw8g",
+      "group": "especial",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "decimales_rpc": 9,
+        "símbolo_del_catálogo_disponible": false
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "99817203002999568",
+      "slot": 474762702
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "group": "especial",
+      "cross_check": true,
+      "sources": [
+        "catalogo_raydium",
+        "pools_actividad_raydium",
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "decimales_rpc": 6,
+        "símbolo_del_catálogo_disponible": true
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "8921969882695221",
+      "slot": 474762653
+    },
+    {
+      "mint": "3K6rftdAaQYMPunrtNRHgnK2UAtjm2JwyT2oCiTDouYE",
+      "group": "especial",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "decimales_rpc": 0,
+        "símbolo_del_catálogo_disponible": true
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 0,
+      "supply_raw": "20023902",
+      "slot": 474762667
+    },
+    {
+      "mint": "VdeXdGtVxioxTC755kDsTsAR1MTGBf9qqKJLRd1pump",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "999873217930557",
+      "slot": 474762667
+    },
+    {
+      "mint": "DCHLn5uLCDjPcmyxqeV3EFA1hAT518RR3u7gQe8iUiYQ",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "9872020939620131",
+      "slot": 474762667
+    },
+    {
+      "mint": "Gvx4vLxhmrUMbMnQGLSWbQAhnSvXRsiP7JxDzX9Zt3en",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": true
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "999295385800103",
+      "slot": 474762667
+    },
+    {
+      "mint": "2AF7CqwieUjUPALL7icuZtL3X7wENdjUjGBMmfV2pump",
+      "group": "token_2022",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "974500924125568",
+      "slot": 474762667
+    },
+    {
+      "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 8,
+      "supply_raw": "22963297697604",
+      "slot": 474762667
+    },
+    {
+      "mint": "MLoWQwWXfv8qPanEhgSbfWYq4GHr8BAagNzHwNoCHER",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "2489491213710543",
+      "slot": 474762653
+    },
+    {
+      "mint": "AYbDZaFE16L7DhJ2yEj88eP7UpnCoE9f9gjTCZ6NaREV",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": true
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "913667396850132074",
+      "slot": 474762653
+    },
+    {
+      "mint": "5YX4DjUf4y2q1SpHsKvwWZ8Bfyka2DXzVerWYiJxW6UE",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": true
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "999964053648326",
+      "slot": 474762686
+    },
+    {
+      "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+      "group": "token_2022",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "487264995",
+      "slot": 474762653
+    },
+    {
+      "mint": "ALTP6gug9wv5mFtx2tSU1YYZ1NrEc2chDdMPoJA8f8pu",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "1190994863232",
+      "slot": 474762686
+    },
+    {
+      "mint": "atVjZ7uM8sVrLFi5Xe1JiLGW6mW9pvQdTCWzhNFpump",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "995079508092328",
+      "slot": 474762667
+    },
+    {
+      "mint": "3y6WB5WTEBuKsp2nhGww3qyC1PfCjdUwjTwrUMcwpump",
+      "group": "token_2022",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "1031002045314503",
+      "slot": 474762702
+    },
+    {
+      "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": true
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "965602069723850414",
+      "slot": 474762667
+    },
+    {
+      "mint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": true
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 9,
+      "supply_raw": "1575245587721",
+      "slot": 474762667
+    },
+    {
+      "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "group": "token_2022",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tarifa_transferencia_segun_raydium": false
+      },
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "supply_raw": "737505780751474",
+      "slot": 474762653
+    },
+    {
+      "mint": "AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR",
+      "group": "spl_varios_pools",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pools_observados": [
+          "FLLWCMwqLyhSfqKwDtuNK5eUd6qfErACXGpaPMSEgGjo",
+          "yyzdmw3rjTcz7yRHEMUGfRhtd4QuaoweUZVdf6z36gF"
+        ]
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 5,
+      "supply_raw": "9764046338891798712",
+      "slot": 474762653
+    },
+    {
+      "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
+      "group": "spl_varios_pools",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pools_observados": [
+          "2frEpU479L2w52y3KYD3t64nNFxavQg3nDzeRLz6As1q",
+          "3RA4PDZAZ49nm6hdDCnCTrnECqQD93ny8oHP4T1CSTcR"
+        ]
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "302090602693415862",
+      "slot": 474762653
+    },
+    {
+      "mint": "5NJfQ6UQ1LJTxtKLrsZQcbiSUWequSD6aZLNJaN7Zviv",
+      "group": "spl_varios_pools",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pools_observados": [
+          "XNFe4JjUQP34iVgue7DC36Byf6gVDpgZtKah4bQ3qby",
+          "Y1iJDUCiTB93WzYZi1jQ6aHFb1hY4za9YNLYUJTjmEN"
+        ]
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "4150980940657",
+      "slot": 474762667
+    },
+    {
+      "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+      "group": "spl_varios_pools",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pools_observados": [
+          "51V5bAPGaz3vj4SiJeoLGNzAQNxGr4Vps8gSBKmSZx71",
+          "9m6cYJ8dd26Smzh35qDvFjkyqvMWYw1CwG5R5F7xWg9Q"
+        ]
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "490190337518798",
+      "slot": 474762686
+    },
+    {
+      "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "group": "spl_varios_pools",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pools_observados": [
+          "9Tb2ohu5P16BpBarqd3N27WnkF51Ukfs8Z1GzzLDxVZW",
+          "vf9dByctW5F3u56JJrbcqoLhCVhU2K7Uu2GZHNzXazd"
+        ]
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999976244604576",
+      "slot": 474762653
+    },
+    {
+      "mint": "CyfBziG3oQNWDeWRp1VMjrbRLva1CCMH2ZLd4YfXzXvX",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "usscWs5TQ2MFbFbFt1LePYyokiKyTpW2TsWdUczPB37",
+        "instante": "2026-10-02T16:08:09+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "999852375006479661",
+      "slot": 474762653
+    },
+    {
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_actividad_raydium",
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "AimhV5vMU6kG3zdied585L4Yt4ckn29ETre1v2ijZ1XK",
+        "instante": "2026-10-29T03:00:01+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "3839903000437763",
+      "slot": 474762653
+    },
+    {
+      "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+      "group": "spl_reciente",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "DxqSGtB8UVB6yt2TX3CvxtKWKMTqxz3hvo9RLGaT8AXp",
+        "instante": "2026-10-15T16:21:37+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "25799933946746",
+      "slot": 474762702
+    },
+    {
+      "mint": "7i2ozxx9jtbZBgP8RwUcXyErXRuuYBDdEKXrahghE2pY",
+      "group": "spl_reciente",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "xxjMMd1ymHo2NU6EPyApQmV7FsAQS9tPTKxZTqgV7QS",
+        "instante": "2026-08-31T23:56:01+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "8vGr1eX9vfpootWiUPYa5kYoGx9bTuRy2Xc4dNMrpump",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "xXrRxU4DHKxefSyTcSkhKnq23xcQKjzZjHqu7YDBsBc",
+        "instante": "2026-09-25T23:22:12+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "990603260368987",
+      "slot": 474762667
+    },
+    {
+      "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+        "instante": "2026-10-28T22:15:43+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "830037208975966",
+      "slot": 474762667
+    },
+    {
+      "mint": "A1PHaeFxsDX6Un1g1UpWYR2MDV5vvsv2g4Mi6sNGC5cb",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "WJtbYsQrhnLDNC48RMUmnnAGExiEdr8bh5cmNnKfM5N",
+        "instante": "2026-08-30T05:40:11+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "19443626546",
+      "slot": 474762667
+    },
+    {
+      "mint": "AQDy2eb6uqJLfj4kyX3uFvWLdv6X9WuZX2t9PS51SaXo",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "AimhV5vMU6kG3zdied585L4Yt4ckn29ETre1v2ijZ1XK",
+        "instante": "2026-10-29T03:00:01+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "999999997008025438",
+      "slot": 474762653
+    },
+    {
+      "mint": "AQ1VAV8JM1UuwCtgH6GPMDeDdujudfh697KP5XeV8vdY",
+      "group": "spl_reciente",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "5Pndchoa6yUGsi9xsdXtCoWqivUx2K7itqVRvQuPr9dk",
+        "instante": "2026-11-27T22:27:33+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "907476673526036",
+      "slot": 474762667
+    },
+    {
+      "mint": "6J3m4E2AvckGpMypHoBmT9JdPA6QZJ66X9AfzYwWZttc",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "DApZA6CWaTLdUS4DtHDx6hRkWFwDXXTi7V6JHukCFE19",
+        "instante": "2026-11-27T17:11:53+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999990430468415",
+      "slot": 474762653
+    },
+    {
+      "mint": "EViNVrKHMoZr5gcXnnvEHeo351kMDpVaXCoQvJRtHie1",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "UYsXBeZJXwPq2B5Ke8cL7Vewn2irHKzRg66LCAi5U77",
+        "instante": "2026-09-13T17:50:16+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762667
+    },
+    {
+      "mint": "DfJoP8XqJKPSezLSxTiha9JEGBseyPZkJGV5JSdZBL2V",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "wUpdU1WnqF9eK5TUVfWmA3JjEaw1BSpHLweBfeCSeXy",
+        "instante": "2026-09-27T16:56:00+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "51893240813368",
+      "slot": 474762686
+    },
+    {
+      "mint": "C96f6rNdmJkESpZXQZNFkg516fetMQzQtaoH3UbtM4bE",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "WhPJuTgEYj12nNVByEHgJH2KCx5N5Ck27DwdTxCWPnV",
+        "instante": "2026-11-15T13:51:18+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "948911908604994",
+      "slot": 474762653
+    },
+    {
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium",
+        "pools_liquidez_baja_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "w5ySZcD5jJjJB95boNVbqTsZvmxwc4eoSytAiFRYvPF",
+        "instante": "2026-09-23T09:13:32+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "7676827811105760",
+      "slot": 474762653
+    },
+    {
+      "mint": "GHXfKW6iEBcxP2H8Bp8Xg56VMPMyAjZaDtTNEDujAJDj",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "xKP7t8voydkLXMoXxjZJBtQ9YCVj77Lvp5jsTtNpTMc",
+        "instante": "2026-09-05T02:57:07+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762702
+    },
+    {
+      "mint": "FePeNZjgXexAXvE25uPFb4ke9JjEhFwJob4iyDtXLxKZ",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "xDT3ynzY3mEAo5sNQCyEJKL58NLgt2YVt8uBDuyBABX",
+        "instante": "2026-09-27T16:51:24+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "998924346501316",
+      "slot": 474762686
+    },
+    {
+      "mint": "GB22DeJmKExrjKkufHDY8MYaadJHqiQwLg3M4t27Ai9w",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "Y7cRdTtR1vTstg3zmxBRFCAbVy9Asvy4Y9BCgta5dwe",
+        "instante": "2026-10-01T16:39:29+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762667
+    },
+    {
+      "mint": "6aConUJit8XE65oHQgJXeUXPJCfVzUH3qsy2ZYhFr2Yr",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "YVaHKcRqm49yasdumj6DWGB8jbmYNX8dyq5UQn5Jsxo",
+        "instante": "2026-09-28T01:01:42+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "997144655622695",
+      "slot": 474762667
+    },
+    {
+      "mint": "9WCsPZfEqtS1Y6ZbzVbWAAkC8YoVBEAH5jbvJoGMadfv",
+      "group": "spl_reciente",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "zmpCfLm6xdJEHj1XVqK5CoJfv25AidGnMZ4A18DCAxV",
+        "instante": "2026-10-27T17:06:39+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "999996595616003",
+      "slot": 474762667
+    },
+    {
+      "mint": "3Tg6YnNrfPdFfsY14MaNsDMWLseAyrUDS3myJtbaJN6f",
+      "group": "spl_reciente",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "tipo": "apertura de pool Raydium",
+        "pool": "CixcofsPwHnYWjsoDxXxvLd6uM5fH7w8MFPL9mpQpqtX",
+        "instante": "2026-11-25T04:43:02+00:00"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "963521422093089",
+      "slot": 474762653
+    },
+    {
+      "mint": "33hRy5FrKqMuoUyJCfE714ry1kiyaj1JFRSkfjtCGZqG",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "yXnVr3NUBLfu7yz7ZXaM1QK5LL6F2ZreVuVpJqPnrf5",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "999302291561197330",
+      "slot": 474762686
+    },
+    {
+      "mint": "DNqEg54yPyevDBy1CexRrrh52q1nBzRwy9JHiAGsTUiW",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "9h7PhY6vjiXE9iKc8DGEhfCogHyH6LHBhHwEFVBhfrBK",
+        "tvl_reportado": "53.98",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "319999828734133",
+      "slot": 474762702
+    },
+    {
+      "mint": "7imgnZduzho9ASbtcd3XvqYqAfHmm4Cc9PHmHeXaaaaA",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "GeDQhRMhVksDBJZgDW8fuCDkFPgDx6BxzukFfp6ribyU",
+        "tvl_reportado": "53.59",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999997011883",
+      "slot": 474762702
+    },
+    {
+      "mint": "8Ek9sTUteqLVEKn25HKzZccLxdZvvw6B5iexP28u8Bdf",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "FqJApQdCZJmwGUeDtEhyzgGVZ8ngtNZnS5ymVDAaU9js",
+        "tvl_reportado": "55.49",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "21000000000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "Ecbhgt4ZLHFv2v2TXyW6p4abSWiCzdwH54Yp3bm5qjLw",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "sSugqwZWHYPyKGnMGbh3hZhwFcdWJygRN9HXQtcLeVy",
+        "tvl_reportado": "58.93",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "FTFNze1ntUf7yPNoAeDeaAua8t9xRGNj5afNjCi2UphU",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "53m8eVhUV4WMDuc4W2EXXT3nSbyyWivw1A52juMUZzPg",
+        "tvl_reportado": "60.46",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "319999998802116",
+      "slot": 474762702
+    },
+    {
+      "mint": "BkPZ7sAkKgWzST12eNF7ytAcyXKNkqrReQ16t3SpwvFK",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "uZ2fJTn2xBNJnbgCzZVGZhNAWVtQjA7jtNanA67kZAT",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "843819647613601",
+      "slot": 474762653
+    },
+    {
+      "mint": "BLWHmEcaPMyoLvgzUvHDwa7gaHFK1762vSZV828sEK5z",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "G8vpJPubC5m96HNE4qc2agyo3RUBMdU2L8FgQJVFuqkh",
+        "tvl_reportado": "6.83",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "16377165930",
+      "slot": 474762653
+    },
+    {
+      "mint": "8tVephAi6Y3w4QbN2aXhBGWNo5c5sZNaHFBYrQ7W8RAw",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "FMYGMGdXetsw38qRekafqi5ey8wxmwUQDmzFTWj6Ysqu",
+        "tvl_reportado": "64.35",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762667
+    },
+    {
+      "mint": "FtkzDDe6Wc19gaUJ581SB54EyPkbruMwUsRRLUgtwJdp",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "XbYopN4qm8u1FLCmiUubn5dPJXuiwhNtrwrynqgPXuw",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "87152604837",
+      "slot": 474762686
+    },
+    {
+      "mint": "HD4nHz7jpqqkDNGVkbsDMBpzYELrYqXwRz6a85n8cy2Y",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "Wt2LFSqHU9FqMjuFa5cfJcqmiiKcxV8CZP1UqPzcUis",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "99870371422250",
+      "slot": 474762667
+    },
+    {
+      "mint": "87agZuUs8hQykwuwPAfAbUuv73kayM4zTPFLECJ2ifjU",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "XjWFAVrD8ts3m5gkbgoa8BFPEVELkjd7f8DEo27wTRw",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "599840212366943",
+      "slot": 474762702
+    },
+    {
+      "mint": "Fs2dQveMEHG5TUBckYdLVTeRMBBz6aWBcqVnRPGgHwkM",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "Ah9U4PX4ngvQhByw3tvmsdkghQWUfP5Bt2bwQakjJYmP",
+        "tvl_reportado": "62.48",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999994110666",
+      "slot": 474762686
+    },
+    {
+      "mint": "9yMVEbDoZrf68UBph6K1wJQWfv7nYpa5yGPJj1xNQCbW",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "uZZxiWUaairAc86M6zXq12CXPTbbiwcYtyxse4ySrSM",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "999679402110069625",
+      "slot": 474762667
+    },
+    {
+      "mint": "k1DyfondArpJ26wTr2cGDHMDMhszA42Ub2SPJ84H1Kn",
+      "group": "spl_cobertura_mercado_baja",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_baja_raydium"
+      ],
+      "evidence": {
+        "pool": "zZHEShHcuD5QyA3LNc5FGzT4MS7zK2NPx5dQt1u5sw2",
+        "tvl_reportado": "0",
+        "fuente": "pools_liquidez_baja_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "81790965154824",
+      "slot": 474762667
+    },
+    {
+      "mint": "inL8PMVd6iiW3RCBJnr5AsrRN6nqr4BTrcNuQWQSkvY",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "261907.092691575"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "261907092691575",
+      "slot": 474762686
+    },
+    {
+      "mint": "7dgHoN8wBZCc5wbnQ2C47TDnBMAxG4Q5L3KjP67z8kNi",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "104337.60040081"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "10433760040081",
+      "slot": 474762653
+    },
+    {
+      "mint": "ChVzxWRmrTeSgwd3Ui3UumcN8KX7VK3WaD4KGeSKpypj",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "43710.05132465"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "4371005132465",
+      "slot": 474762667
+    },
+    {
+      "mint": "2jcHBYd9T2Mc9nhvFEBCDuBN1XjbbQUVow67WGWhv6zT",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "12384.152665657"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "12384152665657",
+      "slot": 474762686
+    },
+    {
+      "mint": "vSoLxydx6akxyMD9XEcPvGYNGq6Nn66oqVb3UkGkei7",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "1106907.812554600"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "1106907812554600",
+      "slot": 474762667
+    },
+    {
+      "mint": "ARBzQTYDCW2KnVEjs1Mc81LekB1ibVFZKbSVmorkoT9d",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "906517.99766461"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "90651799766461",
+      "slot": 474762686
+    },
+    {
+      "mint": "BFARNBVWNfZfh3JQJLhogQJ9bkop4Y8LaDHeSxDDk5nn",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "117390.418967780"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "117390418967780",
+      "slot": 474762686
+    },
+    {
+      "mint": "4Hx6Bj56eGyw8EJrrheM6LBQAvVYRikYCWsALeTrwyRU",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": true,
+      "sources": [
+        "catalogo_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "268723.55973010"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "26872355973010",
+      "slot": 474762653
+    },
+    {
+      "mint": "5XZw2LKTyrfvfiskJ78AMpackRjPcyCif1WhUsPDuVqQ",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": true,
+      "sources": [
+        "catalogo_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "104.82900493"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "10482900493",
+      "slot": 474762667
+    },
+    {
+      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "group": "spl_suministro_menor_submuestra",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "suministro_unidades_rpc": "109961.63862461"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 8,
+      "supply_raw": "10996163862461",
+      "slot": 474762653
+    },
+    {
+      "mint": "HB5VLj61PnaPZgW2nQxo8NR6h2feUYr2boCb3w5y7Mki",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "6iCH5xTrxxgpARvL8WvTRVBppsw8uDQhdePjwKPMDwC",
+        "volumen_24h_reportado": "282584.18199644017",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999990986740",
+      "slot": 474762653
+    },
+    {
+      "mint": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "JAe55Dx5TRR1oXBEs8ergXGCsP6MpuDLQwwBF5dveVsZ",
+        "volumen_24h_reportado": "74315.54279059176",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "2033968547858",
+      "slot": 474762686
+    },
+    {
+      "mint": "Cccm5HigDmjBan7Ua8C6sLv1ErAJhNgXCi2DEa36pVac",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "5FxDW9EN64BNAN1eE2jaE8Jm3qFstJViswvwbgTLzRnF",
+        "volumen_24h_reportado": "322980.3341636096",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762667
+    },
+    {
+      "mint": "B4rfqrUCxSCbqiCDTsWYAmBznjXm1LtDwDrKte6kxuLq",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "DUDNqLd3WKnSph3QjRRVw7Cfgb6Y6VQY5rkBsUvfWsfU",
+        "volumen_24h_reportado": "322980.3341636096",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762653
+    },
+    {
+      "mint": "GiG7Hr61RVm4CSUxJmgiCoySFQtdiwxtqf64MsRppump",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "6USpEBbN94DUYLUi4a2wo3AZDCyozon1PLGYu27jzPkX",
+        "volumen_24h_reportado": "90.86627145078806",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999736160431056",
+      "slot": 474762653
+    },
+    {
+      "mint": "EiRfZeWLW1NymAfjKUePz3jwtq5rZ69XM3zLDS1Npump",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "5kVuCHxF7BLE7TiqiqkQLBfRJ3mYQQBb6Lhsqch1eowA",
+        "volumen_24h_reportado": "19.00916607029659",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999996436060299",
+      "slot": 474762667
+    },
+    {
+      "mint": "DxeDmLKg75CWbseh6DSKDuT7dgMyAJDyqw5ib5sp4K2H",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "GAKvKL3kJhzEDYnAdTPDM81JG34Zu1Cow7TouRUesBvd",
+        "volumen_24h_reportado": "322980.3341636096",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "9999999999000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "H6yuhAQFmZ1VgktUFQxKJPdnrjzi47k2Kgx5D77jCdRt",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "2MtenxrPHEaaDxhnKSzrTmfbHewvEFz76vnFPrjS55WM",
+        "volumen_24h_reportado": "282585.6784081718",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "199999970305",
+      "slot": 474762686
+    },
+    {
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "7a8xxAJBELDo6P9dikSYctdw6ce8F4mWr3ahcAD8Ao49",
+        "volumen_24h_reportado": "58321.42310681903",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "768979712168238582",
+      "slot": 474762653
+    },
+    {
+      "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "CpsMssqi3P9VMvNqxrdWVbSBCwyUHbGgNcrw7MorBq3g",
+        "volumen_24h_reportado": "81413.64143126195",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999845011217562",
+      "slot": 474762702
+    },
+    {
+      "mint": "BYA49sxNQmmLcRayPUAzogT5KmA1kv1fMe3aSLwCrhv5",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "EYjrmbQDVEot5zcCFDVZLYKtyS5ABeRu1irEpUh4Phm1",
+        "volumen_24h_reportado": "188875.93678518382",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "8UWbMEY31R3ifTcDs8JXVbtUDXWK5q78XcNsX2TXbkyP",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "2xov8cUkLEaYKJzFWvyeMmAqr3aNv3am7WLmEU8SW2d5",
+        "volumen_24h_reportado": "313396.52712621534",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "21000000000000",
+      "slot": 474762667
+    },
+    {
+      "mint": "3UM7eZC2D9KstnygZVvJWbXxCx4Hc5MTb1wLX7f7j6F9",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "BAsAyB4GK9K1Ne1S3brJhwQYM4Nu9t7BhBtoYM2MvKwW",
+        "volumen_24h_reportado": "322948.74126056547",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999980355000064",
+      "slot": 474762686
+    },
+    {
+      "mint": "EcfZTMGBSbmybvmmkDYhM19CK4Ke1PnrU1EWce9jngJF",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "Hid4KCYNbuLLCXpdscKaHWUmagRbYUnqh6fXjxVLXf26",
+        "volumen_24h_reportado": "229914.65190560906",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "1000000000000000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+        "volumen_24h_reportado": "275237.1332359925",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999077638708594",
+      "slot": 474762667
+    },
+    {
+      "mint": "4eJdmXNppsu5BBu6TDmWjjRiGbaMVbfmLbgz5Shqm3aN",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "xaeNY4UQ1Jn4fJac6KaW3vyy69jgrji9SqPUGnoquL5",
+        "volumen_24h_reportado": "322963.27674391685",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "99997222099000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "6NjggUErdDS3t59hBMPP4RT8QmiePFyH2WYN4KWm2heQ",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "6sFRNqsTMhAbS2yhzJi1ySHJXkRjc4Ej7TXSui42Bs62",
+        "volumen_24h_reportado": "171243.89171850707",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "4jgHBrTWjpoBE2oqCzCMREUH9518pP2kd3YzXq7LhE93",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "AccoKkQd5pzVBymu4ZCk3sSkac4CbvGqED99tNNow77L",
+        "volumen_24h_reportado": "323028.2332090957",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "9999999999000000",
+      "slot": 474762653
+    },
+    {
+      "mint": "3kRfUcHu2Vgf5XDuvrGoUPuCsdZBPnjRYgyKHhvr16s9",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "Er3U9EXf8aVzmCccB27gmrkjShBqD4sQzoVcnN4YGfmn",
+        "volumen_24h_reportado": "282584.4694111891",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999912246212658",
+      "slot": 474762686
+    },
+    {
+      "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "catalogo_raydium",
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "3AMbWgPTwpG2SRiJUYF5Stb7wCbLvJgQBWcEYCddFhmJ",
+        "volumen_24h_reportado": "0.4406015565645127",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "870300531045732",
+      "slot": 474762686
+    },
+    {
+      "mint": "9DHe3pycTuymFk4H4bbPoAJ4hQrr2kaLDF6J6aAKpump",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "J2p6tgZDkvtHQ3VfbGRjzHJNLrqFgGfvjJsp2K7HX5cH",
+        "volumen_24h_reportado": "6.891170945733823",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999670715193391",
+      "slot": 474762686
+    },
+    {
+      "mint": "3u17546RCSepVtj77SxaL4CcakZDZ1CcR8Q9GeGaDUC6",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "BYmSH61zsvtMYtsavcrpsPgdrVxkDY9x6fX2USYkPS5Q",
+        "volumen_24h_reportado": "255993.84946962883",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "1000000000000000",
+      "slot": 474762702
+    },
+    {
+      "mint": "4iDAQhvzbtv3S4n3cNm2CYnAMPkw4kUmyFv4X7diAnTz",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "Hb31pkWcxs4HRwbSk8UgCTWBzqsDn12ir4Xg9tdenD4S",
+        "volumen_24h_reportado": "171243.89171850707",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999999999000000",
+      "slot": 474762686
+    },
+    {
+      "mint": "H2c31USxu35MDkBrGph8pUDUnmzo2e4Rf4hnvL2Upump",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "Y8YyWu9gyCYSomE99JkDvsfR4eHNEeQpWtR8quGpBwX",
+        "volumen_24h_reportado": "1168.3964235471487",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999960631222797",
+      "slot": 474762653
+    },
+    {
+      "mint": "D16HmdGrDazcoypNjeW8BWgLmnVoxKTPvRbtbfDvTsQw",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "265kagGh8n5dVarDY4uAwF17ZizkvnfHpg3XxLgqahGY",
+        "volumen_24h_reportado": "391019.27116814686",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "309999998000000",
+      "slot": 474762653
+    },
+    {
+      "mint": "8i5DdUwpT3Zxt3cXwvUtjYXvWDcbLw9rA5V8VH9Rgu1j",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "H4hCHiTdEvW3bBVmYBVTM1sJwywDbzQrtxHEVeFWXBQM",
+        "volumen_24h_reportado": "323008.8630349613",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "21000000000000",
+      "slot": 474762653
+    },
+    {
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "group": "spl_actividad_24h",
+      "cross_check": true,
+      "sources": [
+        "pools_actividad_raydium",
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "CXJNCWdpEmdeE1MoKpiFdJDc6QUPmeyK7bWiKPD4Xn3a",
+        "volumen_24h_reportado": "228297.55161933354",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "9999956450991483",
+      "slot": 474762667
+    },
+    {
+      "mint": "AxriehR6Xw3adzHopnvMn7GcpRFcD41ddpiTWMg6pump",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "EtcwBb9fT7YYAgpkVz6AG1QZwPJxS79Tg2r7TszYuP72",
+        "volumen_24h_reportado": "509.65642165299755",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999667908158413",
+      "slot": 474762686
+    },
+    {
+      "mint": "7nfd3f4sxQcMgxEbvNFu3UJstmLXcWUywAsts5xuiFF3",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_actividad_raydium"
+      ],
+      "evidence": {
+        "pool": "2qFEi1rTPDwzLr1N1KbQ7c8s3S6oS5mxYR8sN65bvvxs",
+        "volumen_24h_reportado": "282585.6651209773",
+        "fuente": "pools_actividad_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 6,
+      "supply_raw": "999988587623659376",
+      "slot": 474762653
+    },
+    {
+      "mint": "FGf1Us3kqu9AXu2x1yWKfiKE8uSx42ACvRiUrbuAodzq",
+      "group": "spl_actividad_24h",
+      "cross_check": false,
+      "sources": [
+        "pools_liquidez_raydium"
+      ],
+      "evidence": {
+        "pool": "92NvJRnTxkaiHcfRd72B8h1SHyj5ZGtMoeFAQvCdB3vB",
+        "volumen_24h_reportado": "0.2996455213355504",
+        "fuente": "pools_liquidez_raydium"
+      },
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "decimals": 9,
+      "supply_raw": "4830346147652578826",
+      "slot": 474762653
+    }
+  ]
+}

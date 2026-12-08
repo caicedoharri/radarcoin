@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}MEME RADAR AI{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  {% set endpoint = request.endpoint or '' %}
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="MEME RADAR AI, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>MEME RADAR<span class="brand-ai"> AI</span></span>
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a href="{{ url_for('main.index') }}"{% if endpoint in ['main.index', 'main.analyze'] %} aria-current="page"{% endif %}>Analizar</a>
+        <a href="{{ url_for('main.wallets') }}"{% if endpoint == 'main.wallets' %} aria-current="page"{% endif %}>Billeteras</a>
+        <a href="{{ url_for('main.history') }}"{% if endpoint == 'main.history' %} aria-current="page"{% endif %}>Historial</a>
+      </nav>
+      <span class="local-status"><span aria-hidden="true"></span>Aplicación local</span>
+    </div>
+  </header>
+  <main id="contenido" class="frame main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>MEME RADAR AI v1.0</span>
+      <span>Análisis informativo de solo lectura en Solana</span>
+    </div>
+  </footer>
+</body>
+</html>

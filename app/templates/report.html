@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% from '_labels.html' import mode_badge, report_status, metric_status, time_utc, concentration_pct, evidence_value %}
+{% block title %}Informe · MEME RADAR AI{% endblock %}
+{% set metric_labels = {
+  'name': 'Nombre',
+  'symbol': 'Símbolo',
+  'mint': 'Dirección mint',
+  'token_program': 'Programa de token',
+  'token_program_id': 'ID del programa de token',
+  'supply_raw': 'Suministro en unidades mínimas',
+  'supply': 'Suministro total',
+  'decimals': 'Decimales',
+  'mint_authority': 'Autoridad de emisión',
+  'freeze_authority': 'Autoridad de congelación',
+  'largest_accounts': 'Cuentas devueltas por el RPC',
+  'top10_pct': 'Concentración de las 10 mayores cuentas',
+  'largest_pct': 'Concentración de la mayor cuenta',
+  'price_usd': 'Precio',
+  'price_change_24h_pct': 'Variación del precio en 24 h',
+  'liquidity_usd': 'Liquidez del pool',
+  'volume_24h_usd': 'Volumen en 24 h',
+  'fdv_usd': 'Valoración totalmente diluida (FDV)',
+  'market_cap_usd': 'Capitalización de mercado',
+  'pool_id': 'ID del pool seleccionado',
+  'extensions': 'Extensiones Token-2022',
+  'token_extensions': 'Extensiones Token-2022'
+} %}
+
+{% macro reading(key, data) -%}
+  {%- if data.value is none and key in ['mint_authority', 'freeze_authority'] and data.status in ['verificado', 'demo', 'obsoleto'] -%}
+    Sin autoridad activa
+  {%- elif data.value is none -%}
+    <span class="muted">—</span>
+  {%- elif key in ['largest_pct', 'top10_pct'] -%}
+    {{ concentration_pct(data.value) }}
+  {%- elif key in ['mint', 'token_program_id', 'mint_authority', 'freeze_authority', 'pool_id'] -%}
+    <code class="breakable">{{ data.value }}</code>
+  {%- else -%}
+    {{ evidence_value(data.value) }}{% if data.unit in ['USD', '%'] %} {{ data.unit }}{% endif %}
+  {%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+{% set name = report.metrics.get('name', {}).get('value') %}
+{% set symbol = report.metrics.get('symbol', {}).get('value') %}
+<section class="page-heading report-heading" aria-labelledby="page-title">
+  <div>
+    <a class="back-link" href="{{ url_for('main.history') }}"><span aria-hidden="true">←</span> Historial</a>
+    <div class="report-badges">{{ mode_badge(report.mode) }} {{ report_status(report.status) }}</div>
+    <h1 id="page-title">{{ name or symbol or 'Informe de la mint' }}{% if name and symbol %}<span class="symbol">{{ symbol }}</span>{% endif %}</h1>
+    <p class="address-line"><code>{{ report.mint }}</code></p>
+    <p class="timestamp">Informe generado el {{ time_utc(report.created_at) }}</p>
+  </div>
+  <div class="export-actions" aria-label="Exportar informe">
+    <a class="button secondary" href="{{ url_for('main.export_report', report_id=report.id, file_type='json') }}">Exportar JSON</a>
+    <a class="button secondary" href="{{ url_for('main.export_report', report_id=report.id, file_type='csv') }}">Exportar CSV</a>
+  </div>
+</section>
+{% if report.mode == 'demo' %}
+  <p class="demo-notice"><strong>Modo demo.</strong> Este informe contiene datos ficticios.</p>
+{% endif %}
+
+<div class="report-summary">
+  <section class="panel explanation-panel" aria-labelledby="summary-title">
+    <h2 id="summary-title">Resumen del informe</h2>
+    <p>{{ report.explanation }}</p>
+    <p class="fine-print">Explicación generada por {{ report.explanation_source }}.</p>
+  </section>
+  <section class="panel" aria-labelledby="concentration-title">
+    <h2 id="concentration-title">Concentración bruta</h2>
+    <p class="fine-print">Porcentaje del suministro total en las cuentas de token más grandes.</p>
+    <div class="concentration">
+      {% for key, label in [('top10_pct', '10 mayores cuentas'), ('largest_pct', 'Mayor cuenta')] %}
+        {% set data = report.metrics.get(key) %}
+        <div class="concentration-item">
+          <div><span id="{{ key }}-label">{{ label }}</span><strong>{{ reading(key, data) if data else '—' }}</strong></div>
+          {% if data and data.value is not none %}
+            <meter min="0" max="100" value="{{ data.value }}" aria-labelledby="{{ key }}-label">{{ data.value }} %</meter>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="panel section-panel" aria-labelledby="rules-title">
+  <div class="section-heading">
+    <h2 id="rules-title">Señales y reglas</h2>
+    <span class="fine-print">Versión {{ report.rule_version }}</span>
+  </div>
+  {% if report.signals %}
+    <ul class="signals">
+      {% for signal in report.signals %}
+        <li>
+          {% set level = (signal.level or '')|lower %}
+          <span class="badge {{ 'danger' if level in ['alta', 'alto', 'alerta', 'high'] else 'neutral' if level in ['info', 'información', 'informacion', 'insuficiente'] else 'warning' }}">{{ (signal.level or 'señal')|capitalize }}</span>
+          <div>
+            <p class="signal-message">{{ signal.message }}</p>
+            <dl class="signal-data">
+              <div><dt>Regla</dt><dd><code>{{ signal.id }}</code>{% if signal.version %} · v{{ signal.version }}{% endif %}</dd></div>
+              <div><dt>Valor</dt><dd>{{ evidence_value(signal.observed) }}</dd></div>
+              <div><dt>Umbral</dt><dd>{{ evidence_value(signal.threshold) }}</dd></div>
+              <div><dt>Evidencia</dt><dd>{{ evidence_value(signal.evidence) }}</dd></div>
+            </dl>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Las reglas no encontraron señales en los datos consultados.</p>
+  {% endif %}
+</section>
+
+<section class="panel section-panel" aria-labelledby="metrics-title">
+  <div class="section-heading">
+    <h2 id="metrics-title">Datos y fuentes</h2>
+    {% if report.mode == 'real' %}
+      <a class="inline-link" href="https://explorer.solana.com/address/{{ report.mint }}" rel="noreferrer">Mint en Solana Explorer <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+  {% if report.pool %}
+    <p class="pool-note">Pool seleccionado{% if report.pool.dex %} en {{ report.pool.dex }}{% endif %} · <code class="breakable">{{ report.pool.id }}</code>{% if report.mode == 'real' and report.pool.url %} · <a class="inline-link" href="https://dexscreener.com/solana/{{ report.pool.id }}" rel="noreferrer">Ver pool <span aria-hidden="true">↗</span></a>{% endif %}</p>
+    {% if report.pool.selection %}<p class="fine-print">{{ report.pool.selection }}</p>{% endif %}
+  {% endif %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Datos y fuentes del informe">
+    <table>
+      <thead><tr><th scope="col">Métrica</th><th scope="col">Valor</th><th scope="col">Unidad</th><th scope="col">Proveedor</th><th scope="col">Hora de consulta</th><th scope="col">Estado</th></tr></thead>
+      <tbody>
+      {% for key, data in report.metrics.items() %}
+        <tr>
+          <th scope="row">{{ metric_labels.get(key, key|replace('_', ' ')|capitalize) }}</th>
+          <td>{{ reading(key, data) }}</td>
+          <td>{{ data.unit or '—' }}</td>
+          <td>{{ data.provider or '—' }}</td>
+          <td class="nowrap">{{ time_utc(data.observed_at) }}</td>
+          <td>{{ metric_status(data.status) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel section-panel" aria-labelledby="accounts-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="accounts-title">Mayores cuentas de token</h2>
+      <p class="fine-print">Una misma persona o entidad puede controlar varias cuentas. La titularidad de estas cuentas queda sin verificar.</p>
+    </div>
+  </div>
+  {% if report.largest_accounts %}
+    {% set first_account = report.largest_accounts[0] %}
+    {% if first_account.provider %}
+      <p class="account-source fine-print">{{ first_account.provider }} · {{ time_utc(first_account.observed_at) }} {{ metric_status(first_account.status) }}</p>
+    {% endif %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Mayores cuentas de token">
+      <table>
+        <thead><tr><th scope="col">Cuenta</th><th scope="col">Saldo</th><th scope="col">Unidades mínimas</th><th scope="col">% del suministro</th></tr></thead>
+        <tbody>
+          {% for account in report.largest_accounts %}
+            <tr>
+              <th scope="row"><code class="breakable">{{ account.address }}</code></th>
+              <td>{{ evidence_value(account.amount) }}</td>
+              <td>{{ evidence_value(account.amount_raw) }}</td>
+              <td>{{ concentration_pct(account.percentage) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No hay saldos de cuentas para mostrar.</p>
+  {% endif %}
+</section>
+
+{% if report.notes %}
+  <section class="panel section-panel notes-panel" aria-labelledby="notes-title">
+    <h2 id="notes-title">Limitaciones de los datos</h2>
+    <ul>{% for note in report.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+  </section>
+{% endif %}
+{% endblock %}

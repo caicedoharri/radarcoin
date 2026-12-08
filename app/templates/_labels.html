@@ -1,0 +1,62 @@
+{% macro report_status(value) -%}
+  {%- set key = (value or '')|replace('_', ' ')|replace('-', ' ')|lower -%}
+  {%- if key == 'alertas detectadas' -%}
+    <span class="badge danger">Alertas detectadas</span>
+  {%- elif key in ['precaución', 'precaucion'] -%}
+    <span class="badge warning">Precaución</span>
+  {%- elif key == 'sin señales en datos consultados' -%}
+    <span class="badge good">Sin señales en datos consultados</span>
+  {%- elif key in ['información insuficiente', 'informacion insuficiente'] -%}
+    <span class="badge neutral">Información insuficiente</span>
+  {%- else -%}
+    <span class="badge neutral">{{ value or 'Sin estado' }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro metric_status(value) -%}
+  {%- set key = (value or '')|replace('_', ' ')|replace('-', ' ')|lower -%}
+  {%- if key == 'verificado' -%}
+    <span class="badge good">Verificado</span>
+  {%- elif key in ['parcial', 'obsoleto'] -%}
+    <span class="badge warning">{{ key|capitalize }}</span>
+  {%- elif key == 'demo' -%}
+    <span class="badge demo">Demo</span>
+  {%- else -%}
+    <span class="badge neutral">{{ (key or 'no disponible')|capitalize }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro time_utc(value) -%}
+  {%- if value -%}<time datetime="{{ value }}">{{ value|replace('T', ' ')|replace('+00:00', '')|replace('Z', '') }} UTC</time>
+  {%- else -%}<span class="muted">—</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro mode_badge(mode) -%}
+  {%- if mode == 'demo' -%}<span class="badge demo">Demo</span>
+  {%- else -%}<span class="badge neutral">Consulta real</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro concentration_pct(value) -%}
+  {%- if value is not defined or value is none -%}
+    <span class="muted">—</span>
+  {%- else -%}
+    {%- set number = value|float(default=none) -%}
+    {%- if number is none -%}
+      {{ value }}
+    {%- else -%}
+      {%- set rounded = ('%.2f'|format(number)).rstrip('0').rstrip('.')|replace('.', ',') -%}
+      <span title="{{ value }} %">{{ '< 0,01' if number > 0 and rounded == '0' else rounded }} %</span>
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro evidence_value(value) -%}
+  {%- if value is not defined or value is none -%}<span class="muted">—</span>
+  {%- elif value is sameas true -%}Sí
+  {%- elif value is sameas false -%}No
+  {%- elif value is mapping -%}
+    <ul class="evidence-list">{% for key, part in value.items() %}<li><strong>{{ key }}:</strong> {{ evidence_value(part) }}</li>{% endfor %}</ul>
+  {%- elif value is iterable and value is not string -%}
+    <ul class="evidence-list">{% for part in value %}<li>{{ evidence_value(part) }}</li>{% endfor %}</ul>
+  {%- else -%}{{ value }}{%- endif -%}
+{%- endmacro %}

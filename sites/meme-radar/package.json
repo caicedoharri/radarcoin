@@ -1,0 +1,6 @@
+{
+  "name": "meme-radar-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node check.mjs" }
+}

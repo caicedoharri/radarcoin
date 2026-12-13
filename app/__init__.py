@@ -1,9 +1,11 @@
+import os
 from pathlib import Path
 from secrets import token_bytes
 
 from flask import Flask, request
 
 from . import db
+from .access_routes import access_bp
 from .analysis import Analyzer
 from .config import secrets_from_rpc, settings
 from .routes import csrf_token, index_page, main
@@ -13,7 +15,7 @@ def create_app(overrides=None):
     app = Flask(__name__, instance_relative_config=True)
     app.config.update(
         settings(),
-        SECRET_KEY=token_bytes(32),
+        SECRET_KEY=os.getenv("SECRET_KEY") or token_bytes(32),
         DATABASE=str(Path(app.instance_path) / "meme-radar.sqlite3"),
         TRUSTED_HOSTS=["127.0.0.1", "localhost", "::1"],
         MAX_CONTENT_LENGTH=4096,
@@ -30,12 +32,14 @@ def create_app(overrides=None):
     db.init_app(app)
     app.jinja_env.globals["csrf_token"] = csrf_token
     app.register_blueprint(main)
+    app.register_blueprint(access_bp)
 
     @app.after_request
     def local_headers(response):
         response.headers["Content-Security-Policy"] = (
             "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
-            "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+            "script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; "
+            "frame-ancestors 'none'"
         )
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Content-Type-Options"] = "nosniff"

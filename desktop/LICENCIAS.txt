@@ -1,0 +1,12 @@
+MEME RADAR AI — edición de Windows
+
+El paquete incluye CPython. Su licencia se encuentra en runtime/LICENSE.txt.
+Las licencias de las dependencias de Python están en sus directorios
+*.dist-info dentro de runtime/Lib/site-packages.
+
+Incluye las bibliotecas redistribuibles del SDK Microsoft Edge WebView2.
+Información de distribución y licencias de Microsoft:
+https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution
+https://www.microsoft.com/legal/terms-of-use
+
+El runtime Evergreen de Microsoft Edge WebView2 lo proporciona Windows.

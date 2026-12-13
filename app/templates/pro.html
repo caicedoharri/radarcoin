@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block title %}Radar Pro · MEME RADAR AI{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a class="back-link" href="{{ url_for('access.page') }}">← Acceso $RADAR</a>
+    <h1>Radar <span class="lime">Pro</span></h1>
+    <p class="intro">Seguimiento de billeteras públicas con instantáneas y comparación de cambios. Sin custodia y sin ejecutar operaciones.</p>
+  </div>
+</header>
+
+{% if not gate_enabled %}
+<section class="panel section-panel">
+  <div class="notice">
+    <h2>Radar Pro se abrirá con $RADAR.</h2>
+    <p>Estamos preparando la verificación de holders y el seguimiento de billeteras. La app básica y la demo siguen disponibles.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('main.index') }}">Volver a la app</a>
+</section>
+{% elif not state %}
+<section class="panel section-panel paywall">
+  <div>
+    <p class="eyebrow">Acceso restringido</p>
+    <h2>Necesitas $RADAR para entrar.</h2>
+    <p>Radar Pro guarda una lista de billeteras y compara sus saldos entre actualizaciones. El acceso se comprueba con una firma de wallet y el saldo on-chain de la mint del proyecto.</p>
+    <p class="fine-print">La app básica, el análisis de mints, el historial y las exportaciones no requieren token.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('access.page') }}">Verificar acceso</a>
+</section>
+{% else %}
+{% if warning %}<p class="notice warning" role="status">{{ warning }}</p>{% endif %}
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+
+<section class="panel section-panel" aria-labelledby="watch-add-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="watch-add-title">Añadir billetera</h2>
+      <p class="fine-print">Hasta {{ watch_limit }} billeteras. La etiqueta es solo para tu historial local.</p>
+    </div>
+    <span class="badge good">{{ state.balance }} $RADAR</span>
+  </div>
+  <form class="watch-form" method="post" action="{{ url_for('access.watch_add') }}">
+    <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+    <div>
+      <label for="watch-label">Etiqueta</label>
+      <input id="watch-label" name="label" type="text" maxlength="40" placeholder="Ej. Ballena alpha" autocomplete="off">
+    </div>
+    <div class="watch-address-field">
+      <label for="watch-address">Dirección pública</label>
+      <input id="watch-address" name="address" type="text" required maxlength="88" placeholder="Pega una dirección de Solana" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <button class="button primary" type="submit">Añadir</button>
+  </form>
+</section>
+
+{% for watch in watches %}
+<section class="panel section-panel watch-card" aria-labelledby="watch-title-{{ watch.id }}">
+  <div class="section-heading">
+    <div>
+      <h2 id="watch-title-{{ watch.id }}">{{ watch.label }}</h2>
+      <p class="address-line"><code>{{ watch.address }}</code></p>
+    </div>
+    <div class="watch-actions">
+      <form method="post" action="{{ url_for('access.watch_update') }}">
+        <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+        <input name="id" type="hidden" value="{{ watch.id }}">
+        <button class="button primary" type="submit">Actualizar</button>
+      </form>
+      <form method="post" action="{{ url_for('access.watch_delete') }}">
+        <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+        <input name="id" type="hidden" value="{{ watch.id }}">
+        <button class="button secondary" type="submit">Quitar</button>
+      </form>
+    </div>
+  </div>
+
+  {% if watch.latest %}
+  <p class="fine-print">
+    Última lectura <time datetime="{{ watch.latest.taken_at }}">{{ watch.latest.taken_at }}</time>
+    · Estado {{ watch.latest.status }}
+  </p>
+  <div class="watch-summary">
+    <div class="watch-metric">
+      <span>SOL</span>
+      <strong>{% if watch.latest.sol and watch.latest.sol.amount is not none %}{{ watch.latest.sol.amount }} SOL{% else %}Sin datos{% endif %}</strong>
+      {% if watch.diff.sol is not none and watch.diff.sol != '0' %}
+      <small class="{{ 'down' if watch.diff.sol.startswith('-') else 'up' }}">{{ watch.diff.sol }} SOL desde la lectura anterior</small>
+      {% endif %}
+    </div>
+    {% if watch.diff.tokens %}
+    <div class="watch-metric">
+      <span>Cambios de tokens</span>
+      <ul class="diff-list">
+        {% for change in watch.diff.tokens %}
+        <li><code>{{ change.mint[:8] }}…</code> <strong class="{{ 'up' if change.positive else 'down' }}">{{ '+' if change.positive else '' }}{{ change.amount }}</strong></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  {% if watch.latest.tokens %}
+  <div class="table-wrap" role="region" aria-label="Tokens de {{ watch.address }}" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Mint</th><th scope="col">Saldo</th><th scope="col">Programa</th></tr></thead>
+      <tbody>
+        {% for token in watch.latest.tokens[:8] %}
+        <tr><td class="breakable"><code>{{ token.mint }}</code></td><td>{{ token.amount }}</td><td>{{ token.program }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if watch.latest.tokens|length > 8 %}<p class="fine-print">Se muestran 8 de {{ watch.latest.tokens|length }} mints.</p>{% endif %}
+  {% else %}
+  <p class="fine-print">Sin cuentas de token en la última lectura.</p>
+  {% endif %}
+  {% else %}
+  <p class="empty-inline">Todavía no hay instantáneas. Pulsa <strong>Actualizar</strong> para consultar los saldos actuales.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="panel section-panel empty-state">
+  <h2>Tu seguimiento está vacío.</h2>
+  <p>Añade una billetera pública para guardar su primera instantánea. Después podrás actualizarla y comparar los cambios.</p>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

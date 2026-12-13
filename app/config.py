@@ -3,6 +3,8 @@ import re
 from decimal import Decimal, InvalidOperation
 from urllib.parse import parse_qsl, unquote, urlsplit
 
+from .model import parse_mint
+
 
 DEFAULT_RPC = "https://api.mainnet.solana.com"
 DEFAULT_OLLAMA = "http://127.0.0.1:11434"
@@ -62,6 +64,16 @@ def threshold(name, default, maximum):
     raise ConfigError(f"{name} debe ser un número entre 0 y {maximum}, con punto decimal.")
 
 
+def optional_pubkey(name):
+    raw = os.getenv(name, "").strip()
+    if not raw:
+        return ""
+    try:
+        return parse_mint(raw)
+    except ValueError:
+        raise ConfigError(f"{name} debe ser una dirección pública de Solana en base58.") from None
+
+
 def parse_url(value, name):
     try:
         if len(value) > 2048 or any(c.isspace() or ord(c) < 32 or c == "\\" for c in value):
@@ -119,6 +131,12 @@ def settings():
     stale = integer("CACHE_STALE_SECONDS", 900, 30, 86400)
     if stale < cache:
         raise ConfigError("CACHE_STALE_SECONDS debe ser mayor o igual a CACHE_TTL_SECONDS.")
+    gate_enabled = flag("RADAR_GATE_ENABLED")
+    radar_mint = optional_pubkey("RADAR_MINT")
+    radar_min = threshold("RADAR_MIN_TOKENS", "0", 10 ** 18)
+    radar_decimals = integer("RADAR_TOKEN_DECIMALS", 6, 0, 18)
+    if gate_enabled and (not radar_mint or radar_min <= 0):
+        raise ConfigError("Con RADAR_GATE_ENABLED=1 define RADAR_MINT y RADAR_MIN_TOKENS mayores que cero.")
     return {
         "PORT": integer("PORT", 8008, 1024, 65535),
         "SOLANA_RPC_URL": validate_rpc(os.getenv("SOLANA_RPC_URL", DEFAULT_RPC)),
@@ -133,4 +151,9 @@ def settings():
         "TOP10_THRESHOLD": threshold("TOP10_THRESHOLD_PCT", "40", 100),
         "LARGEST_THRESHOLD": threshold("LARGEST_THRESHOLD_PCT", "10", 100),
         "LIQUIDITY_THRESHOLD": threshold("LIQUIDITY_THRESHOLD_USD", "10000", 1_000_000_000),
+        "RADAR_GATE_ENABLED": gate_enabled,
+        "RADAR_MINT": radar_mint,
+        "RADAR_MIN_TOKENS": radar_min,
+        "RADAR_TOKEN_DECIMALS": radar_decimals,
+        "RADAR_ACCESS_HOURS": integer("RADAR_ACCESS_HOURS", 24, 1, 720),
     }

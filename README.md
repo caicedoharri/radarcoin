@@ -2,6 +2,8 @@
 
 Aplicación local en español para examinar una mint de Solana. Genera un informe con permisos de emisión y congelación, suministro, concentración bruta, señales reproducibles, fuentes y hora UTC. Incluye una demo ficticia que funciona sin red, historial en SQLite y exportaciones JSON y CSV.
 
+La [edición de escritorio para Windows x64](desktop/README.md) abre el análisis en su propia ventana e incluye un instalador.
+
 ## Instalación en Windows 11
 
 En Windows x64 necesitas Python 3.12 o 3.11 y PowerShell. La instalación descarga dependencias gratuitas de PyPI. El análisis real requiere conexión con Solana. Abre PowerShell en la carpeta extraída `meme-radar-ai` y ejecuta los comandos de instalación y arranque.
@@ -57,6 +59,12 @@ Edita `.env` y reinicia la aplicación. Cada línea activa contiene un par liter
 | `TOP10_THRESHOLD_PCT` | `40` | Umbral estricto de concentración bruta de hasta diez cuentas |
 | `LARGEST_THRESHOLD_PCT` | `10` | Umbral estricto de concentración bruta de la mayor cuenta |
 | `LIQUIDITY_THRESHOLD_USD` | `10000` | Umbral inferior de liquidez del pool seleccionado |
+| `RADAR_GATE_ENABLED` | `0` | Activa el acceso con `$RADAR`; exige mint y umbral |
+| `RADAR_MINT` | Vacío | Dirección mint pública del token del proyecto |
+| `RADAR_MIN_TOKENS` | `0` | Cantidad mínima de `$RADAR` en unidades del token |
+| `RADAR_TOKEN_DECIMALS` | `6` | Decimales de la mint; confírmalos en cadena |
+| `RADAR_ACCESS_HOURS` | `24` | Horas de duración de una sesión verificada |
+| `SECRET_KEY` | Vacío | Clave de sesión para producción; si está vacía se genera al arrancar |
 
 Los RPC públicos de Solana desactivan `getTokenLargestAccounts`. El endpoint público de RpcNode también lo restringe. El MVP sigue leyendo los datos básicos y deja la concentración sin valor con la explicación correspondiente. Un endpoint autorizado que sirva ese método permite validar las cuentas y calcular la concentración. Guarda su URL en `.env` y, si usa un dominio nuevo, añádelo a `SOLANA_RPC_ALLOWED_HOSTS`. [Restricción de la RPC pública de Solana](https://solana.com/developers/docs/rpc/http/gettokenlargestaccounts) · [Alcance de los nodos públicos de RpcNode](https://rpcnode.dev/es/public-nodes)
 
@@ -79,6 +87,41 @@ Para usar la IA, inicia tu instalación local de Ollama con sus funciones en la 
 - `Verificado` indica un valor leído y validado en la fuente indicada. `Parcial` señala cobertura limitada o falta de corroboración. `No disponible` indica que no hay valor utilizable. `Obsoleto` conserva un valor anterior marcado con su hora original y excluido de las alertas vigentes. `Demo` identifica datos ficticios. Los informes del historial son instantáneas fechadas.
 
 La evaluación es informativa. Los umbrales no están calibrados estadísticamente. El MVP tiene cobertura parcial para extensiones Token-2022. La coordinación de wallets, el bloqueo de liquidez y la posibilidad de vender quedan fuera de su alcance. El servidor y la RPC pública están destinados al prototipo local. [Endpoints públicos de Solana](https://solana.com/developers/docs/references/clusters)
+
+## Acceso con `$RADAR` y Radar Pro
+
+La app incluye una puerta de acceso para holders. La página `/acceso` conecta una wallet compatible, solicita la firma de un mensaje y comprueba el saldo de la mint configurada con el RPC de Solana. La firma no es una transacción y no mueve fondos. Si el RPC no entrega todas las cuentas de token, el acceso se deniega.
+
+`/pro` es la beta de Radar Pro: guarda billeteras públicas y compara sus saldos entre instantáneas. La app básica, el análisis de mints, el historial y las exportaciones siguen siendo gratuitos y no requieren token.
+
+Para activarlo después del lanzamiento, edita `.env`:
+
+```dotenv
+RADAR_GATE_ENABLED=1
+RADAR_MINT=LA_MINT_VERIFICADA
+RADAR_MIN_TOKENS=1000000
+RADAR_TOKEN_DECIMALS=6
+RADAR_ACCESS_HOURS=24
+SECRET_KEY=UNA_CLAVE_LARGA_Y_ALEATORIA
+```
+
+El umbral se expresa en unidades del token, no en dólares. No se debe cambiar en silencio. La política y los casos de aceptación están en [PLAN_COMERCIAL.md](docs/lanzamiento/PLAN_COMERCIAL.md) y [TOKENOMICS_Y_UTILIDAD.md](docs/lanzamiento/TOKENOMICS_Y_UTILIDAD.md).
+
+## Web oficial y lanzamiento
+
+La web estática está en `sites/meme-radar/dist`. Incluye el logo del token, la demo, la descarga verificada, la explicación del acceso y la ficha de `$RADAR`. Para previsualizarla:
+
+```powershell
+.\.venv\Scripts\python.exe -m http.server 8010 --directory .\sites\meme-radar\dist
+```
+
+Abre [http://127.0.0.1:8010](http://127.0.0.1:8010). La descarga se sirve en dos partes y el navegador verifica el SHA-256 antes de guardar el `.EXE`. Después de crear la moneda, publica la mint con:
+
+```powershell
+.\.venv\Scripts\python.exe .\sites\meme-radar\publish_mint.py LA_MINT_VERIFICADA --pumpfun https://pump.fun/coin/LA_MINT_VERIFICADA
+```
+
+La guía completa está en [GUIA_LANZAMIENTO_PUMP_FUN.md](docs/lanzamiento/GUIA_LANZAMIENTO_PUMP_FUN.md). El calendario de X está en [CALENDARIO_X.md](docs/lanzamiento/CALENDARIO_X.md) y los textos de prensa en [KIT_PRENSA.md](docs/lanzamiento/KIT_PRENSA.md).
 
 ## Historial y exportaciones
 

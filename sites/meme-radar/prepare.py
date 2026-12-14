@@ -65,6 +65,7 @@ def main(executable, capture):
             "installer-platform": f"Windows x64 · Versión {release[1]} · Acceso básico gratuito",
             "installer-size": f"({size_es})",
             "download-status": f"{size_es} · Se verifica SHA-256 antes de guardar.",
+            "installer-hash": fingerprint,
             "installer-meta": f"Windows x64 · v{release[1]} · Sin registro",
         }
         spanish_source = spanish_html.read_text(encoding="utf-8")

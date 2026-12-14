@@ -219,6 +219,11 @@
                 <input id="report-file" class="file-input" type="file" accept=".json,application/json" aria-describedby="report-note">
               </div>
             </div>
+            <div class="live-check">
+              <label class="sr-only" for="live-address">Consulta en vivo</label>
+              <input id="live-address" type="text" autocomplete="off" spellcheck="false" placeholder="Pega una dirección mint o wallet de Solana para ver datos públicos en vivo">
+              <button type="button" class="action main-action compact" id="live-check-button">Consultar en vivo</button>
+            </div>
             <div class="report-body">
               <div class="report-head">
                 <div class="report-token">
@@ -321,7 +326,9 @@
             Descargar instalador .EXE <span class="download-size" id="installer-size">(23,3 MiB)</span>
           </button>
           <p class="fine download-status" id="download-status" role="status">23,3 MiB · Se verifica SHA-256 antes de guardar.</p>
+          <p class="download-trust">Herramienta de solo lectura · Nunca pide tu frase semilla ni tu clave privada · La demo no necesita conectar ninguna wallet</p>
           <p class="download-hash">SHA-256: <code id="installer-hash">9be1802b3ed7c555667b6cf7564962ab140ad4d22aaef3aae2b47a4bf30d58df</code></p>
+          <p class="download-hash"><a href="https://www.virustotal.com/gui/search/9be1802b3ed7c555667b6cf7564962ab140ad4d22aaef3aae2b47a4bf30d58df" target="_blank" rel="noopener noreferrer">Verifica este SHA-256 en VirusTotal ↗</a></p>
           <p class="download-meta" id="installer-meta">Windows x64 · v1.2.0 · Sin registro</p>
           <details class="download-details">
             <summary>Requisitos y comprobación del archivo</summary>

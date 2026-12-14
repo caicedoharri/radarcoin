@@ -1882,3 +1882,52 @@ nav a:hover::after { opacity: 1; transform: scaleX(1); }
   .main-action:hover,
   .hero-art-frame:hover { transform: none; }
 }
+
+.live-check {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.live-check input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid rgba(96, 135, 150, 0.35);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.live-check input::placeholder {
+  color: var(--dim);
+  font-family: var(--font-main);
+}
+
+.live-check input:focus {
+  outline: none;
+  border-color: rgba(104, 248, 96, 0.6);
+  box-shadow: 0 0 0 3px rgba(76, 255, 54, 0.12);
+}
+
+.live-check .action { flex: none; }
+
+.download-trust {
+  margin: 0 auto 4px;
+  color: #8fd98a;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.download-hash a {
+  color: #b9f7a8;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .live-check { flex-direction: column; }
+  .live-check .action { width: 100%; }
+}

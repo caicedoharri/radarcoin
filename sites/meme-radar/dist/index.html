@@ -219,6 +219,11 @@
                 <input id="report-file" class="file-input" type="file" accept=".json,application/json" aria-describedby="report-note">
               </div>
             </div>
+            <div class="live-check">
+              <label class="sr-only" for="live-address">Live check</label>
+              <input id="live-address" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a Solana mint or wallet address to check live public data">
+              <button type="button" class="action main-action compact" id="live-check-button">Check live</button>
+            </div>
             <div class="report-body">
               <div class="report-head">
                 <div class="report-token">
@@ -321,7 +326,9 @@
             Download installer .EXE <span class="download-size" id="installer-size">(23.3 MiB)</span>
           </button>
           <p class="fine download-status" id="download-status" role="status">23.3 MiB · SHA-256 is verified before saving.</p>
+          <p class="download-trust">Read-only tool · Never asks for your seed phrase or private key · The demo needs no wallet connection</p>
           <p class="download-hash">SHA-256: <code id="installer-hash">9be1802b3ed7c555667b6cf7564962ab140ad4d22aaef3aae2b47a4bf30d58df</code></p>
+          <p class="download-hash"><a href="https://www.virustotal.com/gui/search/9be1802b3ed7c555667b6cf7564962ab140ad4d22aaef3aae2b47a4bf30d58df" target="_blank" rel="noopener noreferrer">Verify this SHA-256 on VirusTotal ↗</a></p>
           <p class="download-meta" id="installer-meta">Windows x64 · v1.2.0 · No sign-up</p>
           <details class="download-details">
             <summary>Requirements and file check</summary>

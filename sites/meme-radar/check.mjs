@@ -44,4 +44,7 @@ const demoEs = await object("assets/demo-es.json");
 assert.equal(readReport(demoEs, "es").mode, "DATOS SIMULADOS");
 assert.equal(readReport(demoEs, "es").name, "Patito Cósmico");
 assert.equal(readReport(demoEs, "es").rows[1][1], "1.000.000");
+assert.ok(html.includes("virustotal.com/gui/search/" + metadata.sha256));
+assert.ok(html.includes('id="live-address"'));
+assert.ok(htmlEs.includes("virustotal.com/gui/search/" + metadata.sha256));
 console.log("Site verified · identical installer, integrity check, viewer and local resources.");

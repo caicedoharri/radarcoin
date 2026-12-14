@@ -22,6 +22,17 @@ const TEXT = {
     verifiedReady: "SHA-256 verified. The installer is ready in your downloads.",
     timeout: "Download timed out. Please try again.",
     onSolana: "Pump.fun · on Solana",
+    liveData: "LIVE DATA",
+    liveInvalid: "Enter a valid Solana address (base58, 32-44 characters).",
+    liveReading: "Reading public Solana data…",
+    liveDone: "Live public data · Read-only · No wallet connected",
+    notFound: "No account found at that address.",
+    unsupported: "That address is neither a mint nor a wallet. Paste a mint or wallet address.",
+    rpcError: "The public Solana RPC is not available right now. Try again later.",
+    liveMintNote: "Live public data from the Solana network (read-only). Concentration is a gross estimate from the largest token accounts.",
+    liveWalletNote: "Live public data from the Solana network (read-only). Balances are public on-chain account data.",
+    solBalance: "SOL balance", tokenAccounts: "Token accounts", accountType: "Account type", walletWord: "Wallet",
+    decimal: ".",
     separator: ","
   },
   es: {
@@ -47,6 +58,17 @@ const TEXT = {
     verifiedReady: "SHA-256 verificado. El instalador está listo en tus descargas.",
     timeout: "Tiempo de descarga agotado. Vuelve a intentarlo.",
     onSolana: "Pump.fun · en Solana",
+    liveData: "DATOS EN VIVO",
+    liveInvalid: "Introduce una dirección de Solana válida (base58, 32-44 caracteres).",
+    liveReading: "Leyendo datos públicos de Solana…",
+    liveDone: "Datos públicos en vivo · Solo lectura · Sin wallet conectada",
+    notFound: "No se encontró ninguna cuenta en esa dirección.",
+    unsupported: "Esa dirección no es ni un mint ni una billetera. Pega una dirección mint o de wallet.",
+    rpcError: "El RPC público de Solana no está disponible ahora. Inténtalo más tarde.",
+    liveMintNote: "Datos públicos en vivo de la red de Solana (solo lectura). La concentración es una estimación bruta a partir de las cuentas de token más grandes.",
+    liveWalletNote: "Datos públicos en vivo de la red de Solana (solo lectura). Los saldos son datos públicos de la cuenta en cadena.",
+    solBalance: "Saldo SOL", tokenAccounts: "Cuentas de token", accountType: "Tipo de cuenta", walletWord: "Billetera",
+    decimal: ",",
     separator: "."
   }
 };
@@ -129,10 +151,9 @@ export async function verifyInstaller(parts, metadata, hash = crypto.subtle, lan
   return merged;
 }
 
-function drawReport(report) {
+function drawView(view) {
   const lang = pageLang();
   const texts = TEXT[lang];
-  const view = readReport(report, lang);
   document.querySelector("#report-mode").textContent = view.mode;
   document.querySelector("#report-name").textContent = view.name;
   document.querySelector("#report-reading").textContent = view.explanation;
@@ -151,6 +172,127 @@ function drawReport(report) {
     return row;
   });
   document.querySelector("#report-metrics").replaceChildren(...cards);
+}
+
+function drawReport(report) {
+  drawView(readReport(report, pageLang()));
+}
+
+const SOLANA_RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+const TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const SYSTEM_PROGRAM_ID = "11111111111111111111111111111111";
+
+async function rpcCall(method, params) {
+  for (const endpoint of SOLANA_RPCS) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        signal: AbortSignal.timeout(20000)
+      });
+      const payload = await response.json().catch(() => null);
+      if (response.ok && payload && !payload.error) return payload.result;
+    } catch {
+      // Try the next public endpoint.
+    }
+  }
+  throw new Error("rpc");
+}
+
+function formatUiAmount(raw, decimals, separator, decimalPoint) {
+  const digits = String(raw).replace(/^0+(?=\d)/, "").padStart(decimals + 1, "0");
+  const integer = decimals ? digits.slice(0, -decimals) : digits;
+  const fraction = decimals ? digits.slice(-decimals).replace(/0+$/, "") : "";
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+  return fraction ? grouped + decimalPoint + fraction : grouped;
+}
+
+async function lookupLive(address, lang) {
+  const texts = TEXT[lang];
+  const info = await rpcCall("getAccountInfo", [address, { encoding: "jsonParsed" }]);
+  if (!info || !info.value) throw new Error(texts.notFound);
+  const owner = info.value.owner;
+  const parsed = info.value.data && info.value.data.parsed ? info.value.data.parsed : null;
+  const short = address.slice(0, 6) + "..." + address.slice(-6);
+  if (owner === TOKEN_PROGRAM_ID && parsed && parsed.type === "mint") {
+    const mintInfo = parsed.info;
+    const total = Number(mintInfo.supply) / 10 ** mintInfo.decimals;
+    let top10 = texts.noData;
+    try {
+      const largest = await rpcCall("getTokenLargestAccounts", [address]);
+      const sum = largest.value.slice(0, 10).reduce((acc, entry) => acc + (entry.uiAmount || 0), 0);
+      if (total > 0) top10 = (sum / total * 100).toFixed(1) + "%";
+    } catch {
+      top10 = texts.noData;
+    }
+    return {
+      mode: texts.liveData,
+      name: short,
+      explanation: texts.liveMintNote,
+      rows: [
+        [texts.program, "SPL Token"],
+        [texts.supply, formatUiAmount(mintInfo.supply, mintInfo.decimals, texts.separator, texts.decimal)],
+        [texts.mintAuthority, mintInfo.mintAuthority ? texts.active : texts.noAuthority],
+        [texts.top10, top10]
+      ]
+    };
+  }
+  if (owner === SYSTEM_PROGRAM_ID) {
+    let tokenCount = texts.noData;
+    try {
+      const accounts = await rpcCall("getTokenAccountsByOwner",
+        [address, { programId: TOKEN_PROGRAM_ID }, { encoding: "jsonParsed" }]);
+      tokenCount = String(accounts.value.length);
+    } catch {
+      tokenCount = texts.noData;
+    }
+    const sol = formatUiAmount(String(info.value.lamports), 9, texts.separator, texts.decimal);
+    return {
+      mode: texts.liveData,
+      name: short,
+      explanation: texts.liveWalletNote,
+      rows: [
+        [texts.solBalance, sol + " SOL"],
+        [texts.tokenAccounts, tokenCount],
+        [texts.accountType, texts.walletWord],
+        [texts.program, "Solana"]
+      ]
+    };
+  }
+  throw new Error(texts.unsupported);
+}
+
+function setupLive() {
+  const lang = pageLang();
+  const texts = TEXT[lang];
+  const input = document.querySelector("#live-address");
+  const button = document.querySelector("#live-check-button");
+  const hint = document.querySelector("#report-note");
+  if (!input || !button || !hint) return;
+  const run = async () => {
+    const address = input.value.trim();
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) {
+      hint.textContent = texts.liveInvalid;
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    hint.textContent = texts.liveReading;
+    try {
+      drawView(await lookupLive(address, lang));
+      hint.textContent = texts.liveDone;
+    } catch (error) {
+      hint.textContent = error.message === "rpc" || error.name === "TimeoutError"
+        ? texts.rpcError : error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  button.addEventListener("click", run);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") run();
+  });
 }
 
 async function readJson(path) {
@@ -251,6 +393,7 @@ async function setupMint() {
 
 if (typeof document !== "undefined") {
   setupDemo();
+  setupLive();
   setupDownload();
   setupMint();
 }

@@ -48,4 +48,6 @@ assert.ok(html.includes("virustotal.com/gui/search/" + metadata.sha256));
 assert.ok(html.includes('id="live-address"'));
 assert.ok(htmlEs.includes("virustotal.com/gui/search/" + metadata.sha256));
 assert.ok(htmlEs.includes(metadata.sha256));
+assert.ok(htmlEs.includes("downloads/" + metadata.filename));
+assert.ok(!htmlEs.includes("Meme-Radar-Setup"));
 console.log("Site verified · identical installer, integrity check, viewer and local resources.");

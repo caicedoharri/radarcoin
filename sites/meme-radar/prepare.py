@@ -75,6 +75,8 @@ def main(executable, capture):
                 raise ValueError(f"No se encontró una sola etiqueta ES para {identifier}.")
         spanish_source = re.sub(r"virustotal\.com/gui/search/[a-f0-9]{64}",
                                 f"virustotal.com/gui/search/{fingerprint}", spanish_source)
+        spanish_source = re.sub(r'href="\.\./downloads/[^"]+\.exe"',
+                                f'href="../downloads/{executable.name}"', spanish_source)
         spanish_html.write_text(spanish_source, encoding="utf-8")
     print(f"{executable.name} verificado · SHA-256 {fingerprint}")
 

@@ -85,6 +85,43 @@ y Microsoft Defender no detectan nada si es así. Nunca subas el archivo
 comprimido con contraseña: VirusTotal no puede analizarlo y eso sí genera
 desconfianza.
 
+### Resultado real (14/12/2026) y envíos de falso positivo
+
+Escaneo del instalador actual (`RadarCoin.exe`, SHA-256
+`ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318`):
+**4/61** motores marcan: CrowdStrike (`Win/malicious_confidence_60%`),
+SecureAge (`Malicious`), Symantec (`ML.Attribute.HighConfidence`) y
+Trapmine (`Suspicious.low.ml.score`). **Microsoft y Kaspersky:
+Undetected**; BitDefender: timeout (sin veredicto). Son heurísticas ML sobre
+un instalador nuevo sin firma que lleva su payload como recurso ZIP
+(etiquetas `obfuscated`, `detect-debug-environment`, `calls-wmi` de VT);
+el código del instalador solo extrae su payload, crea la clave estándar de
+desinstalación y abre la app. La web lo declara tal cual junto a la descarga.
+
+Envíos recomendados (con el `.exe` y el SHA-256 de arriba):
+
+- **Norton/Symantec**: formulario de falso positivo de Norton Support
+  (support.norton.com → programas de envío) adjuntando el archivo.
+- **Microsoft**: no hace falta (Undetected); opcional en
+  microsoft.com/en-us/wdsi/filesubmission si cambiara.
+- **CrowdStrike/SecureAge/Trapmine**: requieren cuenta/soporte; opcionales.
+
+Texto listo para pegar en los formularios (inglés):
+
+> False positive request. File: RadarCoin.exe (MEME RADAR 1.2.1 installer,
+> SHA-256 ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318).
+> It is an unsigned .NET self-extracting installer that embeds a verified
+> ZIP payload (Python runtime + this open-source app) as a manifest resource,
+> extracts it under the user's profile, writes the standard uninstall registry
+> key and launches the app. No network access in the installer stub, no
+> persistence beyond its uninstall entry. Source: github.com/caicedoharri/radarcoin.
+> Microsoft and Kaspersky report Undetected on VirusTotal. Please whitelist
+> by hash and address reputation.
+
+La corrección definitiva a medio plazo es firmar con Authenticode (certificado
+OV, de pago anual) y acumular reputación con cada envío aceptado. Si se
+recompila el instalador, el SHA-256 cambia y hay que repetir escaneo y envíos.
+
 ## Sobre el dominio .app
 
 `.app` no es un problema: obliga a HTTPS (Cloudflare Pages lo emite), es un

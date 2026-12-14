@@ -11,10 +11,13 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: AssemblyTitle("MEME RADAR")]
+[assembly: AssemblyTitle("RadarCoin")]
 [assembly: AssemblyProduct("MEME RADAR")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyCompany("RadarCoin — radarcoin.app")]
+[assembly: AssemblyDescription("MEME RADAR installer for Windows (radarcoin.app)")]
+[assembly: AssemblyCopyright("Copyright © 2026 RadarCoin")]
+[assembly: AssemblyVersion("1.2.1.0")]
+[assembly: AssemblyFileVersion("1.2.1.0")]
 
 internal sealed class RadarWindow : Form
 {

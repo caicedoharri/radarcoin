@@ -55,8 +55,8 @@ def main(executable, capture):
         source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", source)
         if count != 1:
             raise ValueError(f"No se encontró una sola etiqueta para {identifier}.")
-    source = re.sub(r"virustotal\.com/gui/search/[a-f0-9]{64}",
-                    f"virustotal.com/gui/search/{fingerprint}", source)
+    source = re.sub(r"virustotal\.com/gui/file/[a-f0-9]{64}",
+                    f"virustotal.com/gui/file/{fingerprint}", source)
     html.write_text(source, encoding="utf-8")
     spanish_html = BUILD / "es" / "index.html"
     if spanish_html.exists():
@@ -73,8 +73,8 @@ def main(executable, capture):
             spanish_source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", spanish_source)
             if count != 1:
                 raise ValueError(f"No se encontró una sola etiqueta ES para {identifier}.")
-        spanish_source = re.sub(r"virustotal\.com/gui/search/[a-f0-9]{64}",
-                                f"virustotal.com/gui/search/{fingerprint}", spanish_source)
+        spanish_source = re.sub(r"virustotal\.com/gui/file/[a-f0-9]{64}",
+                                f"virustotal.com/gui/file/{fingerprint}", spanish_source)
         spanish_source = re.sub(r'href="\.\./downloads/[^"]+\.exe"',
                                 f'href="../downloads/{executable.name}"', spanish_source)
         spanish_html.write_text(spanish_source, encoding="utf-8")

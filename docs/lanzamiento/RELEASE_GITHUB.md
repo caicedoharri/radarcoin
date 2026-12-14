@@ -39,7 +39,7 @@ Las notas listas para pegar están en `release-notes-v1.2.2.md` (raíz).
 ## MEME RADAR 1.2.1
 
 Windows x64 installer (23.3 MiB).
-SHA-256: 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28
+SHA-256: 0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06
 
 Read-only Solana analysis: mints, permissions and public wallets.
 The app never asks for your seed phrase or private key, never connects a
@@ -94,7 +94,7 @@ Trapmine (`Suspicious.low.ml.score`). **Microsoft y Kaspersky:
 Undetected**; BitDefender: timeout (sin veredicto).
 
 Escaneo del instalador actual `RadarCoin.exe` 1.2.2 (SHA-256
-`65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28`):
+`0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06`):
 **4/42** motores marcan: **Microsoft** (`Program:Win32/Wacapew.C!ml`),
 SecureAge (`Malicious`), Symantec (`ML.Attribute.HighConfidence`) y
 Trapmine (`Malicious.moderate.ml.score`). Kaspersky y BitDefender:
@@ -102,6 +102,9 @@ Trapmine (`Malicious.moderate.ml.score`). Kaspersky y BitDefender:
 un instalador nuevo sin firma que lleva su payload como recurso ZIP;
 el código del instalador solo extrae su payload, crea la clave estándar de
 desinstalación y abre la app. La web lo declara tal cual junto a la descarga.
+La 1.2.3 con Inno Setup (SHA-256 en los pasos de arriba) está pendiente de
+escaneo: al recompilar cambia el hash y hay que repetir el análisis antes de
+afirmar ningún conteo.
 
 Envíos recomendados (con el `.exe` y el SHA-256 de arriba), en este orden:
 
@@ -116,8 +119,8 @@ Envíos recomendados (con el `.exe` y el SHA-256 de arriba), en este orden:
 
 Texto listo para pegar en los formularios (inglés):
 
-> False positive request. File: RadarCoin.exe (MEME RADAR 1.2.2 installer,
-> SHA-256 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28).
+> False positive request. File: RadarCoin.exe (MEME RADAR 1.2.3 installer,
+> SHA-256 0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06).
 > It is an unsigned .NET self-extracting installer that embeds a verified
 > ZIP payload (Python runtime + this open-source app) as a manifest resource,
 > extracts it under the user's profile, writes the standard uninstall registry

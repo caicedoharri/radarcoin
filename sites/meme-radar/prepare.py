@@ -28,7 +28,7 @@ def main(executable, capture):
         screen.resize((900, round(screen.height * 900 / screen.width)), Image.Resampling.LANCZOS).save(
             assets / "ventana.webp", quality=86
         )
-    version = "1.2.2"  # El archivo se distribuye como RadarCoin.exe; la versión vive en windows.json.
+    version = "1.2.3"  # El archivo se distribuye como RadarCoin.exe; la versión vive en windows.json.
     if executable.name != "RadarCoin.exe":
         raise ValueError("El archivo debe llamarse RadarCoin.exe.")
     binary = executable.read_bytes()

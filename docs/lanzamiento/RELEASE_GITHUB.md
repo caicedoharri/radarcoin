@@ -1,4 +1,4 @@
-# GitHub Release v1.2.0 — notas y pasos
+# GitHub Release v1.2.1 — notas y pasos
 
 Este repositorio aún no tiene remoto de GitHub: la release se crea cuando se
 suba el repo (o directamente desde la web de GitHub). El instalador ya está
@@ -7,24 +7,24 @@ exactos) y un espejo de descarga.
 
 ## Crear la release
 
-Desde la web: repo → **Releases** → **Draft a new release** → tag `v1.2.0` →
-subir `release/Meme-Radar-Setup-1.2.0-x64.exe` → pegar las notas de abajo →
+Desde la web: repo → **Releases** → **Draft a new release** → tag `v1.2.1` →
+subir `release/Meme-Radar-Setup-1.2.1-x64.exe` → pegar las notas de abajo →
 **Publish release**.
 
 O con GitHub CLI (tras `gh auth login` y añadir el remoto):
 
 ```powershell
-gh release create v1.2.0 release/Meme-Radar-Setup-1.2.0-x64.exe `
-  --title "MEME RADAR 1.2.0" --notes-file release-notes-v1.2.0.md
+gh release create v1.2.1 release/Meme-Radar-Setup-1.2.1-x64.exe `
+  --title "MEME RADAR 1.2.1" --notes-file release-notes-v1.2.1.md
 ```
 
 ## Notas de la release (copiar tal cual)
 
 ```markdown
-## MEME RADAR 1.2.0
+## MEME RADAR 1.2.1
 
 Windows x64 installer (23.3 MiB).
-SHA-256: 9be1802b3ed7c555667b6cf7564962ab140ad4d22aaef3aae2b47a4bf30d58df
+SHA-256: ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318
 
 Read-only Solana analysis: mints, permissions and public wallets.
 The app never asks for your seed phrase or private key, never connects a
@@ -43,7 +43,7 @@ Estado: la subida automática quedó parada en el reCAPTCHA de VirusTotal
 ### Paso 1 — el archivo (puede hacerse antes de Cloudflare)
 
 1. En virustotal.com, pestaña **FILE** → **Choose file** →
-   `release/Meme-Radar-Setup-1.2.0-x64.exe` (sin comprimir, sin clave) →
+   `release/Meme-Radar-Setup-1.2.1-x64.exe` (sin comprimir, sin clave) →
    **Confirm upload** (reCAPTCHA «I am not a robot»).
 2. Espera el análisis completo (30–120 s) y copia la URL del informe
    (`https://www.virustotal.com/gui/file/<SHA-256>/...`) y el conteo real

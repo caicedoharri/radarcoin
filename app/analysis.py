@@ -122,6 +122,14 @@ class Analyzer:
         finally:
             self.concurrent.release()
 
+    def discover(self, mint):
+        if not self.concurrent.acquire(blocking=False):
+            raise SolanaError("busy", "Hay análisis en curso. Inténtalo de nuevo en unos segundos.")
+        try:
+            return self.solana.discover_groups(mint)
+        finally:
+            self.concurrent.release()
+
     def demo(self):
         instant = utc_now()
         metrics, accounts, pool = sample(instant)

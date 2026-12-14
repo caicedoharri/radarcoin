@@ -96,7 +96,7 @@ def build(args):
         with ZipFile(archive) as package:
             if package.testzip() is not None:
                 raise RuntimeError("Falló la comprobación de integridad del instalador.")
-        final = args.output.resolve() / "Meme-Radar-Setup-1.2.0-x64.exe"
+        final = args.output.resolve() / "Meme-Radar-Setup-1.2.1-x64.exe"
         staged = work / final.name
         compile_exe(args.compiler, "Setup.cs", staged, setup_refs, "/resource:" + str(archive) + ",RadarPayload")
         staged.replace(final)

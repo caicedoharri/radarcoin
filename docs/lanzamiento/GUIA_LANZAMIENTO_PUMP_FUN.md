@@ -8,8 +8,8 @@ Esta guía deja el lanzamiento listo para ejecutar, pero **no crea la moneda por
 
 | Elemento | Estado |
 | --- | --- |
-| App de Windows 1.2.0 | Instalación, demo, exportaciones y desinstalación verificadas |
-| Web oficial | Entrega estática en `release/Meme-Radar-Web-1.2.0.zip` |
+| App de Windows 1.2.1 | Instalación, demo, exportaciones y desinstalación verificadas |
+| Web oficial | Entrega estática en `release/radarcoin.app-web.zip` |
 | Logo del token | `release/Meme-Radar-PumpFun.png` (1024 × 1024) |
 | Banner de X | `assets/brand/meme-radar-x-banner.png` (1500 × 500) |
 | Acceso con `$RADAR` | Implementado; se activa al configurar la mint y el umbral |

@@ -83,10 +83,10 @@ def demo():
     return redirect(url_for("main.report", report_id=db.store(report)), code=303)
 
 
-def wallets_page(addresses=(), results=(), error=None, status=200):
+def wallets_page(addresses=(), results=(), error=None, status=200, discovery=None, discovery_mint=""):
     return render_template(
         "wallets.html", addresses="\n".join(addresses), results=results,
-        error=error, max_wallets=MAX_WALLETS,
+        error=error, max_wallets=MAX_WALLETS, discovery=discovery, discovery_mint=discovery_mint,
     ), status
 
 
@@ -111,6 +111,24 @@ def wallets():
     except SolanaError as error:
         return wallets_page(addresses, error=redact(str(error)), status=RPC_STATUS.get(error.code, 503))
     return wallets_page(addresses, results=redact(results))
+
+
+@main.post("/descubrir")
+def discover():
+    check_form()
+    mint_input = request.form.get("mint", "")
+    try:
+        address = parse_mint(mint_input)
+    except ValueError as error:
+        return wallets_page(error=str(error), discovery_mint=mint_input, status=422)
+    if any(secret in address for secret in private_values()):
+        return wallets_page(error="Introduce únicamente la dirección pública del token.", discovery_mint=address, status=422)
+    try:
+        result = current_app.extensions["analyzer"].discover(address)
+    except SolanaError as error:
+        return wallets_page(error=redact(str(error)), discovery_mint=address,
+                            status=RPC_STATUS.get(error.code, 503))
+    return wallets_page(discovery=redact(result), discovery_mint=address)
 
 
 @main.get("/historial")

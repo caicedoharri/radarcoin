@@ -1,7 +1,9 @@
 """Read-only normalization of mint and token account data from Solana JSON-RPC."""
 
+import math
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 from itertools import islice
 from urllib.parse import urlsplit
@@ -28,6 +30,7 @@ SUPPLY = "getTokenSupply"
 LARGEST = "getTokenLargestAccounts"
 BALANCE = "getBalance"
 TOKENS_BY_OWNER = "getTokenAccountsByOwner"
+SIGNATURES = "getSignaturesForAddress"
 PUBLIC_HOSTS_WITHOUT_LARGEST = frozenset({
     "api.mainnet.solana.com", "api.mainnet-beta.solana.com", "public-solana-mainnet.rpcnode.dev",
 })
@@ -184,6 +187,58 @@ def _extensions(info, space, mint):
     return sorted(entries), sorted(set(entries) - interpreted), metadata
 
 
+def _activity_score(sol_amount, token_accounts, signatures):
+    """Transparent 0-100 activity score from public, observable data only."""
+    sol_points = 0.0
+    if sol_amount is not None:
+        try:
+            sol_points = min(30.0, math.log1p(float(Decimal(str(sol_amount)))) * 6)
+        except (ValueError, OverflowError):
+            sol_points = 0.0
+    tx_points = min(signatures, 100) / 100 * 40
+    diversity_points = min(token_accounts, 50) / 50 * 30
+    return int(round(tx_points + diversity_points + sol_points))
+
+
+def _group_wallets(wallets):
+    """Greedy grouping by shared token mints (Jaccard >= 0.25 or >= 2 shared mints)."""
+    buckets = []
+    for wallet in wallets:
+        mints = set(wallet["mints"])
+        placed = False
+        for bucket in buckets:
+            union = set().union(*(member["mints"] for member in bucket)) if bucket else set()
+            shared = len(mints & union)
+            jaccard = shared / len(mints | union) if (mints | union) else 0.0
+            if shared >= 2 or jaccard >= 0.25:
+                bucket.append(wallet)
+                placed = True
+                break
+        if not placed:
+            buckets.append([wallet])
+    groups = []
+    for index, bucket in enumerate(buckets):
+        if len(bucket) > 1:
+            common = set(bucket[0]["mints"])
+            for member in bucket[1:]:
+                common &= set(member["mints"])
+        else:
+            common = set(bucket[0]["mints"])
+        total_sol = sum(
+            (Decimal(str(member["sol"])) for member in bucket if member["sol"] is not None),
+            Decimal(0),
+        )
+        groups.append({
+            "label": f"Grupo {chr(65 + index) if index < 26 else index + 1}",
+            "members": [member["address"] for member in bucket],
+            "member_count": len(bucket),
+            "avg_score": int(round(sum(member["score"] for member in bucket) / len(bucket))),
+            "common_mints": sorted(common)[:10],
+            "total_sol": decimal_text(total_sol),
+        })
+    return groups
+
+
 class Solana:
     def __init__(self, url, http):
         self.url = url
@@ -318,6 +373,116 @@ class Solana:
             return [self.fetch_wallet(address) for address in addresses]
         with ThreadPoolExecutor(max_workers=3) as executor:
             return list(executor.map(self.fetch_wallet, addresses))
+
+    def wallet_activity(self, address, limit=100):
+        """Recent transaction signatures for a public address (read-only)."""
+        try:
+            entries = self._rpc(SIGNATURES, address, with_context=False, limit=limit)
+        except SolanaError:
+            return {"status": UNAVAILABLE, "signatures": 0, "failed": 0, "latest_at": None}
+        if not isinstance(entries, list):
+            return {"status": UNAVAILABLE, "signatures": 0, "failed": 0, "latest_at": None}
+        times = [
+            entry["blockTime"] for entry in entries
+            if isinstance(entry, dict) and type(entry.get("blockTime")) is int
+        ]
+        failed = sum(1 for entry in entries if isinstance(entry, dict) and entry.get("err") is not None)
+        latest = None
+        if times:
+            latest = datetime.fromtimestamp(max(times), tz=timezone.utc).isoformat().replace("+00:00", "Z")
+        return {"status": "verificado", "signatures": len(entries), "failed": failed, "latest_at": latest}
+
+    def largest_owners(self, mint, limit=12):
+        """Resolve the owners of the largest token accounts of a mint."""
+        audit, notes = {}, []
+        rows, status = self._read_largest(mint, None, audit, notes)
+        if status == UNAVAILABLE and urlsplit(self.url).hostname != "api.mainnet-beta.solana.com":
+            official = Solana("https://api.mainnet-beta.solana.com", self.http)
+            alt_rows, alt_status = official._read_largest(mint, None, {}, notes)
+            if alt_status != UNAVAILABLE and alt_rows:
+                rows, status = alt_rows, alt_status
+                notes.append("Las cuentas más grandes se consultaron en el RPC oficial de Solana como respaldo.")
+        if status == UNAVAILABLE or not rows:
+            raise SolanaError(
+                "discovery_unavailable",
+                "No se pudieron obtener las cuentas más grandes de este token en el RPC configurado "
+                "ni en el respaldo oficial. Configura un proveedor RPC que admita "
+                "getTokenLargestAccounts en tu .env para usar el descubrimiento.",
+            )
+        owners, order = {}, []
+        for token_account, amount, decimals in rows:
+            try:
+                account, _evidence = self._rpc(ACCOUNT, token_account, encoding="jsonParsed")
+            except SolanaError:
+                continue
+            owner = None
+            if isinstance(account, dict):
+                data = account.get("data") or {}
+                parsed = data.get("parsed") or {} if isinstance(data, dict) else {}
+                info = parsed.get("info") or {} if isinstance(parsed, dict) else {}
+                owner = _address(info.get("owner")) if isinstance(info, dict) else None
+            if owner is None:
+                continue
+            if owner not in owners:
+                order.append(owner)
+                owners[owner] = {
+                    "address": owner, "token_account": token_account,
+                    "amount_raw": amount, "decimals": decimals,
+                }
+            if len(order) >= limit:
+                break
+        if not owners:
+            raise SolanaError(
+                "discovery_unavailable",
+                "No se pudo resolver el dueño de las cuentas más grandes de este token.",
+            )
+        return [owners[address] for address in order]
+
+    def discover_groups(self, mint, holder_limit=12):
+        """Find active wallets from a mint's largest holders and group them by shared tokens."""
+        mint = parse_mint(mint)
+        owners = self.largest_owners(mint, holder_limit)
+        wallets = []
+        for owner in owners:
+            data = self.fetch_wallet(owner["address"])
+            activity = self.wallet_activity(owner["address"])
+            mints = sorted({
+                token["mint"]
+                for program in data["token_programs"] for token in program["tokens"]
+            })
+            token_accounts = sum(
+                token["accounts"]
+                for program in data["token_programs"] for token in program["tokens"]
+            )
+            sol = data["sol"]["amount"]
+            wallets.append({
+                "address": owner["address"],
+                "score": _activity_score(sol, token_accounts, activity["signatures"]),
+                "sol": sol,
+                "token_accounts": token_accounts,
+                "mints": mints,
+                "mint_count": len(mints),
+                "recent_txs": activity["signatures"],
+                "failed_txs": activity["failed"],
+                "last_activity": activity["latest_at"],
+                "activity_status": activity["status"],
+                "seed_mint_amount_raw": owner["amount_raw"],
+            })
+        wallets.sort(key=lambda wallet: (-wallet["score"], wallet["address"]))
+        status = "verificado" if all(w["activity_status"] == "verificado" for w in wallets) else "parcial"
+        return {
+            "mint": mint,
+            "status": status,
+            "observed_at": utc_now(),
+            "holders_examined": len(owners),
+            "wallets": wallets,
+            "groups": _group_wallets(wallets),
+            "notes": [
+                "Puntuación de actividad (0-100): firmas recientes (40), diversidad de tokens (30) y saldo SOL (30).",
+                "Los grupos se forman por tokens compartidos entre billeteras; no son etiquetas de identidad.",
+                "La concentración y el seguimiento requieren métodos RPC que algunos proveedores públicos no admiten.",
+            ],
+        }
 
     def _mint(self, mint):
         account, evidence = self._rpc(ACCOUNT, mint, encoding="jsonParsed")

@@ -15,11 +15,11 @@
 
 ## Primera entrega
 
-La web presenta la app de Windows, la descarga y un visor gratuito para informes demo o JSON exportados. La aplicación instalada consulta Solana y guarda el historial. La evidencia incluye el control del instalador 1.2.0, las pruebas automatizadas y la revisión histórica de 100 mints con 20 cruces independientes en los campos disponibles.
+La web presenta la app de Windows, la descarga y un visor gratuito para informes demo o JSON exportados. La aplicación instalada consulta Solana y guarda el historial. La evidencia incluye el control del instalador 1.2.1, las pruebas automatizadas y la revisión histórica de 100 mints con 20 cruces independientes en los campos disponibles.
 
 | Línea de trabajo | Primera acción | Condición de activación |
 | --- | --- | --- |
-| Básico gratuito | Mostrar la demo y distribuir Windows 1.2.0 | Descarga comprobada y versión identificada |
+| Básico gratuito | Mostrar la demo y distribuir Windows 1.2.1 | Descarga comprobada y versión identificada |
 | Acceso con RADAR | Probar el acceso en devnet con una mint de prueba y un umbral fijo en unidades del token | Mint definitiva verificada, derechos publicados, servidor de acceso listo y revisión de seguridad |
 | Suscripción Pro | Probar una sola alerta útil, por ejemplo cambios de saldo o de actividad en una lista de seguimiento | Usuarios de prueba, precio y vigencia claros, método de cobro y bajas validados |
 | Afiliados | Revisar elegibilidad regional y términos de un proveedor a la vez | Enlace propio validado, divulgación visible y prueba del flujo de salida |

@@ -66,7 +66,7 @@ def check(ui, url, work, downloads):
     ui.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
     ui.call("Emulation.setDeviceMetricsOverride", width=1440, height=1024, deviceScaleFactor=1, mobile=False)
     ui.call("Page.navigate", url=url)
-    assert poll(lambda: ui.js("document.querySelector('#report-name')?.textContent === 'Patito Cósmico' && !!document.querySelector('#report-metrics dd')"))
+    assert poll(lambda: ui.js("document.querySelector('#report-name')?.textContent === 'Cosmic Duckling' && !!document.querySelector('#report-metrics dd')"))
     assert poll(lambda: ui.js("document.querySelector('.hero-main-img')?.naturalWidth === 1920"))
     assert poll(lambda: ui.js("document.querySelector('.product-shot img')?.naturalWidth === 900"))
     assert ui.js("document.documentElement.scrollWidth <= window.innerWidth")
@@ -84,13 +84,13 @@ def check(ui, url, work, downloads):
     document = ui.call("DOM.getDocument")["root"]["nodeId"]
     field = ui.call("DOM.querySelector", nodeId=document, selector="#report-file")["nodeId"]
     ui.call("DOM.setFileInputFiles", nodeId=field, files=[str(SITE / "dist" / "assets" / "demo.json")])
-    assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.startsWith('Archivo abierto')"))
+    assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.startsWith('File opened')"))
     ui.js("document.querySelector('#reset-demo').click()")
-    assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.includes('simulados')"))
+    assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.includes('simulated')"))
 
     ui.call("Browser.setDownloadBehavior", behavior="allow", downloadPath=str(downloads))
     ui.js("document.querySelector('#download-button').click()")
-    assert poll(lambda: ui.js("document.querySelector('#download-status').textContent.startsWith('SHA-256 verificado')"))
+    assert poll(lambda: ui.js("document.querySelector('#download-status').textContent.startsWith('SHA-256 verified')"))
     exe = poll(lambda: next(downloads.glob("*.exe"), None))
     manifest = json.loads((SITE / "dist" / "downloads" / "windows.json").read_bytes())
     assert exe.name == manifest["filename"]

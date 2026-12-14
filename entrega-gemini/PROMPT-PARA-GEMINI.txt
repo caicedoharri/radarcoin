@@ -1,0 +1,32 @@
+PROMPT PARA GEMINI — MEME RADAR (radarcoin.app)
+================================================
+
+Pego el HTML, el CSS y el JS de una landing estática. La página YA está
+traducida al inglés; quiero que la revises y la dejes pulida, sin romper nada.
+
+INSTRUCCIONES (obligatorias):
+1. Devuélveme los TRES archivos completos y separados: index.html, styles.css
+   y site.js (site.js genera textos visibles: etiquetas del informe demo,
+   mensajes de descarga y errores; también debe quedar en inglés).
+2. NO cambies el diseño: nada de modificar clases CSS, colores, tamaños,
+   márgenes, gradientes, sombras, estructura de secciones ni nombres de
+   id/class. Solo texto visible y comentarios.
+3. NO cambies ningún id, clase, href, src, data ni atributo técnico
+   (download, aria-labelledby, for, type...). Los enlaces internos por ancla
+   (#producto, #demo, #radar, #acceso, #faq, #descarga) deben seguir igual.
+4. Marca y dominio: la marca es "MEME RADAR" y el token "$RADAR" (no se
+   traducen). El dominio oficial es https://radarcoin.app/ — deben quedar el
+   canonical, og:url y las og:image/twitter:image absolutas con ese dominio.
+5. Formato numérico en inglés (EE. UU.): 1,000,000 · 38.5% · 23.3 MiB.
+6. Revisa que no quede ni una palabra en español en textos visibles
+   (incluidos alt, aria-label, title, meta description y mensajes de JS).
+   Excepción: los valores de datos internos "no disponible" y "verificado"
+   en site.js NO se tocan, porque así los devuelve la app de escritorio.
+7. Mantén el tono: claro, honesto, sin prometer rendimientos ni precios.
+   La app es de solo lectura; la demo usa datos simulados ("Cosmic Duckling").
+8. Si el inglés natural exige titulares cortos para que no se rompa el
+   diseño en dos líneas (hero, títulos de sección), propón la frase más
+   corta que conserve el sentido, sin cambiar tamaños de fuente.
+
+Al final, dime en una lista qué textos has cambiado respecto a lo que te
+pasé y confirma que no has tocado ninguna regla CSS ni ningún id/clase.

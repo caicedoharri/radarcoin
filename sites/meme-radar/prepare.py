@@ -39,17 +39,17 @@ def main(executable, capture):
     manifest = {"filename": executable.name, "version": release[1], "bytes": len(binary),
                 "sha256": fingerprint}
     (downloads / "windows.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    size = f"{len(binary) / 2**20:.1f}".replace(".", ",") + " MiB"
+    size = f"{len(binary) / 2**20:.1f}" + " MiB"
     html = BUILD / "index.html"
     source = html.read_text(encoding="utf-8")
     source = re.sub(r'href="downloads/Meme-Radar-Setup-[0-9.]+-x64\.exe"',
                     f'href="downloads/{executable.name}"', source)
     values = {
-        "installer-platform": f"Windows x64 · Versión {release[1]} · Acceso básico gratuito",
+        "installer-platform": f"Windows x64 · Version {release[1]} · Free basic access",
         "installer-size": f"({size})",
-        "download-status": f"{size} · Se verifica SHA-256 antes de guardar.",
+        "download-status": f"{size} · SHA-256 is verified before saving.",
         "installer-hash": fingerprint,
-        "installer-meta": f"Windows x64 · v{release[1]} · Sin registro",
+        "installer-meta": f"Windows x64 · v{release[1]} · No sign-up",
     }
     for identifier, value in values.items():
         source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", source)

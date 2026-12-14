@@ -13,16 +13,16 @@ const original = await readFile(new URL("../../release/" + metadata.filename, im
 assert.deepEqual(Buffer.from(verified), original);
 const changed = Buffer.from(installer);
 changed[0] ^= 1;
-await assert.rejects(verifyInstaller([changed], metadata, webcrypto.subtle), /huella/);
-await assert.rejects(verifyInstaller([installer.subarray(1)], metadata, webcrypto.subtle), /incompleta/);
+await assert.rejects(verifyInstaller([changed], metadata, webcrypto.subtle), /fingerprint/);
+await assert.rejects(verifyInstaller([installer.subarray(1)], metadata, webcrypto.subtle), /incomplete/);
 
 const demo = await object("assets/demo.json");
-assert.equal(readReport(demo).mode, "DATOS SIMULADOS");
-assert.equal(readReport(demo).name, "Patito Cósmico");
-assert.throws(() => readReport({ metrics: {} }), /JSON exportado/);
+assert.equal(readReport(demo).mode, "SIMULATED DATA");
+assert.equal(readReport(demo).name, "Cosmic Duckling");
+assert.throws(() => readReport({ metrics: {} }), /exported/);
 assert.equal(readReport({
   mode: "real", metrics: { top10_pct: { status: "no disponible", value: null } }
-}).rows[3][1], "Sin datos");
+}).rows[3][1], "No data");
 
 const html = (await read("index.html")).toString("utf8");
 for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
@@ -32,9 +32,9 @@ for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
 assert.ok(html.includes("assets/logo.png"));
 assert.ok(html.includes("assets/hero.jpg"));
 assert.ok(html.includes("assets/og.jpg"));
-assert.ok(html.includes("Descargar instalador .EXE"));
+assert.ok(html.includes("Download installer .EXE"));
 const mint = await object("mint.json");
 assert.equal(typeof mint.mint, "string");
 if (mint.mint) assert.match(mint.mint, /^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
 assert.ok(html.includes(metadata.sha256));
-console.log("Sitio verificado · instalador idéntico, comprobación de integridad, visor y recursos locales.");
+console.log("Site verified · identical installer, integrity check, viewer and local resources.");

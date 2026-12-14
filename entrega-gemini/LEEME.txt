@@ -1,0 +1,21 @@
+ENTREGA PARA GEMINI / CLOUDFLARE — radarcoin.app
+==================================================
+
+Esta carpeta ya trae la página traducida al inglés (sin cambios de diseño):
+- index.html ........ textos visibles, meta y dominio https://radarcoin.app/
+                      (canonical, og:url, og:image y twitter:image absolutas)
+- styles.css ........ diseño intacto (solo se tradujeron los comentarios)
+- site.js ........... textos dinámicos en inglés (visor demo y descarga)
+- demo.json ......... datos de la demo en inglés ("Cosmic Duckling")
+- PROMPT-PARA-GEMINI.txt ... prompt listo para pegar en Gemini
+
+Para que la página funcione al subirla a Cloudflare (Pages) necesitas, junto
+a estos archivos y en las mismas rutas relativas:
+- assets/  (hero.jpg, logo.png, ventana.webp, favicon.png, og.jpg,
+  kit-marca.zip, demo-windows.mp4, demo.json)
+- downloads/windows.json y downloads/Meme-Radar-Setup-1.2.0-x64.exe
+- mint.json (raíz del despliegue)
+
+La copia traducida también está aplicada en sites/meme-radar/dist/ del
+proyecto y verificada (check.mjs, pytest y check_browser.py en verde).
+Si Gemini te devuelve versiones revisadas, sustituye solo estos archivos.

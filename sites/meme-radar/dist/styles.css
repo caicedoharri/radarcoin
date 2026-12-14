@@ -273,6 +273,33 @@ nav a:hover::after { opacity: 1; transform: scaleX(1); }
   display: none;
 }
 
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(158, 184, 193, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.lang-switch a {
+  padding: 7px 11px;
+  color: #c9d4da;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch a:hover { color: var(--neon-bright); }
+
+.lang-switch a.active {
+  background: linear-gradient(180deg, #5cff45 0%, #3ceb25 100%);
+  color: #062009;
+}
+
 /* ==========================================================================
    PANELES CON BORDE DEGRADADO
    ========================================================================== */
@@ -1696,7 +1723,7 @@ nav a:hover::after { opacity: 1; transform: scaleX(1); }
 }
 
 @media (max-width: 760px) {
-  html { scroll-padding-top: 118px; }
+  html { scroll-padding-top: 150px; }
 
   .wrap { padding: 0 18px; }
   .section-block { padding: 14px 18px; }
@@ -1719,6 +1746,12 @@ nav a:hover::after { opacity: 1; transform: scaleX(1); }
     gap: 8px;
   }
   nav a { font-size: 0.83rem; }
+
+  .lang-switch {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+  }
 
   .hero-panel { padding: 30px 24px; }
   #headline { font-size: 2.7rem; }

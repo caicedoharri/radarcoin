@@ -106,6 +106,17 @@ def check(ui, url, work, downloads):
             " return box.left >= 0 && box.right <= window.innerWidth; })"
         ))
         screenshot(ui, work / f"{name}.png")
+
+    ui.call("Emulation.setDeviceMetricsOverride", width=1440, height=1024, deviceScaleFactor=1, mobile=False)
+    ui.call("Page.navigate", url=url + "es/")
+    assert poll(lambda: ui.js(
+        "document.documentElement.lang === 'es'"
+        " && document.querySelector('#headline')?.textContent.includes('DATOS ANTES')"
+        " && document.querySelector('#report-name')?.textContent === 'Patito Cósmico'"
+        " && document.querySelector('.hero-main-img')?.naturalWidth === 1920"
+        " && document.documentElement.scrollWidth <= window.innerWidth"
+    ))
+    screenshot(ui, work / "escritorio-es.png")
     print("Chromium: escritorio, portátil, móvil, demo, importación local y descarga EXE verificados.", flush=True)
 
 

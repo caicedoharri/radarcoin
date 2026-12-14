@@ -56,6 +56,21 @@ def main(executable, capture):
         if count != 1:
             raise ValueError(f"No se encontró una sola etiqueta para {identifier}.")
     html.write_text(source, encoding="utf-8")
+    spanish_html = BUILD / "es" / "index.html"
+    if spanish_html.exists():
+        size_es = size.replace(".", ",")
+        spanish_values = {
+            "installer-platform": f"Windows x64 · Versión {release[1]} · Acceso básico gratuito",
+            "installer-size": f"({size_es})",
+            "download-status": f"{size_es} · Se verifica SHA-256 antes de guardar.",
+            "installer-meta": f"Windows x64 · v{release[1]} · Sin registro",
+        }
+        spanish_source = spanish_html.read_text(encoding="utf-8")
+        for identifier, value in spanish_values.items():
+            spanish_source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", spanish_source)
+            if count != 1:
+                raise ValueError(f"No se encontró una sola etiqueta ES para {identifier}.")
+        spanish_html.write_text(spanish_source, encoding="utf-8")
     print(f"{executable.name} verificado · SHA-256 {fingerprint}")
 
 

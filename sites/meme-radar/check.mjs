@@ -46,6 +46,7 @@ assert.equal(readReport(demoEs, "es").name, "Patito Cósmico");
 assert.equal(readReport(demoEs, "es").rows[1][1], "1.000.000");
 assert.ok(html.includes("virustotal.com/gui/file/" + metadata.sha256));
 assert.ok(html.includes("virustotal.com/gui/url/8ad13dd25ec693b887d15b082fc420089990dc65a4967d1de474f0a9ce0e00a5"));
+assert.ok(html.includes("x.com/harricoinapps"));
 assert.ok(html.includes('id="live-address"'));
 assert.ok(htmlEs.includes("virustotal.com/gui/file/" + metadata.sha256));
 assert.ok(htmlEs.includes(metadata.sha256));

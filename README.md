@@ -144,7 +144,7 @@ Las pruebas automatizadas usan fixtures o dobles locales. `pytest.ini` guarda lo
 
 ### Verificación de la entrega
 
-- Windows x64, Python 3.12.14, 145 pruebas de pytest superadas y dependencias consistentes con `pip check`.
+- Windows x64, Python 3.12.14, 146 pruebas de pytest superadas y dependencias consistentes con `pip check`.
 - Inicio y demo comprobados en Edge en tamaños de escritorio y móvil. Por HTTP local se verificaron informes, historial SQLite y exportaciones JSON y CSV.
 - Consultas de solo lectura a BONK y USDC en Solana mainnet el 26 de noviembre de 2026. Se obtuvieron la mint, autoridades, suministro y metadatos de cadena. La RPC pública aplicó límites y el RPC alternativo bloqueó la consulta de cuentas grandes. Los informes mostraron la concentración como no disponible. El cálculo exacto y las señales se comprobaron con fixtures.
 - Ollama local con Mistral respondió con un resumen válido sobre métricas de prueba. También se comprobó el resumen determinista tras un tiempo de espera.

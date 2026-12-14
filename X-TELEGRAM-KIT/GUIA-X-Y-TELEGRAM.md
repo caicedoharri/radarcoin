@@ -1,5 +1,7 @@
 # X y Telegram de RadarCoin — guía paso a paso
 
+**Cuenta X ya creada:** [@harricoinapps](https://x.com/harricoinapps) — úsala para todo lo de abajo (pasos 4–9 si aún no pusiste avatar/banner/bio).
+
 Todo lo que necesitas está en esta carpeta `X-TELEGRAM-KIT/`:
 avatar, banner, video real de la app, captura y textos listos para copiar.
 

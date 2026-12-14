@@ -7,6 +7,7 @@ from app.services.solana import (
     ACCOUNT,
     BALANCE,
     LARGEST,
+    PROGRAM_ACCOUNTS,
     SIGNATURES,
     SPL_TOKEN_PROGRAM,
     TOKEN_2022_PROGRAM,
@@ -27,6 +28,7 @@ def rpc_result(value, slot=300_000_000):
 
 class DiscoveryRpc:
     def __init__(self):
+        self.block_largest = False
         self.mint = key()
         self.mints = [key() for _ in range(4)]
         self.owners = [key(), key(), key()]
@@ -56,7 +58,32 @@ class DiscoveryRpc:
         call = payload["method"]
         params = payload["params"]
         if call == LARGEST:
+            if self.block_largest:
+                return {"jsonrpc": "2.0", "id": 1,
+                        "error": {"code": -32602, "message": "Request blocked"}}
             return rpc_result(self.largest)
+        if call == PROGRAM_ACCOUNTS:
+            entries = []
+            if params[0] == TOKEN_2022_PROGRAM:
+                for account, owner, amount in zip(
+                        self.token_accounts, self.owners, ["300", "200", "100"]):
+                    entries.append({
+                        "pubkey": account,
+                        "account": {
+                            "owner": TOKEN_2022_PROGRAM,
+                            "executable": False,
+                            "data": {"program": "spl-token-2022", "parsed": {
+                                "type": "account",
+                                "info": {
+                                    "mint": self.mint,
+                                    "owner": owner,
+                                    "tokenAmount": {"amount": amount, "decimals": 2,
+                                                    "uiAmountString": "1"},
+                                },
+                            }},
+                        },
+                    })
+            return rpc_result(entries)
         if call == ACCOUNT:
             owner = self.owners[self.token_accounts.index(params[0])]
             parsed = {"type": "account", "info": {"mint": self.mint, "owner": owner}}
@@ -123,6 +150,16 @@ def test_discover_groups_scores_and_clusters_by_shared_mints():
     assert first["members"] == rpc.owners[:2]
     assert first["common_mints"] == sorted(rpc.mints[:2])
     assert second["members"] == rpc.owners[2:]
+
+
+def test_discover_via_scan_when_largest_accounts_blocked():
+    rpc = DiscoveryRpc()
+    rpc.block_largest = True
+    result = Solana("https://rpc.example.invalid/", rpc).discover_groups(rpc.mint)
+
+    assert result["holders_examined"] == 3
+    assert [wallet["address"] for wallet in result["wallets"]] == rpc.owners
+    assert result["groups"][0]["members"] == rpc.owners[:2]
 
 
 def test_activity_score_bounds():

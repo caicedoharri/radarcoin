@@ -31,6 +31,8 @@ LARGEST = "getTokenLargestAccounts"
 BALANCE = "getBalance"
 TOKENS_BY_OWNER = "getTokenAccountsByOwner"
 SIGNATURES = "getSignaturesForAddress"
+PROGRAM_ACCOUNTS = "getProgramAccounts"
+SCAN_MAX_ACCOUNTS = 5000
 PUBLIC_HOSTS_WITHOUT_LARGEST = frozenset({
     "api.mainnet.solana.com", "api.mainnet-beta.solana.com", "public-solana-mainnet.rpcnode.dev",
 })
@@ -392,6 +394,49 @@ class Solana:
             latest = datetime.fromtimestamp(max(times), tz=timezone.utc).isoformat().replace("+00:00", "Z")
         return {"status": "verificado", "signatures": len(entries), "failed": failed, "latest_at": latest}
 
+    def _scan_holders(self, mint, limit=12):
+        """Fallback: scan token-program accounts filtered by mint and rank owners by balance.
+
+        Works on public RPCs that block getTokenLargestAccounts, for mints with a bounded
+        number of token accounts. Returns [] when the mint has too many accounts to scan.
+        """
+        totals = {}
+        for program_id in TOKEN_PROGRAMS:
+            try:
+                entries = self._rpc(
+                    PROGRAM_ACCOUNTS, program_id, with_context=False,
+                    encoding="jsonParsed",
+                    filters=[{"memcmp": {"offset": 0, "bytes": mint}}],
+                )
+            except SolanaError:
+                continue
+            if isinstance(entries, dict):
+                entries = entries.get("value")
+            if not isinstance(entries, list) or len(entries) > SCAN_MAX_ACCOUNTS:
+                continue
+            for entry in entries:
+                try:
+                    info = entry["account"]["data"]["parsed"]["info"]
+                    if info["mint"] != mint:
+                        continue
+                    owner = _address(info["owner"])
+                    amount = _amount(info["tokenAmount"]["amount"])
+                    decimals = _decimals(info["tokenAmount"]["decimals"])
+                except (KeyError, TypeError, IndexError):
+                    continue
+                if owner is None or amount is None or decimals is None:
+                    continue
+                current = totals.get(owner)
+                if current is None:
+                    totals[owner] = {"address": owner, "token_account": entry.get("pubkey"),
+                                     "amount_raw": amount, "decimals": decimals}
+                elif current["decimals"] == decimals:
+                    current["amount_raw"] += amount
+        ranked = sorted(totals.values(), key=lambda row: (-row["amount_raw"], row["address"]))
+        for row in ranked:
+            row["amount_raw"] = str(row["amount_raw"])
+        return ranked[:limit]
+
     def largest_owners(self, mint, limit=12):
         """Resolve the owners of the largest token accounts of a mint."""
         audit, notes = {}, []
@@ -407,12 +452,19 @@ class Solana:
                     notes.append("Las cuentas más grandes se consultaron en un RPC público de respaldo.")
                     break
         if status == UNAVAILABLE or not rows:
+            scanned = []
+            for candidate in (self, Solana("https://api.mainnet.solana.com", self.http)):
+                scanned = candidate._scan_holders(mint, limit)
+                if scanned:
+                    break
+            if scanned:
+                return scanned
             raise SolanaError(
                 "discovery_unavailable",
-                "No se pudieron obtener las cuentas más grandes de este token en el RPC configurado "
-                "ni en los respaldos públicos (suelen limitar este método). Configura un proveedor RPC "
-                "propio que admita getTokenLargestAccounts en tu .env (p. ej. el plan gratuito de Helius) "
-                "para usar el descubrimiento.",
+                "No se pudieron obtener las cuentas más grandes de este token: el RPC bloquea "
+                "getTokenLargestAccounts y el escaneo directo no aplica (demasiadas cuentas o "
+                "también bloqueado). Configura un proveedor RPC propio que admita "
+                "getTokenLargestAccounts en tu .env (p. ej. el plan gratuito de Helius).",
             )
         owners, order = {}, []
         for token_account, amount, decimals in rows:

@@ -102,9 +102,12 @@ Trapmine (`Malicious.moderate.ml.score`). Kaspersky y BitDefender:
 un instalador nuevo sin firma que lleva su payload como recurso ZIP;
 el código del instalador solo extrae su payload, crea la clave estándar de
 desinstalación y abre la app. La web lo declara tal cual junto a la descarga.
-La 1.2.3 con Inno Setup (SHA-256 en los pasos de arriba) está pendiente de
-escaneo: al recompilar cambia el hash y hay que repetir el análisis antes de
-afirmar ningún conteo.
+La 1.2.3 con Inno Setup (SHA-256 `0ad12e58…e09d06`) quedó en **1/68**:
+solo DeepInstinct (`MALICIOUS`, su ML es conocido por falsos positivos en
+instaladores). Microsoft, Kaspersky, BitDefender, CrowdStrike, SecureAge,
+Symantec y Trapmine: **Undetected**. La web lo declara tal cual junto a la
+descarga. Al recompilar cambia el hash y hay que repetir el escaneo antes
+de afirmar ningún conteo nuevo.
 
 Envíos recomendados (con el `.exe` y el SHA-256 de arriba), en este orden:
 

@@ -13,12 +13,16 @@ Guarda la URL del informe; luego se pone el conteo real en la web.
 DOBLE DESCARGA (Cloudflare + GitHub):
 - La descarga principal sale de esta misma web (Cloudflare) con el SHA-256
   verificado en tu navegador: funciona en cuanto subas el ZIP.
-- Para el espejo en GitHub: crea la release v1.2.1 (pasos en
-  docs/lanzamiento/RELEASE_GITHUB.md, notas en release-notes-v1.2.1.md),
-  pásame su URL y la dejo enlazada en la web antes de tu subida definitiva,
-  o edita sites/meme-radar/dist/github.json poniendo la URL en
-  "releasesUrl" y vuelve a generar el ZIP con:
-  .\.venv\Scripts\python.exe .\instance\package_web.py
+- Espejo GitHub (tu usuario: caicedoharri), 4 clics:
+  1. github.com → "+" → "New repository" → nombre exacto: radarcoin →
+     Public → marca "Add a README file" → Create repository.
+  2. En ese repo: pestaña "Releases" → "Draft a new release".
+  3. Tag: v1.2.1 (Create new tag) → adjunta este archivo:
+     release\Meme-Radar-Setup-1.2.1-x64.exe (en la carpeta del proyecto)
+     y pega el texto de release-notes-v1.2.1.md en las notas.
+  4. "Publish release".
+  La web ya enlaza a https://github.com/caicedoharri/radarcoin/releases/tag/v1.2.1
+  (configurado en github.json): en cuanto publiques, el botón aparece solo.
 
 PASOS EN CLOUDFLARE:
 1. Entra en https://dash.cloudflare.com e inicia sesión con tu cuenta.

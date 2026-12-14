@@ -90,7 +90,9 @@ def check(ui, url, work, downloads):
     ui.js("const live = document.querySelector('#live-address'); live.value = 'not-a-solana-address';"
           " document.querySelector('#live-check-button').click()")
     assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.includes('valid Solana address')"))
-    assert poll(lambda: ui.js("document.querySelector('#github-download-row')?.hidden === true"))
+    assert poll(lambda: ui.js(
+        "document.querySelector('#github-download-row')?.hidden === false"
+        " && document.querySelector('#github-release-link')?.href.includes('caicedoharri/radarcoin/releases')"))
 
     ui.call("Browser.setDownloadBehavior", behavior="allow", downloadPath=str(downloads))
     ui.js("document.querySelector('#download-button').click()")

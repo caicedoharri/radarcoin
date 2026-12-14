@@ -1,7 +1,9 @@
 """Copia al sitio los activos y el instalador ya verificados del MVP."""
 
+import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from shutil import copy2
 
@@ -12,41 +14,54 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parents[1]
 BUILD = SITE / "dist"
 BRAND = ROOT / "assets" / "brand"
-RELEASE = "Meme-Radar-Setup-1.1.0-x64.exe"
-EXPECTED = "71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc"
-
-
-def main():
+def main(executable, capture):
     assets = BUILD / "assets"
     downloads = BUILD / "downloads"
     assets.mkdir(exist_ok=True)
     downloads.mkdir(exist_ok=True)
-    for name in ("hero.jpg", "logo.png", "og.jpg", "ventana.webp", "kit-marca.zip"):
+    for name in ("hero.jpg", "logo.png", "og.jpg", "kit-marca.zip"):
         copy2(BRAND / name, assets / name)
+    copy2(ROOT / "release" / "Meme-Radar-Demo-Windows.mp4", assets / "demo-windows.mp4")
     with Image.open(BRAND / "logo-badge.png") as badge:
         badge.resize((64, 64), Image.Resampling.LANCZOS).save(assets / "favicon.png")
-    trial = ROOT / "instance" / "radar-verificacion-er2i_bmz"
-    recorded_demo = next((trial / "perfil" / "Exportaciones").glob("meme-radar-demo-*.json"))
-    report = json.loads(recorded_demo.read_bytes())
-    assert report["mode"] == "demo"
-    demo = {
-        "mode": "demo", "explanation": report["explanation"],
-        "metrics": {key: report["metrics"][key] for key in
-                    ("name", "token_program", "supply", "mint_authority", "top10_pct")},
-    }
-    (assets / "demo.json").write_text(json.dumps(demo, ensure_ascii=False) + "\n", encoding="utf-8")
-    binary = (ROOT / "release" / RELEASE).read_bytes()
+    with Image.open(capture) as screen:
+        screen.resize((900, round(screen.height * 900 / screen.width)), Image.Resampling.LANCZOS).save(
+            assets / "ventana.webp", quality=86
+        )
+    release = re.fullmatch(r"Meme-Radar-Setup-([0-9]+\.[0-9]+\.[0-9]+)-x64\.exe", executable.name)
+    if not release:
+        raise ValueError("El archivo debe ser un instalador Windows versionado de MEME RADAR.")
+    binary = executable.read_bytes()
+    if binary[:2] != b"MZ":
+        raise ValueError("El archivo indicado no es un ejecutable de Windows.")
     fingerprint = hashlib.sha256(binary).hexdigest()
-    if fingerprint != EXPECTED:
-        raise ValueError("El instalador difiere del ejecutable probado.")
-    midpoint = len(binary) // 2
-    names = ["windows-x64-1.bin", "windows-x64-2.bin"]
-    for name, part in zip(names, (binary[:midpoint], binary[midpoint:]), strict=True):
-        (downloads / name).write_bytes(part)
-    manifest = {"filename": RELEASE, "bytes": len(binary), "sha256": fingerprint, "parts": names}
+    copy2(executable, downloads / executable.name)
+    manifest = {"filename": executable.name, "version": release[1], "bytes": len(binary),
+                "sha256": fingerprint}
     (downloads / "windows.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"{RELEASE} verificado · SHA-256 {fingerprint}")
+    size = f"{len(binary) / 2**20:.1f}".replace(".", ",") + " MiB"
+    html = BUILD / "index.html"
+    source = html.read_text(encoding="utf-8")
+    source = re.sub(r'href="downloads/Meme-Radar-Setup-[0-9.]+-x64\.exe"',
+                    f'href="downloads/{executable.name}"', source)
+    values = {
+        "installer-platform": f"Windows x64 · Versión {release[1]} · Acceso básico gratuito",
+        "installer-size": f"({size})",
+        "download-status": f"{size} · Se verifica SHA-256 antes de guardar.",
+        "installer-hash": fingerprint,
+        "installer-meta": f"Windows x64 · v{release[1]} · Sin registro",
+    }
+    for identifier, value in values.items():
+        source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", source)
+        if count != 1:
+            raise ValueError(f"No se encontró una sola etiqueta para {identifier}.")
+    html.write_text(source, encoding="utf-8")
+    print(f"{executable.name} verificado · SHA-256 {fingerprint}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("executable", type=Path, help="Instalador ya comprobado con desktop/verify.py")
+    parser.add_argument("--capture", type=Path, required=True, help="Captura generada por desktop/verify.py")
+    args = parser.parse_args()
+    main(args.executable, args.capture)

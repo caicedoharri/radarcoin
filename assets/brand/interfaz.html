@@ -4,554 +4,448 @@
   <meta charset="utf-8">
   <style>
     :root {
-      --bg: #07040d;
-      --surface: #100a1c;
-      --card: rgba(22, 14, 38, 0.88);
-      --line: rgba(255, 255, 255, 0.08);
-      --neon: #39ff14;
-      --cyan: #00f0ff;
-      --purple: #9d4edd;
-      --text: #ffffff;
-      --muted: #b5a9cc;
-      --dim: #8b7fa6;
+      --bg: #0d161f;
+      --surface: #111d28;
+      --surface-2: #162832;
+      --line: rgba(158, 184, 193, 0.18);
+      --line-soft: rgba(158, 184, 193, 0.1);
+      --neon: #4cff36;
+      --neon-soft: #8dff75;
+      --purple: #b878f8;
+      --orange: #f5a623;
+      --blue: #45b7ef;
+      --text: #f2f7f8;
+      --muted: #a5b4bc;
+      --dim: #74858f;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      width: 1164px;
-      height: 811px;
+      width: 900px;
+      height: 525px;
       overflow: hidden;
-      background: var(--bg);
+      background: #0a1119;
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    body {
-      background:
-        radial-gradient(circle at 12% 6%, rgba(157, 78, 221, 0.22) 0%, transparent 38%),
-        radial-gradient(circle at 92% 88%, rgba(57, 255, 20, 0.10) 0%, transparent 42%),
-        var(--bg);
-    }
-
-    .app {
-      position: relative;
-      width: 1164px;
-      height: 811px;
+    .window {
+      width: 900px;
+      height: 525px;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(135deg, rgba(16, 10, 28, 0.72), rgba(7, 4, 13, 0.9));
+      overflow: hidden;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 84% 0%, rgba(184, 120, 248, 0.1), transparent 30%),
+        radial-gradient(circle at 10% 100%, rgba(76, 255, 54, 0.055), transparent 34%),
+        linear-gradient(135deg, #0b1420 0%, #0b111c 58%, #0e1522 100%);
     }
 
-    .grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(57, 255, 20, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(57, 255, 20, 0.035) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 78%);
-      pointer-events: none;
-    }
-
-    .topbar {
-      position: relative;
-      z-index: 2;
-      height: 74px;
+    .titlebar {
+      height: 26px;
       flex: none;
       display: flex;
       align-items: center;
-      gap: 30px;
-      padding: 0 34px;
-      border-bottom: 1px solid rgba(157, 78, 221, 0.18);
-      background: rgba(7, 4, 13, 0.82);
+      gap: 9px;
+      padding: 0 11px;
+      background: #1b2028;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lights { display: flex; gap: 5px; }
+    .light { width: 8px; height: 8px; border-radius: 50%; }
+    .light.red { background: #f45b50; }
+    .light.yellow { background: #f5bd3f; }
+    .light.green { background: #3fce55; }
+
+    .tab {
+      margin-left: 8px;
+      padding: 3px 11px;
+      border-radius: 5px 5px 0 0;
+      background: rgba(255, 255, 255, 0.055);
+      color: #aab3bb;
+      font-size: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .titlebar .right {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+      color: #7d8992;
+      font-size: 9px;
+    }
+
+    .body { flex: 1; display: flex; min-height: 0; }
+
+    .sidebar {
+      width: 170px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 10px 10px;
+      border-right: 1px solid var(--line-soft);
+      background: rgba(12, 22, 32, 0.82);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 19px;
+      gap: 8px;
+      padding: 0 7px 15px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
 
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 2px solid var(--neon);
-      box-shadow: 0 0 12px rgba(57, 255, 20, 0.5);
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 10px rgba(76, 255, 54, 0.4);
     }
 
     .brand span span { color: var(--neon); }
 
-    .tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: 26px;
-    }
-
-    .tab {
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .tab.active {
-      color: var(--cyan);
-      background: rgba(0, 240, 255, 0.10);
-      border: 1px solid rgba(0, 240, 255, 0.26);
-    }
-
-    .status {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--dim);
-      letter-spacing: 0.02em;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--neon);
-      box-shadow: 0 0 9px var(--neon);
-    }
-
-    .content {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 1fr 336px;
-      gap: 24px;
-      padding: 28px 34px 20px;
-    }
-
-    .main { min-width: 0; }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    h1 {
-      margin: 8px 0 10px;
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-    }
-
-    h1 span {
-      background: linear-gradient(135deg, var(--neon), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 26px rgba(57, 255, 20, 0.2);
-    }
-
-    .lead {
-      max-width: 640px;
-      margin-bottom: 16px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .query {
-      padding: 16px 18px 14px;
-      border: 1px solid rgba(157, 78, 221, 0.24);
-      border-radius: 15px;
-      background: var(--card);
-    }
-
-    .query label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--dim);
-      font-size: 10px;
+    .nav-label {
+      padding: 7px 8px 4px;
+      color: #627783;
+      font-size: 8px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .mint-row { display: flex; gap: 10px; }
-
-    .mint {
-      flex: 1;
-      height: 44px;
+    .nav-item {
       display: flex;
       align-items: center;
-      padding: 0 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      background: #0a0714;
-      color: #73678c;
-      font-family: "Cascadia Code", Consolas, monospace;
+      gap: 8px;
+      padding: 6px 8px;
+      margin-bottom: 1px;
+      border-radius: 6px;
+      color: #9eaeb7;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .nav-item .glyph {
+      width: 14px;
+      color: #7f919c;
       font-size: 12px;
+      text-align: center;
     }
 
-    .analyze {
-      height: 44px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 0 21px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--neon), #00e676);
-      box-shadow: 0 4px 18px rgba(57, 255, 20, 0.28);
-      color: #040d02;
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
+    .nav-item.active {
+      color: var(--neon);
+      background: linear-gradient(90deg, rgba(76, 255, 54, 0.14), rgba(76, 255, 54, 0.035));
+      box-shadow: inset 2px 0 0 var(--neon);
     }
 
-    .hint {
-      margin-top: 8px;
-      color: var(--dim);
-      font-size: 10px;
-      letter-spacing: 0.02em;
-    }
+    .nav-item.active .glyph { color: var(--neon); }
 
-    .result {
-      margin-top: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(57, 255, 20, 0.30);
-      border-radius: 15px;
-      background: var(--card);
-      box-shadow: 0 0 22px rgba(57, 255, 20, 0.06);
-    }
+    .sidebar .spacer { flex: 1; }
 
-    .result-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .result-head .tag {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--cyan);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-    }
-
-    .result-head h2 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .badge {
-      padding: 4px 8px;
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      border-radius: 5px;
-      background: rgba(0, 240, 255, 0.10);
-      color: var(--cyan);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.10em;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      padding: 12px 18px 14px;
-    }
-
-    .metric {
-      padding: 10px 11px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .metric small {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--dim);
-      font-size: 9px;
-      letter-spacing: 0.03em;
-    }
-
-    .metric strong { font-size: 12px; font-weight: 700; }
-    .metric strong.green { color: var(--neon); }
-
-    .result-foot {
+    .help {
       display: flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 18px;
-      border-top: 1px solid var(--line);
-      color: var(--dim);
-      font-size: 10px;
-    }
-
-    .result-foot .dot {
-      width: 5px;
-      height: 5px;
-      box-shadow: none;
-    }
-
-    .reading {
-      padding: 0 18px 11px;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.5;
-    }
-
-    .sources {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-top: 14px;
-      padding: 13px 16px;
-      border: 1px solid rgba(157, 78, 221, 0.24);
-      border-radius: 13px;
-      background: var(--card);
-    }
-
-    .sources span {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--dim);
+      padding: 8px;
+      border-top: 1px solid var(--line-soft);
+      color: #6f808a;
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
-    .sources strong { font-size: 11px; font-weight: 600; }
-    .sources strong.green { color: var(--neon); }
-
-    .side {
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px 9px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 6px;
     }
 
-    .card {
-      padding: 16px;
-      border: 1px solid rgba(157, 78, 221, 0.24);
-      border-radius: 15px;
-      background: var(--card);
-    }
-
-    .card h2 {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .demo-head {
+    .main-head {
       display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .demo-head img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--neon);
-      box-shadow: 0 0 12px rgba(57, 255, 20, 0.35);
-    }
+    .main-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; }
+    .main-head p { margin-top: 2px; color: var(--dim); font-size: 9.5px; }
 
-    .small-action {
+    .head-actions { display: flex; gap: 6px; }
+
+    .button {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      margin-top: 12px;
-      padding: 8px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, #6dff4d, #38e62c);
+      border-color: transparent;
+      color: #08210b;
+      box-shadow: 0 4px 12px rgba(76, 255, 54, 0.22);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat {
+      min-height: 64px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
+      background: linear-gradient(145deg, rgba(37, 55, 66, 0.82), rgba(22, 37, 47, 0.92));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .stat .label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--dim);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .stat strong { display: block; font-size: 24px; font-weight: 700; line-height: 1.12; }
+    .stat .sub { display: block; margin-top: 2px; color: var(--dim); font-size: 8.5px; }
+    .stat .sub.green { color: var(--neon); }
+
+    .meter {
+      display: flex;
+      height: 3px;
+      margin-top: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .meter i { display: block; }
+    .meter .m1 { width: 38.5%; background: linear-gradient(90deg, #4cff36, #f5a623); }
+    .meter .m2 { width: 61.5%; background: #253d47; }
+
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chart {
+      min-width: 0;
+      padding: 9px 11px 5px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(27, 43, 54, 0.86), rgba(18, 31, 42, 0.94));
+    }
+
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .chart-head span:last-child { color: var(--neon); font-size: 9px; font-weight: 600; }
+
+    .chart svg { display: block; width: 100%; height: 88px; }
+
+    .table-card {
+      flex: 1;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(24, 38, 50, 0.82), rgba(16, 28, 39, 0.94));
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--muted);
       font-size: 11px;
       font-weight: 700;
     }
 
-    .activity-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .table-head span { color: var(--dim); font-size: 9px; font-weight: 500; }
 
-    .activity-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .activity-row strong { color: var(--text); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 5.5px 11px; font-size: 11px; }
+    th { color: #71838e; font-weight: 600; border-bottom: 1px solid var(--line-soft); }
+    td { color: var(--muted); border-bottom: 1px solid rgba(158, 184, 193, 0.055); }
+    tr:last-child td { border-bottom: 0; }
+    td strong { color: #e9f0f2; font-weight: 600; }
 
-    .mini-icon {
-      width: 25px;
-      height: 25px;
-      flex: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 7px;
-      background: rgba(0, 240, 255, 0.08);
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .access-card {
-      border-color: rgba(57, 255, 20, 0.24);
-      background: linear-gradient(135deg, rgba(57, 255, 20, 0.06), rgba(22, 14, 38, 0.9));
-    }
-
-    .access-card .eyebrow { font-size: 9px; }
-    .access-card h2 { margin-top: 5px; }
-
-    .chip {
+    .status {
       display: inline-block;
-      margin-top: 11px;
-      padding: 4px 8px;
-      border-radius: 5px;
-      background: rgba(255, 80, 80, 0.13);
-      color: #ff8a8a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(76, 255, 54, 0.1);
+      color: var(--neon);
       font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 700;
     }
+    .status.purple { background: rgba(184, 120, 248, 0.14); color: #d2a4ff; }
+    .status.orange { background: rgba(245, 166, 35, 0.13); color: #ffc15c; }
+    .up { color: var(--neon); }
+    .down { color: #ff7b70; }
 
-    .statusbar {
-      position: relative;
-      z-index: 2;
-      height: 34px;
-      flex: none;
+    .foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 34px;
-      border-top: 1px solid rgba(157, 78, 221, 0.14);
-      color: var(--dim);
-      font-size: 10px;
+      padding-top: 1px;
+      color: #657680;
+      font-size: 8px;
       letter-spacing: 0.02em;
     }
-
-    .statusbar .neon { color: var(--neon); }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="grid"></div>
+  <div class="window">
+    <div class="titlebar">
+      <div class="lights"><i class="light red"></i><i class="light yellow"></i><i class="light green"></i></div>
+      <div class="tab">Meme Radar</div>
+      <div class="right"><span>−</span><span>□</span><span>×</span></div>
+    </div>
 
-    <header class="topbar">
-      <div class="brand">
-        <img src="logo-badge.png" alt="">
-        <span>MEME<span>RADAR</span></span>
-      </div>
-      <nav class="tabs" aria-label="Vistas de la aplicación">
-        <span class="tab active">Analizar</span>
-        <span class="tab">Billeteras</span>
-        <span class="tab">Historial</span>
-      </nav>
-      <div class="status"><span class="dot"></span> Aplicación local</div>
-    </header>
-
-    <main class="content">
-      <section class="main">
-        <p class="eyebrow">Análisis de token · Solana</p>
-        <h1>Analiza una mint<br><span>de Solana.</span></h1>
-        <p class="lead">Consulta autoridades, suministro y concentración de las cuentas del token. Cada informe guarda las fuentes y la hora de consulta.</p>
-
-        <div class="query">
-          <label>Dirección mint</label>
-          <div class="mint-row">
-            <div class="mint">Pega la dirección del token…</div>
-            <div class="analyze">Analizar <span>→</span></div>
-          </div>
-          <p class="hint">Formato base58 · La consulta usa el RPC de Solana configurado</p>
+    <div class="body">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="logo-badge.png" alt="">
+          <span>MEME <span>RADAR</span></span>
         </div>
-
-        <article class="result">
-          <div class="result-head">
-            <div>
-              <span class="tag">INFORME</span>
-              <h2>Patito Cósmico</h2>
-            </div>
-            <span class="badge">DEMO</span>
-          </div>
-          <div class="metrics">
-            <div class="metric"><small>Programa</small><strong>SPL Token</strong></div>
-            <div class="metric"><small>Suministro</small><strong>1.000.000</strong></div>
-            <div class="metric"><small>Autoridad de emisión</small><strong class="green">Activa</strong></div>
-            <div class="metric"><small>Concentración top 10</small><strong>38.5 %</strong></div>
-          </div>
-          <p class="reading">La concentración bruta en cuentas supera al menos un umbral. La autoridad de emisión sigue activa en este ejemplo.</p>
-          <div class="result-foot"><span class="dot"></span> Datos de ejemplo · Sin conexión</div>
-        </article>
-
-        <div class="sources">
-          <div><span>Fuente</span><strong>RPC de Solana</strong></div>
-          <div><span>Consulta</span><strong>14 dic 2026 · 00:20</strong></div>
-          <div><span>Compromiso</span><strong class="green">finalized</strong></div>
-        </div>
-      </section>
-
-      <aside class="side">
-        <div class="card">
-          <div class="demo-head">
-            <img src="logo-badge.png" alt="">
-            <div>
-              <p class="eyebrow" style="font-size:9px">Sin conexión</p>
-              <h2>Modo demo</h2>
-            </div>
-          </div>
-          <p>Abre un informe con datos ficticios para explorar la aplicación sin consultar la red.</p>
-          <span class="small-action">Ver informe demo <span>→</span></span>
-        </div>
-
-        <div class="card">
-          <h2>Actividad reciente</h2>
-          <div class="activity-row"><span class="mini-icon">A</span><span><strong>Patito Cósmico</strong><br>Informe de ejemplo</span></div>
-          <div class="activity-row"><span class="mini-icon">B</span><span><strong>Billeteras</strong><br>5 direcciones guardadas</span></div>
-          <div class="activity-row"><span class="mini-icon">H</span><span><strong>Historial</strong><br>Exportación JSON y CSV</span></div>
-        </div>
-
-        <div class="card access-card">
-          <p class="eyebrow">$RADAR · Acceso</p>
-          <h2>Radar Pro</h2>
-          <p>La beta con verificación de saldo se abrirá después del lanzamiento de la mint.</p>
-          <span class="chip">Beta cerrada</span>
-        </div>
+        <div class="nav-label">General</div>
+        <div class="nav-item active"><span class="glyph">▦</span> Dashboard</div>
+        <div class="nav-item"><span class="glyph">◫</span> Datos</div>
+        <div class="nav-item"><span class="glyph">◔</span> Puntos</div>
+        <div class="nav-label">Herramientas</div>
+        <div class="nav-item"><span class="glyph">◎</span> $RADAR</div>
+        <div class="nav-item"><span class="glyph">⌘</span> Acceso</div>
+        <div class="nav-item"><span class="glyph">▣</span> Planes</div>
+        <div class="nav-item"><span class="glyph">⚙</span> Settings</div>
+        <div class="spacer"></div>
+        <div class="help"><span>?</span> Help Feedback</div>
       </aside>
-    </main>
 
-    <footer class="statusbar">
-      <span>MEME RADAR <span class="neon">1.1.0</span></span>
-      <span>Datos informativos · No es asesoramiento financiero</span>
-      <span>Windows x64</span>
-    </footer>
+      <main class="main">
+        <div class="main-head">
+          <div>
+            <h1>Solana Radar</h1>
+            <p>Vista general de la red y de tus activos</p>
+          </div>
+          <div class="head-actions">
+            <span class="button">Exportar</span>
+            <span class="button primary">+ Solana</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="label">SPL Token</span>
+            <strong>SPL</strong>
+            <span class="sub">G9S5Md...f9bbcb</span>
+          </div>
+          <div class="stat">
+            <span class="label">Suministro</span>
+            <strong>1.000.000</strong>
+            <span class="sub green">Autoridad activa</span>
+          </div>
+          <div class="stat">
+            <span class="label">Concentración top 10</span>
+            <strong>38.5%</strong>
+            <div class="meter" aria-hidden="true"><i class="m1"></i><i class="m2"></i></div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="chart">
+            <div class="chart-head"><span>Sucesos por red</span><span>+12.4%</span></div>
+            <svg viewBox="0 0 350 104" aria-hidden="true">
+              <defs>
+                <linearGradient id="areaGreen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4cff36" stop-opacity=".22"/>
+                  <stop offset="100%" stop-color="#4cff36" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(158,184,193,.08)" stroke-width="1">
+                <line x1="0" y1="14" x2="350" y2="14"/>
+                <line x1="0" y1="40" x2="350" y2="40"/>
+                <line x1="0" y1="66" x2="350" y2="66"/>
+                <line x1="0" y1="92" x2="350" y2="92"/>
+              </g>
+              <path d="M0 78 C22 75 33 62 52 67 S88 52 107 57 S140 35 159 43 S192 32 213 38 S246 22 267 29 S308 16 350 21 L350 104 L0 104 Z" fill="url(#areaGreen)"/>
+              <path d="M0 78 C22 75 33 62 52 67 S88 52 107 57 S140 35 159 43 S192 32 213 38 S246 22 267 29 S308 16 350 21" fill="none" stroke="#4cff36" stroke-width="1.5"/>
+              <g fill="#6e818c" font-size="7" font-family="Segoe UI, sans-serif">
+                <text x="2" y="102">Ene</text><text x="54" y="102">Feb</text><text x="108" y="102">Mar</text>
+                <text x="162" y="102">Abr</text><text x="216" y="102">May</text><text x="270" y="102">Jun</text>
+                <text x="322" y="102">Jul</text>
+              </g>
+            </svg>
+          </div>
+          <div class="chart">
+            <div class="chart-head"><span>Wallet</span><span>+8.1%</span></div>
+            <svg viewBox="0 0 350 104" aria-hidden="true">
+              <g stroke="rgba(158,184,193,.08)" stroke-width="1">
+                <line x1="0" y1="14" x2="350" y2="14"/>
+                <line x1="0" y1="40" x2="350" y2="40"/>
+                <line x1="0" y1="66" x2="350" y2="66"/>
+                <line x1="0" y1="92" x2="350" y2="92"/>
+              </g>
+              <path d="M0 76 C22 80 33 62 52 67 S88 46 107 53 S140 66 159 54 S192 30 213 38 S246 51 267 37 S308 24 350 29" fill="none" stroke="#f5a623" stroke-width="1.3" opacity=".85"/>
+              <path d="M0 66 C22 59 33 77 52 72 S88 58 107 62 S140 40 159 46 S192 53 213 43 S246 32 267 40 S308 22 350 27" fill="none" stroke="#45b7ef" stroke-width="1.3" opacity=".9"/>
+              <path d="M0 83 C22 78 33 67 52 70 S88 50 107 56 S140 46 159 50 S192 22 213 30 S246 45 267 32 S308 18 350 22" fill="none" stroke="#4cff36" stroke-width="1.5"/>
+              <g fill="#6e818c" font-size="7" font-family="Segoe UI, sans-serif">
+                <text x="2" y="102">Ene</text><text x="54" y="102">Feb</text><text x="108" y="102">Mar</text>
+                <text x="162" y="102">Abr</text><text x="216" y="102">May</text><text x="270" y="102">Jun</text>
+                <text x="322" y="102">Jul</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-head">Desempeño Eficiencia <span>Últimos 7 días</span></div>
+          <table>
+            <thead>
+              <tr><th>Token</th><th>Métrica</th><th>Var. %</th><th>Estado</th><th>Actualizado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Patito Cósmico</strong></td><td>Concentración</td><td><span class="up">+1.35%</span></td><td><span class="status">Verificado</span></td><td>2026-05-23 10:54:02</td></tr>
+              <tr><td><strong>Doge Solar</strong></td><td>Suministro</td><td><span class="up">+0.35%</span></td><td><span class="status purple">Parcial</span></td><td>2026-05-23 10:54:02</td></tr>
+              <tr><td><strong>Pepe Orbital</strong></td><td>Concentración</td><td><span class="up">+1.75%</span></td><td><span class="status">Verificado</span></td><td>2026-05-23 10:54:02</td></tr>
+              <tr><td><strong>Bonk Estelar</strong></td><td>Autoridad</td><td><span class="down">-0.33%</span></td><td><span class="status orange">Revisar</span></td><td>2026-05-23 10:54:02</td></tr>
+              <tr><td><strong>Axolotl Lunar</strong></td><td>Suministro</td><td><span class="up">+0.82%</span></td><td><span class="status purple">Parcial</span></td><td>2026-05-23 10:54:02</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="foot"><span>Datos de ejemplo · Sin conexión</span><span>MEME RADAR 1.1.0</span></div>
+      </main>
+    </div>
   </div>
 </body>
 </html>

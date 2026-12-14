@@ -1,4 +1,4 @@
-"""Renderiza la vista de interfaz del nuevo diseño a 1164 × 811 px."""
+"""Renderiza la vista de interfaz del nuevo diseño a 900 × 525 px."""
 
 import base64
 import os
@@ -41,7 +41,7 @@ def main():
         with connect(tab["webSocketDebuggerUrl"], open_timeout=5) as ws:
             ui = Inspector(ws)
             ui.call("Page.enable")
-            ui.call("Emulation.setDeviceMetricsOverride", width=1164, height=811,
+            ui.call("Emulation.setDeviceMetricsOverride", width=900, height=525,
                     deviceScaleFactor=1, mobile=False)
             ui.call("Page.navigate", url=(BRAND / "interfaz.html").as_uri())
             assert poll(lambda: ui.js("document.readyState") == "complete")
@@ -54,7 +54,7 @@ def main():
         browser.wait(timeout=10)
 
     with Image.open(OUTPUT) as image:
-        assert image.size == (1164, 811), image.size
+        assert image.size == (900, 525), image.size
         image.convert("RGB").save(WEBP, quality=92, method=6)
     print(f"Interfaz renderizada: {OUTPUT.name} y {WEBP.name}")
 

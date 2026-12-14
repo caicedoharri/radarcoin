@@ -52,7 +52,7 @@ def main():
                 port = poll(lambda: int(marker.read_text().splitlines()[0]))
                 targets = client.get(f"http://127.0.0.1:{port}/json/list", timeout=5).json()
                 tab = next(target for target in targets if target["type"] == "page")
-                with connect(tab["webSocketDebuggerUrl"], open_timeout=5) as ws:
+                with connect(tab["webSocketDebuggerUrl"], open_timeout=5, max_size=64 * 1024 * 1024) as ws:
                     check(Inspector(ws), url, work, downloads)
             finally:
                 if browser.poll() is None:
@@ -68,7 +68,7 @@ def check(ui, url, work, downloads):
     ui.call("Page.navigate", url=url)
     assert poll(lambda: ui.js("document.querySelector('#report-name')?.textContent === 'Patito Cósmico' && !!document.querySelector('#report-metrics dd')"))
     assert poll(lambda: ui.js("document.querySelector('.hero-main-img')?.naturalWidth === 1920"))
-    assert poll(lambda: ui.js("document.querySelector('.product-shot img')?.naturalWidth === 1164"))
+    assert poll(lambda: ui.js("document.querySelector('.product-shot img')?.naturalWidth === 900"))
     assert ui.js("document.documentElement.scrollWidth <= window.innerWidth")
     screenshot(ui, work / "escritorio.png")
 

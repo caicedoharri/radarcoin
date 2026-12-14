@@ -78,7 +78,10 @@ function drawReport(report) {
     term.textContent = label;
     const definition = document.createElement("dd");
     definition.textContent = value;
-    if (label === "Autoridad de emisión" && value === "Activa") definition.className = "status-active";
+    if (label === "Autoridad de emisión" && value === "Activa") {
+      definition.className = "status-active";
+      row.classList.add("active");
+    }
     row.append(term, definition);
     return row;
   });
@@ -129,20 +132,14 @@ function setupDownload() {
       if (!crypto.subtle) throw new Error("Abre la página desde HTTPS para verificar el instalador.");
       status.textContent = "Preparando el instalador…";
       const metadata = await readJson("./downloads/windows.json");
-      if (!Array.isArray(metadata.parts) || metadata.parts.length !== 2
-          || !/^Meme-Radar-Setup-[0-9.]+-x64\.exe$/.test(metadata.filename)) {
+      if (!/^Meme-Radar-Setup-[0-9.]+-x64\.exe$/.test(metadata.filename)) {
         throw new Error("La información del archivo no es válida.");
       }
-      const parts = [];
-      for (const part of metadata.parts) {
-        if (!/^windows-x64-[12]\.bin$/.test(part)) throw new Error("El destino de descarga no es válido.");
-        status.textContent = "Descargando archivo " + (parts.length + 1) + " de " + metadata.parts.length + "…";
-        const response = await fetch("./downloads/" + part, { signal: AbortSignal.timeout(90000) });
-        if (!response.ok) throw new Error("Un archivo del instalador no está disponible.");
-        parts.push(await response.arrayBuffer());
-      }
+      const response = await fetch("./downloads/" + metadata.filename, { signal: AbortSignal.timeout(90000) });
+      if (!response.ok) throw new Error("El instalador no está disponible.");
+      const installer = await response.arrayBuffer();
       status.textContent = "Comprobando SHA-256…";
-      const merged = await verifyInstaller(parts, metadata);
+      const merged = await verifyInstaller([installer], metadata);
       const url = URL.createObjectURL(new Blob([merged], { type: "application/octet-stream" }));
       const link = document.createElement("a");
       link.href = url;
@@ -168,6 +165,8 @@ async function setupMint() {
     const info = await readJson("./mint.json");
     if (typeof info.mint === "string" && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(info.mint)) {
       field.textContent = info.mint;
+      const launch = document.querySelector("#radar-launch");
+      if (launch && info.verified_at) launch.textContent = "Pump.fun · en Solana";
       if (link && typeof info.pumpfun === "string" && /^https:\/\/pump\.fun\//.test(info.pumpfun)) {
         link.href = info.pumpfun;
         link.hidden = false;

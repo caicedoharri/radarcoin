@@ -37,12 +37,38 @@ Live web demo (no download, no wallet): https://radarcoin.app/
 
 ## VirusTotal (sin inventar resultados)
 
-1. Abre el enlace «Verify this SHA-256 on VirusTotal» de la web
-   (`virustotal.com/gui/search/<SHA-256>`).
-2. Si no hay análisis previo, sube ahí el `.exe` (botón Upload) y espera a
-   que termine el escaneo completo.
-3. Copia el enlace permanente del resultado **solo cuando exista** y ponlo
-   junto al botón de descarga. No afirmes «0 detecciones» hasta verlo.
+Estado: la subida automática quedó parada en el reCAPTCHA de VirusTotal
+(verificado el 14/12/2026); el escaneo lo lanza una persona en el navegador.
+
+### Paso 1 — el archivo (puede hacerse antes de Cloudflare)
+
+1. En virustotal.com, pestaña **FILE** → **Choose file** →
+   `release/Meme-Radar-Setup-1.2.0-x64.exe` (sin comprimir, sin clave) →
+   **Confirm upload** (reCAPTCHA «I am not a robot»).
+2. Espera el análisis completo (30–120 s) y copia la URL del informe
+   (`https://www.virustotal.com/gui/file/<SHA-256>/...`) y el conteo real
+   (p. ej. `0/72`), junto con el SHA-256 de la pestaña **Details**.
+3. Pega aquí la URL y el conteo: la web pasa a enlazar ese informe con el
+   texto «Verify VirusTotal Scan (N/total)» real. Si el escaneo se repite
+   tras cambiar el `.exe`, el SHA-256 cambia y hay que repetir este paso.
+
+### Paso 2 — el dominio (solo después de subir la web a Cloudflare)
+
+1. Publica primero en Cloudflare Pages con el dominio `radarcoin.app`
+   (ver `DESPLIEGUE_RADARCOIN.md`): hoy el dominio existe en Cloudflare pero
+   sin registro DNS, así que escanearlo ahora no analizaría ninguna web.
+2. Con la web en vivo: pestaña **URL** → `https://radarcoin.app` → esperar
+   el resultado (normalmente 0/94) y copiar su URL permanente.
+
+### Si aparecen 1–2 falsos positivos
+
+Es lo normal en binarios nuevos sin firma Authenticode (Python/C#): alertas
+genéricas tipo `Suspicious.Cloud` o `ML.Attribute.HighConfidence` de motores
+poco conocidos, sin historial de descargas. Publica el enlace igualmente
+enseñando el conteo real, y distingue en el texto que Kaspersky, Bitdefender
+y Microsoft Defender no detectan nada si es así. Nunca subas el archivo
+comprimido con contraseña: VirusTotal no puede analizarlo y eso sí genera
+desconfianza.
 
 ## Sobre el dominio .app
 

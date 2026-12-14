@@ -391,9 +391,26 @@ async function setupMint() {
   }
 }
 
+async function setupGithubLink() {
+  const row = document.querySelector("#github-download-row");
+  const link = document.querySelector("#github-release-link");
+  if (!row || !link) return;
+  try {
+    const info = await readJson("github.json");
+    if (typeof info.releasesUrl === "string"
+        && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\//.test(info.releasesUrl)) {
+      link.href = info.releasesUrl;
+      row.hidden = false;
+    }
+  } catch {
+    // No GitHub mirror configured; the Cloudflare download remains available.
+  }
+}
+
 if (typeof document !== "undefined") {
   setupDemo();
   setupLive();
   setupDownload();
   setupMint();
+  setupGithubLink();
 }

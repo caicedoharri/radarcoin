@@ -10,6 +10,16 @@ VirusTotal (pestaña que tienes abierta en Chromium): captcha, Choose file
 → el archivo es release\Meme-Radar-Setup-1.2.1-x64.exe → Confirm upload.
 Guarda la URL del informe; luego se pone el conteo real en la web.
 
+DOBLE DESCARGA (Cloudflare + GitHub):
+- La descarga principal sale de esta misma web (Cloudflare) con el SHA-256
+  verificado en tu navegador: funciona en cuanto subas el ZIP.
+- Para el espejo en GitHub: crea la release v1.2.1 (pasos en
+  docs/lanzamiento/RELEASE_GITHUB.md, notas en release-notes-v1.2.1.md),
+  pásame su URL y la dejo enlazada en la web antes de tu subida definitiva,
+  o edita sites/meme-radar/dist/github.json poniendo la URL en
+  "releasesUrl" y vuelve a generar el ZIP con:
+  .\.venv\Scripts\python.exe .\instance\package_web.py
+
 PASOS EN CLOUDFLARE:
 1. Entra en https://dash.cloudflare.com e inicia sesión con tu cuenta.
 2. En el menú lateral pulsa "Workers & Pages".

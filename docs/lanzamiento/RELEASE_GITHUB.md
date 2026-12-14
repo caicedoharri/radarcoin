@@ -18,6 +18,21 @@ gh release create v1.2.1 release/Meme-Radar-Setup-1.2.1-x64.exe `
   --title "MEME RADAR 1.2.1" --notes-file release-notes-v1.2.1.md
 ```
 
+## Enlazar la release en la web (doble descarga)
+
+La web descarga el instalador desde el propio dominio (Cloudflare Pages,
+con SHA-256 verificado en el navegador). El espejo de GitHub se activa así:
+
+1. Publica la release y copia su URL (formato
+   `https://github.com/TU_USUARIO/TU_REPO/releases/tag/v1.2.1`).
+2. En `sites/meme-radar/dist/github.json`, pon esa URL en `releasesUrl`.
+3. Reconstruye el ZIP (`python instance/package_web.py`) y súbelo a
+   Cloudflare como despliegue nuevo. La web mostrará entonces
+   «Download also from GitHub Releases» junto a la descarga principal.
+   Sin URL configurada, el enlace permanece oculto (nada roto).
+
+Las notas listas para pegar están en `release-notes-v1.2.1.md` (raíz).
+
 ## Notas de la release (copiar tal cual)
 
 ```markdown

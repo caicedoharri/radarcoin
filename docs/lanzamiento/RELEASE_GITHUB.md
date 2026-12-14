@@ -87,36 +87,43 @@ desconfianza.
 
 ### Resultado real (14/12/2026) y envíos de falso positivo
 
-Escaneo del instalador actual (`RadarCoin.exe`, SHA-256
-`65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28`):
+Escaneo del instalador anterior (SHA-256 `ddbda3d7…e61318`, sustituido):
 **4/61** motores marcan: CrowdStrike (`Win/malicious_confidence_60%`),
 SecureAge (`Malicious`), Symantec (`ML.Attribute.HighConfidence`) y
 Trapmine (`Suspicious.low.ml.score`). **Microsoft y Kaspersky:
-Undetected**; BitDefender: timeout (sin veredicto). Son heurísticas ML sobre
-un instalador nuevo sin firma que lleva su payload como recurso ZIP
-(etiquetas `obfuscated`, `detect-debug-environment`, `calls-wmi` de VT);
+Undetected**; BitDefender: timeout (sin veredicto).
+
+Escaneo del instalador actual `RadarCoin.exe` 1.2.2 (SHA-256
+`65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28`):
+**4/42** motores marcan: **Microsoft** (`Program:Win32/Wacapew.C!ml`),
+SecureAge (`Malicious`), Symantec (`ML.Attribute.HighConfidence`) y
+Trapmine (`Malicious.moderate.ml.score`). Kaspersky y BitDefender:
+**timeout** (sin veredicto en este barrido). Son heurísticas ML sobre
+un instalador nuevo sin firma que lleva su payload como recurso ZIP;
 el código del instalador solo extrae su payload, crea la clave estándar de
 desinstalación y abre la app. La web lo declara tal cual junto a la descarga.
 
-Envíos recomendados (con el `.exe` y el SHA-256 de arriba):
+Envíos recomendados (con el `.exe` y el SHA-256 de arriba), en este orden:
 
-- **Norton/Symantec**: formulario de falso positivo de Norton Support
-  (support.norton.com → programas de envío) adjuntando el archivo.
-- **Microsoft**: no hace falta (Undetected); opcional en
-  microsoft.com/en-us/wdsi/filesubmission si cambiara.
-- **CrowdStrike/SecureAge/Trapmine**: requieren cuenta/soporte; opcionales.
+1. **Microsoft (prioridad, gratis)**: entra en
+   `https://www.microsoft.com/en-us/wdsi/filesubmission` → Software →
+   sube `RadarCoin.exe` → compañía RadarCoin, producto MEME RADAR,
+   web https://radarcoin.app → pega el texto de abajo. Microsoft suele
+   blanquear el hash en unos días y responde por email.
+2. **Norton/Symantec**: formulario de falso positivo de Norton Support
+   (support.norton.com → programas de envío) adjuntando el archivo.
+3. **CrowdStrike/SecureAge/Trapmine**: requieren cuenta/soporte; opcionales.
 
 Texto listo para pegar en los formularios (inglés):
 
-> False positive request. File: RadarCoin.exe (MEME RADAR 1.2.1 installer,
+> False positive request. File: RadarCoin.exe (MEME RADAR 1.2.2 installer,
 > SHA-256 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28).
 > It is an unsigned .NET self-extracting installer that embeds a verified
 > ZIP payload (Python runtime + this open-source app) as a manifest resource,
 > extracts it under the user's profile, writes the standard uninstall registry
 > key and launches the app. No network access in the installer stub, no
 > persistence beyond its uninstall entry. Source: github.com/caicedoharri/radarcoin.
-> Microsoft and Kaspersky report Undetected on VirusTotal. Please whitelist
-> by hash and address reputation.
+> Please whitelist by hash and address reputation.
 
 La corrección definitiva a medio plazo es firmar con Authenticode (certificado
 OV, de pago anual) y acumular reputación con cada envío aceptado. Si se

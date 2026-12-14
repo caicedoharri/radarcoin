@@ -19,7 +19,7 @@ español en `/es/`, con el botón EN|ES en la cabecera. Ya está empaquetada en
 
 - `https://radarcoin.app/` carga en inglés, `https://radarcoin.app/es/` en
   español, y el botón EN|ES cambia entre ambas.
-- El botón **Download installer .EXE** descarga el instalador 1.2.1 y la
+- El botón **Download installer .EXE** descarga el instalador 1.2.2 y la
   página muestra `SHA-256 verificado` al comprobarlo (en ES: «SHA-256
   verificado», mismo texto base).
 - La demo «Cosmic Duckling» / «Patito Cósmico» se lee y el selector de JSON

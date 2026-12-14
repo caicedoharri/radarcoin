@@ -19,9 +19,9 @@ DOBLE DESCARGA (Cloudflare + GitHub):
   2. En ese repo: pestaña "Releases" → "Draft a new release".
   3. Tag: v1.2.1 (Create new tag) → adjunta este archivo:
      release\RadarCoin.exe (en la carpeta del proyecto)
-     y pega el texto de release-notes-v1.2.1.md en las notas.
+     y pega el texto de release-notes-v1.2.2.md en las notas.
   4. "Publish release".
-  La web ya enlaza a https://github.com/caicedoharri/radarcoin/releases/tag/v1.2.1
+  La web ya enlaza a https://github.com/caicedoharri/radarcoin/releases/tag/v1.2.2
   (configurado en github.json): en cuanto publiques, el botón aparece solo.
 
 PASOS EN CLOUDFLARE:
@@ -36,7 +36,7 @@ PASOS EN CLOUDFLARE:
 8. Espera a ver "Success" / "Deployment complete". Pulsa "Visit site":
    se abre tu web en una dirección *.pages.dev. Comprueba:
    - carga en inglés, botón EN|ES arriba a la derecha cambia a español;
-   - el botón verde de descarga descarga el instalador 1.2.1;
+   - el botón verde de descarga descarga el instalador 1.2.2;
    - la demo en vivo acepta una dirección (p. ej. la mint de USDC
      EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) y muestra datos.
 9. Vuelve al proyecto → pestaña "Custom domains" → "Set up a custom domain".

@@ -7,7 +7,7 @@ exactos) y un espejo de descarga.
 
 ## Crear la release
 
-Desde la web: repo → **Releases** → **Draft a new release** → tag `v1.2.1` →
+Desde la web: repo → **Releases** → **Draft a new release** → tag `v1.2.2` →
 subir `release/RadarCoin.exe` → pegar las notas de abajo →
 **Publish release**.
 
@@ -15,7 +15,7 @@ O con GitHub CLI (tras `gh auth login` y añadir el remoto):
 
 ```powershell
 gh release create v1.2.1 release/RadarCoin.exe `
-  --title "MEME RADAR 1.2.1" --notes-file release-notes-v1.2.1.md
+  --title "MEME RADAR 1.2.1" --notes-file release-notes-v1.2.2.md
 ```
 
 ## Enlazar la release en la web (doble descarga)
@@ -24,14 +24,14 @@ La web descarga el instalador desde el propio dominio (Cloudflare Pages,
 con SHA-256 verificado en el navegador). El espejo de GitHub se activa así:
 
 1. Publica la release y copia su URL (formato
-   `https://github.com/TU_USUARIO/TU_REPO/releases/tag/v1.2.1`).
+   `https://github.com/TU_USUARIO/TU_REPO/releases/tag/v1.2.2`).
 2. En `sites/meme-radar/dist/github.json`, pon esa URL en `releasesUrl`.
 3. Reconstruye el ZIP (`python instance/package_web.py`) y súbelo a
    Cloudflare como despliegue nuevo. La web mostrará entonces
    «Download also from GitHub Releases» junto a la descarga principal.
    Sin URL configurada, el enlace permanece oculto (nada roto).
 
-Las notas listas para pegar están en `release-notes-v1.2.1.md` (raíz).
+Las notas listas para pegar están en `release-notes-v1.2.2.md` (raíz).
 
 ## Notas de la release (copiar tal cual)
 
@@ -39,7 +39,7 @@ Las notas listas para pegar están en `release-notes-v1.2.1.md` (raíz).
 ## MEME RADAR 1.2.1
 
 Windows x64 installer (23.3 MiB).
-SHA-256: ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318
+SHA-256: 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28
 
 Read-only Solana analysis: mints, permissions and public wallets.
 The app never asks for your seed phrase or private key, never connects a
@@ -88,7 +88,7 @@ desconfianza.
 ### Resultado real (14/12/2026) y envíos de falso positivo
 
 Escaneo del instalador actual (`RadarCoin.exe`, SHA-256
-`ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318`):
+`65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28`):
 **4/61** motores marcan: CrowdStrike (`Win/malicious_confidence_60%`),
 SecureAge (`Malicious`), Symantec (`ML.Attribute.HighConfidence`) y
 Trapmine (`Suspicious.low.ml.score`). **Microsoft y Kaspersky:
@@ -109,7 +109,7 @@ Envíos recomendados (con el `.exe` y el SHA-256 de arriba):
 Texto listo para pegar en los formularios (inglés):
 
 > False positive request. File: RadarCoin.exe (MEME RADAR 1.2.1 installer,
-> SHA-256 ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318).
+> SHA-256 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28).
 > It is an unsigned .NET self-extracting installer that embeds a verified
 > ZIP payload (Python runtime + this open-source app) as a manifest resource,
 > extracts it under the user's profile, writes the standard uninstall registry

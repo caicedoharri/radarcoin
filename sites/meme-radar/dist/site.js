@@ -34,10 +34,12 @@ export function readReport(report) {
       }
       return [label, "Sin datos"];
     }
-    const value = typeof metric.value === "number" && Number.isFinite(metric.value)
+    const rawValue = typeof metric.value === "number" && Number.isFinite(metric.value)
       ? String(metric.value) : limitedText(metric.value, "", 70);
-    if (!value) return [label, "Sin datos"];
-    return [label, key === "top10_pct" ? value + " %" : value];
+    if (!rawValue) return [label, "Sin datos"];
+    const value = key === "supply" && /^-?\d+$/.test(rawValue)
+      ? rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : rawValue;
+    return [label, key === "top10_pct" ? value + "%" : value];
   });
   return {
     mode: report.mode === "demo" ? "DATOS SIMULADOS" : "INFORME IMPORTADO",

@@ -71,11 +71,13 @@ Se publica en la web y en la cuenta oficial después de confirmarla en cadena. C
 
 | Archivo | Uso |
 | --- | --- |
-| `assets/brand/meme-radar-token-1024.png` | Avatar, ficha de Pump.fun, portada |
+| `assets/brand/hero.jpg` | Arte principal y portada |
+| `assets/brand/logo-badge.png` | Avatar, ficha de Pump.fun y sello de la web |
+| `assets/brand/logo.png` | Robot con fondo transparente para composiciones |
 | `assets/brand/meme-radar-x-banner.png` | Banner de X |
-| `sites/meme-radar/dist/assets/og.png` | Tarjeta social de la web |
+| `sites/meme-radar/dist/assets/og.jpg` | Tarjeta social de la web |
 | `app/static/meme-radar-logo.png` | Logo de la app |
-| `sites/meme-radar/dist/assets/ventana.webp` | Captura real de la app |
+| `sites/meme-radar/dist/assets/ventana.webp` | Vista previa de diseño de la interfaz |
 | `assets/brand/kit-marca.zip` | Paquete descargable |
 
 ## 6. Contacto

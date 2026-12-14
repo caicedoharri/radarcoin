@@ -7,7 +7,7 @@ Objetivo: convertir la app en la prueba y `$RADAR` en la comunidad. Publica solo
 - Nombre visible: `MEME RADAR`.
 - Biografía: `App de análisis de Solana para Windows. Datos, fuentes y $RADAR. No es asesoramiento financiero.`
 - Enlace: la web oficial con HTTPS.
-- Avatar: `meme-radar-token-1024.png` o el logo de la app, no una imagen generada por un tercero.
+- Avatar: `logo-badge.png` o el logo de la app, no una imagen generada por un tercero.
 - Banner: `meme-radar-x-banner.png`.
 - Fijado: el tuit de lanzamiento con la mint verificada, no un enlace de afiliado.
 - Divulgación: si un tuit incluye un enlace de afiliado, dilo en el mismo tuit.

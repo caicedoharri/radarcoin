@@ -9,7 +9,7 @@ Este documento resume los datos que se revisan antes de crear la moneda en Solan
 | Red | Solana mainnet |
 | Nombre | Meme Radar |
 | Símbolo | RADAR |
-| Imagen | `assets/brand/meme-radar-token-1024.png` (1024 × 1024) |
+| Imagen | `assets/brand/logo-badge.png` (1024 × 1024) |
 | Página web | URL oficial accesible sin cuenta, comprobada desde una sesión ajena al propietario |
 | X y comunidad | Añadir únicamente cuentas controladas por el proyecto y ya verificadas |
 | Dirección mint | Se registra después de la creación y se comprueba por dirección exacta |

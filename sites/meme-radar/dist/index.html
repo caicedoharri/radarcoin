@@ -8,77 +8,114 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="MEME RADAR · Datos antes que narrativa">
   <meta property="og:description" content="App de análisis de Solana para Windows y acceso comunitario con $RADAR. Descarga verificada y demo gratuita.">
-  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image" content="assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MEME RADAR · Datos antes que narrativa">
   <meta name="twitter:description" content="App de análisis de Solana para Windows y acceso comunitario con $RADAR.">
-  <meta name="twitter:image" content="assets/og.png">
+  <meta name="twitter:image" content="assets/og.jpg">
   <title>MEME RADAR · App de Solana y $RADAR</title>
-  <link rel="icon" href="assets/token-icon.png">
+  <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
+
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="#inicio"><img src="assets/radar-icon.png" alt="" width="42" height="42"><span>MEME<span class="brand-accent">RADAR</span></span></a>
+      <a class="brand" href="#inicio">
+        <img src="assets/logo.png" alt="Logo Meme Radar" class="brand-logo" width="40" height="40">
+        <span>MEME<span class="brand-accent">RADAR</span></span>
+      </a>
       <nav aria-label="Navegación principal">
-        <a href="#producto">Producto</a><a href="#demo">Demo</a><a href="#radar">$RADAR</a><a href="#acceso">Acceso</a>
+        <a href="#producto">Producto</a>
+        <a href="#demo">Demo</a>
+        <a href="#radar">$RADAR</a>
+        <a href="#acceso">Acceso</a>
       </nav>
-      <a class="action compact" href="#descarga">Descargar</a>
+      <div class="header-actions">
+        <a class="action main-action compact" href="#descarga">Descargar App</a>
+      </div>
     </div>
   </header>
+
   <main id="contenido">
+    <!-- HERO -->
     <section class="hero wrap" id="inicio" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow">App + token · Solana</p>
-        <h1 id="headline">Datos antes<br>que <span>narrativa.</span></h1>
+        <p class="eyebrow"><span class="badge-tag">APP + TOKEN</span> · SOLANA</p>
+        <h1 id="headline">Datos antes<br>que <span class="text-glow">narrativa.</span></h1>
         <p class="lede">Analiza mints, permisos y billeteras públicas de Solana. Guarda cada informe con su fuente y su hora. La app funciona en Windows y la demo se abre en tu navegador.</p>
         <div class="actions">
-          <a class="action main-action" href="#descarga">Descargar para Windows</a>
+          <a class="action main-action" href="#descarga">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551v-8.101zM10.8 1.95L24 0v11.55H10.8V1.95zM10.8 12.45H24v11.55l-13.2-1.95v-9.6z"/></svg>
+            Descargar para Windows
+          </a>
           <a class="action subtle" href="#radar">Conocer $RADAR</a>
         </div>
         <p class="platform">Windows x64 · Versión 1.1.0 · Acceso básico gratuito</p>
         <ul class="trust" aria-label="Garantías de la entrega">
-          <li>Instalador verificado</li>
-          <li>125 pruebas automatizadas</li>
-          <li>Sin registro para la demo</li>
+          <li><span class="check-icon">✓</span> Instalador verificado</li>
+          <li><span class="check-icon">✓</span> 137 pruebas automatizadas</li>
+          <li><span class="check-icon">✓</span> Sin registro para la demo</li>
         </ul>
       </div>
-      <div class="hero-art">
-        <img src="assets/meme-radar.png" alt="Radar iluminado en violeta y cian con tres mascotas meme originales" width="1254" height="1254">
-        <div class="token-badge" aria-label="Logo de $RADAR">
-          <img src="assets/token.png" alt="" width="1024" height="1024">
-          <span>$RADAR</span>
+      <div class="hero-art-container">
+        <div class="hero-art-frame">
+          <img src="assets/hero.jpg" alt="MEME RADAR: robot radar en cohete con mascotas meme Pepe, Doge, Axolotl, Duck y luna de fondo" class="hero-main-img" width="1920" height="1080">
+          <div class="token-badge-overlay">
+            <img src="assets/logo.png" alt="Logo $RADAR" width="32" height="32">
+            <span>$RADAR</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- PRODUCTO -->
     <section class="product wrap" id="producto" aria-labelledby="product-title">
       <div class="product-copy">
-        <p class="eyebrow">La aplicación</p>
+        <p class="eyebrow">LA APLICACIÓN</p>
         <h2 id="product-title">Explora Solana desde tu escritorio.</h2>
         <dl class="details">
-          <div><dt>Analiza una mint</dt><dd>Revisa las autoridades, el suministro y la concentración cuando el proveedor entrega los datos.</dd></div>
-          <div><dt>Consulta billeteras públicas</dt><dd>Introduce direcciones para examinar activos disponibles. El modo básico funciona en lectura.</dd></div>
-          <div><dt>Conserva la evidencia</dt><dd>Reabre el historial en tu equipo y exporta informes en JSON y CSV.</dd></div>
+          <div class="detail-card">
+            <div class="detail-icon" aria-hidden="true">🎯</div>
+            <div>
+              <dt>Analiza una mint</dt>
+              <dd>Revisa las autoridades, el suministro y la concentración cuando el proveedor entrega los datos.</dd>
+            </div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-icon" aria-hidden="true">🔍</div>
+            <div>
+              <dt>Consulta billeteras públicas</dt>
+              <dd>Introduce direcciones para examinar activos disponibles. El modo básico funciona en lectura.</dd>
+            </div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-icon" aria-hidden="true">💾</div>
+            <div>
+              <dt>Conserva la evidencia</dt>
+              <dd>Reabre el historial en tu equipo y exporta informes en JSON y CSV.</dd>
+            </div>
+          </div>
         </dl>
       </div>
       <figure class="product-shot">
-        <img src="assets/ventana.webp" alt="Captura real de la app MEME RADAR con las vistas Analizar, Billeteras e Historial" width="1164" height="811" loading="lazy">
-        <figcaption>Captura de MEME RADAR para Windows</figcaption>
+        <img src="assets/ventana.webp" alt="Vista previa del diseño de la interfaz de MEME RADAR con las vistas Analizar, Billeteras e Historial" width="1164" height="811" loading="lazy">
+        <div class="radar-ping"></div>
+        <figcaption>Vista previa de la interfaz para Windows</figcaption>
       </figure>
     </section>
 
+    <!-- DEMO -->
     <section class="demo-section" id="demo" aria-labelledby="demo-title">
       <div class="wrap demo-layout">
-        <div>
-          <p class="eyebrow">Visor gratuito</p>
+        <div class="demo-copy">
+          <p class="eyebrow">VISOR GRATUITO</p>
           <h2 id="demo-title">Así se lee un informe.</h2>
-          <p>Explora un ejemplo ficticio o abre un JSON exportado por la app. El visor procesa tu archivo en el navegador.</p>
+          <p>Explora un ejemplo ficticio o abre un JSON exportado por la app. El visor procesa tu archivo en el navegador de manera local y segura.</p>
           <div class="actions">
             <label class="action subtle upload" for="report-file">Abrir informe JSON</label>
             <input id="report-file" class="file-input" type="file" accept=".json,application/json" aria-describedby="report-note">
@@ -87,26 +124,55 @@
           <p class="fine" id="report-note" aria-live="polite">Los valores iniciales son simulados.</p>
         </div>
         <article class="report-panel" aria-label="Vista del informe">
-          <div class="report-head"><div><p class="report-mode" id="report-mode">DATOS SIMULADOS</p><h3 id="report-name">Patito Cósmico</h3></div><img src="assets/radar-icon.png" width="48" height="48" alt=""></div>
-          <dl class="metrics" id="report-metrics"></dl>
+          <div class="report-head">
+            <div>
+              <p class="report-mode" id="report-mode">DATOS SIMULADOS</p>
+              <h3 id="report-name">Patito Cósmico</h3>
+            </div>
+            <img src="assets/logo.png" width="48" height="48" alt="Logo Meme Radar" class="report-avatar">
+          </div>
+          <dl class="metrics" id="report-metrics">
+            <!-- Rellenado dinámicamente por site.js -->
+            <div class="metric-box">
+              <dt>Programa</dt>
+              <dd>SPL Token</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Suministro</dt>
+              <dd>1.000.000</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Autoridad de emisión</dt>
+              <dd class="status-active">Activa</dd>
+            </div>
+            <div class="metric-box">
+              <dt>Concentración top 10</dt>
+              <dd>38.5 %</dd>
+            </div>
+          </dl>
           <p class="report-reading" id="report-reading">La concentración mide saldos de cuentas de token sobre el suministro total.</p>
         </article>
       </div>
     </section>
 
+    <!-- TOKEN $RADAR -->
     <section class="token-section" id="radar" aria-labelledby="radar-title">
       <div class="wrap token-layout">
         <div class="token-art">
-          <img src="assets/token.png" alt="Nuevo logo de $RADAR: radar verde neón sobre fondo oscuro" width="1024" height="1024" loading="lazy">
-          <span class="token-halo" aria-hidden="true"></span>
+          <div class="token-radar-effect">
+            <img src="assets/logo.png" alt="Logo de $RADAR" class="token-main-image">
+            <div class="radar-wave wave-1" aria-hidden="true"></div>
+            <div class="radar-wave wave-2" aria-hidden="true"></div>
+            <div class="radar-wave wave-3" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="token-copy">
-          <p class="eyebrow lime">$RADAR · Pump.fun · Solana</p>
+          <p class="eyebrow lime">$RADAR · PUMP.FUN · SOLANA</p>
           <h2 id="radar-title">El token que abre el radar.</h2>
           <p>$RADAR será el token comunitario de MEME RADAR. La app básica seguirá disponible gratis. La utilidad del token se concentra en el acceso a funciones avanzadas y en la comunidad del proyecto.</p>
           <dl class="token-facts">
             <div><dt>Red</dt><dd>Solana</dd></div>
-            <div><dt>Lanzamiento</dt><dd>Pump.fun · preparado</dd></div>
+            <div><dt>Lanzamiento</dt><dd class="highlight-lime">Pump.fun · preparado</dd></div>
             <div><dt>Dirección mint</dt><dd><span id="radar-mint">Se publica al confirmar</span> <a id="radar-mint-link" href="#" hidden>Ver</a></dd></div>
             <div><dt>Preventa</dt><dd>No</dd></div>
           </dl>
@@ -118,31 +184,32 @@
         </div>
       </div>
       <div class="wrap utility-grid" aria-label="Utilidad de $RADAR">
-        <article>
+        <article class="utility-card">
           <span class="step">01</span>
           <h3>Acceso Holder</h3>
           <p>Conecta tu wallet y acredita una cantidad mínima de $RADAR para entrar en la beta de Radar Pro.</p>
-          <span class="status">Beta cerrada</span>
+          <span class="status locked">Beta cerrada</span>
         </article>
-        <article>
+        <article class="utility-card">
           <span class="step">02</span>
           <h3>Seguimiento Pro</h3>
           <p>Guarda billeteras, actualiza sus saldos y compara cambios entre instantáneas. Sin promesas de rentabilidad.</p>
-          <span class="status">En desarrollo</span>
+          <span class="status progress">En desarrollo</span>
         </article>
-        <article>
+        <article class="utility-card">
           <span class="step">03</span>
           <h3>Comunidad</h3>
           <p>Los holders participan en pruebas, prioridades del producto y avisos del lanzamiento.</p>
-          <span class="status">En preparación</span>
+          <span class="status upcoming">En preparación</span>
         </article>
       </div>
     </section>
 
+    <!-- ACCESO -->
     <section class="access wrap" id="acceso" aria-labelledby="access-title">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Modelo de acceso</p>
+          <p class="eyebrow">MODELO DE ACCESO</p>
           <h2 id="access-title">Tres formas de usar el radar.</h2>
         </div>
         <p class="section-note">La versión gratuita no desaparece. El token desbloquea funciones avanzadas y la suscripción Pro cubrirá a quienes prefieran pagar sin comprar el token.</p>
@@ -161,6 +228,7 @@
           <span class="plan-status available">Disponible</span>
         </article>
         <article class="plan featured">
+          <div class="featured-badge">Recomendado</div>
           <p class="plan-tag lime">Holder</p>
           <h3>Radar con $RADAR</h3>
           <p>Verificación con firma de wallet y saldo on-chain. Sin custodia y sin enviar tu clave privada.</p>
@@ -170,7 +238,7 @@
             <li>Alertas avanzadas cuando estén listas</li>
           </ul>
           <a class="action main-action" href="#radar">Ver requisitos</a>
-          <span class="plan-status">Beta cerrada</span>
+          <span class="plan-status locked">Beta cerrada</span>
         </article>
         <article class="plan">
           <p class="plan-tag">Pro</p>
@@ -182,63 +250,95 @@
             <li>Precio y vigencia por definir</li>
           </ul>
           <a class="action subtle" href="#faq">Ver estado</a>
-          <span class="plan-status">En diseño</span>
+          <span class="plan-status upcoming">En diseño</span>
         </article>
       </div>
       <p class="access-note">La verificación del saldo se hace en el servidor con el RPC de Solana y el compromiso <code>finalized</code>. El navegador nunca decide si tienes acceso. La mint y el umbral se publicarán antes de abrir la beta.</p>
     </section>
 
+    <!-- TRANSPARENCIA -->
     <section class="wrap transparency" aria-labelledby="transparency-title">
-      <div>
-        <p class="eyebrow">Transparencia</p>
-        <h2 id="transparency-title">También en los enlaces.</h2>
-      </div>
-      <div>
-        <p>Si más adelante incluimos enlaces de afiliado a herramientas como Trojan, Photon o BullX, aparecerán identificados y con una divulgación visible. MEME RADAR podría recibir una comisión si abres una cuenta desde esos enlaces. Todavía no hay enlaces de afiliado activos.</p>
-        <p class="fine">La app no ejecuta operaciones ni custodia fondos. No es asesoramiento financiero.</p>
+      <div class="transparency-card">
+        <div>
+          <p class="eyebrow">Transparencia</p>
+          <h2 id="transparency-title">También en los enlaces.</h2>
+        </div>
+        <div>
+          <p>Si más adelante incluimos enlaces de afiliado a herramientas como Trojan, Photon o BullX, aparecerán identificados y con una divulgación visible. MEME RADAR podría recibir una comisión si abres una cuenta desde esos enlaces. Todavía no hay enlaces de afiliado activos.</p>
+          <p class="fine">La app no ejecuta operaciones ni custodia fondos. No es asesoramiento financiero.</p>
+        </div>
       </div>
     </section>
 
+    <!-- DESCARGA -->
     <section class="wrap download-section" id="descarga" aria-labelledby="download-title">
-      <div><h2 id="download-title">Descarga MEME RADAR</h2><p>Instalador 1.1.0 para Windows x64. La demo de escritorio funciona sin red.</p></div>
-      <div class="download-controls">
-        <button class="action main-action" type="button" id="download-button">Descargar instalador .EXE</button>
-        <p class="fine" id="download-status" role="status">25,4 MiB · Se verifica SHA-256 antes de guardar.</p>
-        <noscript><p>Activa JavaScript para descargar y verificar el instalador.</p></noscript>
+      <div class="download-card">
+        <div class="download-copy">
+          <h2 id="download-title">Descarga MEME RADAR</h2>
+          <p>Instalador 1.1.0 para Windows x64. La demo de escritorio funciona sin red.</p>
+          <details class="download-details">
+            <summary>Requisitos y comprobación del archivo</summary>
+            <p>Necesitas Windows x64 y Microsoft Edge WebView2 Runtime. El instalador incluye Python. Windows puede mostrar un aviso de editor desconocido porque el archivo carece de firma Authenticode.</p>
+            <p>SHA-256 del instalador: <code id="installer-hash">71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc</code></p>
+          </details>
+        </div>
+        <div class="download-controls">
+          <button class="action main-action" type="button" id="download-button">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+            Descargar instalador .EXE
+          </button>
+          <p class="fine" id="download-status" role="status">25,4 MiB · Se verifica SHA-256 antes de guardar.</p>
+          <noscript><p>Activa JavaScript para descargar y verificar el instalador.</p></noscript>
+        </div>
       </div>
-      <details class="download-details"><summary>Requisitos y comprobación del archivo</summary>
-        <p>Necesitas Windows x64 y Microsoft Edge WebView2 Runtime. El instalador incluye Python. Windows puede mostrar un aviso de editor desconocido porque el archivo carece de firma Authenticode.</p>
-        <p>SHA-256 del instalador <code id="installer-hash">71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc</code></p>
-      </details>
     </section>
 
+    <!-- FAQ -->
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <div class="section-head">
-        <div><p class="eyebrow">Preguntas</p><h2 id="faq-title">Antes de descargar.</h2></div>
+        <div>
+          <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+          <h2 id="faq-title">Antes de descargar.</h2>
+        </div>
       </div>
-      <details><summary>¿Qué es $RADAR?</summary><p>Es el token comunitario del proyecto. Su función prevista es desbloquear funciones avanzadas de la app para los holders y dar acceso a la beta de Radar Pro. No representa una participación accionarial ni promete rendimientos.</p></details>
-      <details><summary>¿Cuándo se lanza en Pump.fun?</summary><p>El formulario, la imagen y los textos están preparados. La fecha se anunciará desde la cuenta oficial. La dirección mint se publicará en esta página después de la firma y confirmación en cadena.</p></details>
-      <details><summary>¿Cómo se comprueba que tengo $RADAR?</summary><p>La app pide a tu wallet que firme un mensaje de acceso. Después consulta el saldo de la mint del proyecto con el RPC de Solana. No se solicita la clave privada y la firma no mueve fondos.</p></details>
-      <details><summary>¿Habrá preventa?</summary><p>No. El plan es un lanzamiento público en Pump.fun. Cualquier mensaje que ofrezca una preventa, una asignación privada o una wallet alternativa debe tratarse como sospechoso.</p></details>
-      <details><summary>¿La app es gratis?</summary><p>Sí. La versión básica, la demo, el historial local y las exportaciones son gratuitas. Las funciones avanzadas se están preparando y se identificarán como beta o futuras hasta que estén disponibles.</p></details>
-      <details><summary>¿Esto es asesoramiento financiero?</summary><p>No. MEME RADAR es una herramienta informativa de solo lectura. Los datos y umbrales no están calibrados estadísticamente. Comprar o vender un token implica riesgo, incluida la pérdida del capital.</p></details>
+      <div class="faq-accordion">
+        <details><summary>¿Qué es $RADAR?</summary><p>Es el token comunitario del proyecto. Su función prevista es desbloquear funciones avanzadas de la app para los holders y dar acceso a la beta de Radar Pro. No representa una participación accionarial ni promete rendimientos.</p></details>
+        <details><summary>¿Cuándo se lanza en Pump.fun?</summary><p>El formulario, la imagen y los textos están preparados. La fecha se anunciará desde la cuenta oficial. La dirección mint se publicará en esta página después de la firma y confirmación en cadena.</p></details>
+        <details><summary>¿Cómo se comprueba que tengo $RADAR?</summary><p>La app pide a tu wallet que firme un mensaje de acceso. Después consulta el saldo de la mint del proyecto con el RPC de Solana. No se solicita la clave privada y la firma no mueve fondos.</p></details>
+        <details><summary>¿Habrá preventa?</summary><p>No. El plan es un lanzamiento público en Pump.fun. Cualquier mensaje que ofrezca una preventa, una asignación privada o una wallet alternativa debe tratarse como sospechoso.</p></details>
+        <details><summary>¿La app es gratis?</summary><p>Sí. La versión básica, la demo, el historial local y las exportaciones son gratuitas. Las funciones avanzadas se están preparando y se identificarán como beta o futuras hasta que estén disponibles.</p></details>
+        <details><summary>¿Esto es asesoramiento financiero?</summary><p>No. MEME RADAR es una herramienta informativa de solo lectura. Los datos y umbrales no están calibrados estadísticamente. Comprar o vender un token implica riesgo, incluida la pérdida del capital.</p></details>
+      </div>
     </section>
 
+    <!-- COMUNIDAD -->
     <section class="wrap follow" aria-labelledby="follow-title">
-      <div>
-        <p class="eyebrow">Lanzamiento</p>
-        <h2 id="follow-title">El siguiente paso es la comunidad.</h2>
-        <p>La cuenta oficial y la fecha del lanzamiento se publicarán aquí. Mientras tanto, descarga la app y prueba la demo. El producto ya funciona.</p>
-      </div>
-      <div class="follow-card">
-        <img src="assets/token-icon.png" alt="" width="96" height="96">
-        <p><strong>Antes de comprar:</strong> verifica la mint en esta web y en Pump.fun. Guarda la firma de la transacción. Nadie del proyecto pedirá tu frase semilla.</p>
+      <div class="follow-grid">
+        <div class="follow-copy">
+          <p class="eyebrow">LANZAMIENTO</p>
+          <h2 id="follow-title">El siguiente paso es la comunidad.</h2>
+          <p>La cuenta oficial y la fecha del lanzamiento se publicarán aquí. Mientras tanto, descarga la app y prueba la demo. El producto ya funciona.</p>
+        </div>
+        <div class="follow-card">
+          <img src="assets/logo.png" alt="Logo Meme Radar" width="80" height="80" class="follow-avatar">
+          <div class="follow-card-content">
+            <span class="warning-tag">ADVERTENCIA</span>
+            <p><strong>Antes de comprar:</strong> verifica la mint en esta web y en Pump.fun. Guarda la firma de la transacción. Nadie del proyecto pedirá tu frase semilla.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="wrap footer">
-    <a class="brand" href="#inicio"><img src="assets/radar-icon.png" alt="" width="32" height="32"><span>MEME<span class="brand-accent">RADAR</span></span></a>
-    <span>Datos informativos de Solana · No es asesoramiento financiero</span>
+    <div class="footer-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo.png" alt="Logo Meme Radar" width="32" height="32">
+        <span>MEME<span class="brand-accent">RADAR</span></span>
+      </a>
+      <span>Datos informativos de Solana · No es asesoramiento financiero</span>
+      <span class="footer-copy">© 2026 MEME RADAR</span>
+    </div>
   </footer>
 </body>
 </html>

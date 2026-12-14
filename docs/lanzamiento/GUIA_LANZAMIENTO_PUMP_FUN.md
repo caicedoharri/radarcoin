@@ -10,7 +10,7 @@ Esta guía deja el lanzamiento listo para ejecutar, pero **no crea la moneda por
 | --- | --- |
 | App de Windows 1.1.0 | Lista, instalador verificado por SHA-256 |
 | Web oficial | Lista en `sites/meme-radar/dist` |
-| Logo del token | `assets/brand/meme-radar-token-1024.png` (1024 × 1024) |
+| Logo del token | `assets/brand/logo-badge.png` (1024 × 1024) |
 | Banner de X | `assets/brand/meme-radar-x-banner.png` (1500 × 500) |
 | Acceso con `$RADAR` | Implementado; se activa al configurar la mint y el umbral |
 | Radar Pro | Beta técnica con seguimiento de billeteras; se abre a holders |
@@ -25,7 +25,7 @@ Esta guía deja el lanzamiento listo para ejecutar, pero **no crea la moneda por
 - Nombre: **Meme Radar**.
 - Ticker: **RADAR**.
 - Red: **Solana mainnet**.
-- Imagen: `meme-radar-token-1024.png`.
+- Imagen: `logo-badge.png`.
 - Web: la URL pública de `sites/meme-radar/dist`, comprobada desde una ventana sin sesión.
 - X: solo la cuenta oficial controlada por el proyecto.
 - Telegram/Discord: solo si hay moderación real. Un enlace vacío o sin moderadores es peor que no tenerlo.
@@ -77,7 +77,7 @@ No afirmes que la liquidez está bloqueada, que el contrato está auditado o que
 | --- | --- |
 | Nombre | Meme Radar |
 | Símbolo | RADAR |
-| Imagen | `assets/brand/meme-radar-token-1024.png` |
+| Imagen | `assets/brand/logo-badge.png` |
 | Web | URL oficial con HTTPS |
 | X | Cuenta oficial del proyecto |
 | Telegram | Opcional, solo con moderación |
@@ -95,10 +95,12 @@ No incluyas en la descripción promesas de rentabilidad, “100x”, “safe”,
 
 ### 3.2 Kit de marca
 
-- `assets/brand/meme-radar-token-1024.png`: imagen principal del token.
+- `assets/brand/hero.jpg`: arte principal, 1920 × 1080 px.
+- `assets/brand/logo.png`: robot radar, 1024 × 1024 px con fondo transparente.
+- `assets/brand/logo-badge.png`: robot sobre disco oscuro, para avatar y ficha de Pump.fun.
 - `assets/brand/meme-radar-x-banner.png`: banner de X.
-- `assets/brand/meme-radar-token.png`: original a 1254 px.
-- `sites/meme-radar/dist/assets/og.png`: imagen social de la web.
+- `assets/brand/ventana.webp`: vista de la interfaz usada en la web.
+- `sites/meme-radar/dist/assets/og.jpg`: imagen social de la web.
 - `assets/brand/kit-marca.zip`: paquete listo para descargar.
 - `assets/brand/FICHA_MARCA.md`: paleta, nombres y reglas de comunicación.
 
@@ -117,7 +119,7 @@ La interfaz de Pump.fun cambia. Verifica cada campo en [la página oficial de cr
 1. Abre `https://solana.pump.fun/create` desde un navegador actualizado y sin extensiones sospechosas.
 2. Conecta la wallet creadora. Comprueba que la dirección que aparece es la correcta.
 3. Pulsa la opción de crear una moneda nueva.
-4. Sube `meme-radar-token-1024.png`. Revisa el recorte y que se vea bien en círculo y en cuadrado.
+4. Sube `logo-badge.png`. Revisa el recorte y que se vea bien en círculo y en cuadrado.
 5. Escribe el nombre **Meme Radar** y el ticker **RADAR**. Revisa mayúsculas y espacios.
 6. Pega la descripción aprobada.
 7. Añade la web oficial y la cuenta de X. No añadas enlaces que no controles.

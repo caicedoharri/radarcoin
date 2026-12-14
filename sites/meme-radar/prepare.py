@@ -11,6 +11,7 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parents[1]
 BUILD = SITE / "dist"
+BRAND = ROOT / "assets" / "brand"
 RELEASE = "Meme-Radar-Setup-1.1.0-x64.exe"
 EXPECTED = "71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc"
 
@@ -20,13 +21,11 @@ def main():
     downloads = BUILD / "downloads"
     assets.mkdir(exist_ok=True)
     downloads.mkdir(exist_ok=True)
-    logo = ROOT / "app" / "static" / "meme-radar-logo.png"
-    copy2(logo, assets / "meme-radar.png")
-    with Image.open(logo) as source:
-        source.resize((96, 96), Image.Resampling.LANCZOS).save(assets / "radar-icon.png")
+    for name in ("hero.jpg", "logo.png", "og.jpg", "ventana.webp", "kit-marca.zip"):
+        copy2(BRAND / name, assets / name)
+    with Image.open(BRAND / "logo-badge.png") as badge:
+        badge.resize((64, 64), Image.Resampling.LANCZOS).save(assets / "favicon.png")
     trial = ROOT / "instance" / "radar-verificacion-er2i_bmz"
-    with Image.open(trial / "ventana.png") as screen:
-        screen.save(assets / "ventana.webp", quality=89, method=6)
     recorded_demo = next((trial / "perfil" / "Exportaciones").glob("meme-radar-demo-*.json"))
     report = json.loads(recorded_demo.read_bytes())
     assert report["mode"] == "demo"

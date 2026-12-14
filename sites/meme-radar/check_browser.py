@@ -67,31 +67,46 @@ def check(ui, url, work, downloads):
     ui.call("Emulation.setDeviceMetricsOverride", width=1440, height=1024, deviceScaleFactor=1, mobile=False)
     ui.call("Page.navigate", url=url)
     assert poll(lambda: ui.js("document.querySelector('#report-name')?.textContent === 'Patito Cósmico' && !!document.querySelector('#report-metrics dd')"))
-    assert ui.js("document.querySelector('.hero-art img').naturalWidth") == 1254
-    assert ui.js("document.documentElement.scrollWidth === document.documentElement.clientWidth")
+    assert poll(lambda: ui.js("document.querySelector('.hero-main-img')?.naturalWidth === 1920"))
+    assert poll(lambda: ui.js("document.querySelector('.product-shot img')?.naturalWidth === 1164"))
+    assert ui.js("document.documentElement.scrollWidth <= window.innerWidth")
     screenshot(ui, work / "escritorio.png")
+
+    ui.call("Emulation.setDeviceMetricsOverride", width=1024, height=900, deviceScaleFactor=1, mobile=False)
+    assert poll(lambda: ui.js(
+        "document.documentElement.scrollWidth <= window.innerWidth"
+        " && [...document.querySelectorAll('.hero .actions .action')]"
+        ".every((button) => button.getBoundingClientRect().height < 70)"
+    ))
+    screenshot(ui, work / "portatil.png")
 
     ui.call("DOM.enable")
     document = ui.call("DOM.getDocument")["root"]["nodeId"]
     field = ui.call("DOM.querySelector", nodeId=document, selector="#report-file")["nodeId"]
     ui.call("DOM.setFileInputFiles", nodeId=field, files=[str(SITE / "dist" / "assets" / "demo.json")])
     assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.startsWith('Archivo abierto')"))
-    ui.click("#reset-demo")
+    ui.js("document.querySelector('#reset-demo').click()")
     assert poll(lambda: ui.js("document.querySelector('#report-note').textContent.includes('simulados')"))
 
     ui.call("Browser.setDownloadBehavior", behavior="allow", downloadPath=str(downloads))
-    ui.click("#download-button")
+    ui.js("document.querySelector('#download-button').click()")
     assert poll(lambda: ui.js("document.querySelector('#download-status').textContent.startsWith('SHA-256 verificado')"))
     exe = poll(lambda: next(downloads.glob("*.exe"), None))
     manifest = json.loads((SITE / "dist" / "downloads" / "windows.json").read_bytes())
     assert exe.name == manifest["filename"]
     assert hashlib.sha256(exe.read_bytes()).hexdigest() == manifest["sha256"]
 
-    ui.call("Emulation.setDeviceMetricsOverride", width=390, height=844, deviceScaleFactor=1, mobile=True)
-    ui.js("window.scrollTo({top: 0, behavior: 'instant'})")
-    assert ui.js("document.documentElement.scrollWidth === document.documentElement.clientWidth")
-    screenshot(ui, work / "movil.png")
-    print("Chromium: escritorio, móvil, demo, importación local y descarga EXE verificados.", flush=True)
+    for width, name in ((390, "movil"), (360, "movil-360"), (320, "movil-320")):
+        ui.call("Emulation.setDeviceMetricsOverride", width=width, height=844, deviceScaleFactor=1, mobile=True)
+        ui.js("window.scrollTo({top: 0, behavior: 'instant'})")
+        assert poll(lambda: ui.js(
+            "document.documentElement.scrollWidth <= window.innerWidth"
+            " && [...document.querySelectorAll('.top-inner > *, nav a')].every((element) => {"
+            " const box = element.getBoundingClientRect();"
+            " return box.left >= 0 && box.right <= window.innerWidth; })"
+        ))
+        screenshot(ui, work / f"{name}.png")
+    print("Chromium: escritorio, portátil, móvil, demo, importación local y descarga EXE verificados.", flush=True)
 
 
 def screenshot(ui, target):

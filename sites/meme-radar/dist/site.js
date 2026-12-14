@@ -73,10 +73,12 @@ function drawReport(report) {
   document.querySelector("#report-reading").textContent = view.explanation;
   const cards = view.rows.map(([label, value]) => {
     const row = document.createElement("div");
+    row.className = "metric-box";
     const term = document.createElement("dt");
     term.textContent = label;
     const definition = document.createElement("dd");
     definition.textContent = value;
+    if (label === "Autoridad de emisión" && value === "Activa") definition.className = "status-active";
     row.append(term, definition);
     return row;
   });

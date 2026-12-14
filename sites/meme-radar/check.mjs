@@ -29,7 +29,9 @@ for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   if (/^(?:https?:|mailto:|tel:)/.test(file)) continue;
   assert.ok((await read(file)).length, "Recurso publicado: " + file);
 }
-assert.ok(html.includes("assets/token.png"));
+assert.ok(html.includes("assets/logo.png"));
+assert.ok(html.includes("assets/hero.jpg"));
+assert.ok(html.includes("assets/og.jpg"));
 assert.ok(html.includes("Descargar instalador .EXE"));
 const mint = await object("mint.json");
 assert.equal(typeof mint.mint, "string");

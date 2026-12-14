@@ -5,12 +5,13 @@
   <div>
     <a class="back-link" href="{{ url_for('main.index') }}">← Volver al análisis</a>
     <h1>Acceso <span class="lime">$RADAR</span></h1>
-    <p class="intro">Conecta tu wallet y acredita el saldo mínimo para entrar en la beta de Radar Pro. La comprobación se hace en el servidor y no mueve fondos.</p>
+    <p class="intro">Verifica tu billetera para acceder a Radar Pro. La firma de acceso no mueve fondos.</p>
   </div>
 </header>
 
 <div class="access-layout">
   <section class="panel access-panel" aria-labelledby="access-state-title">
+    {% if error %}<p class="notice warning" role="status">{{ error }}</p>{% endif %}
     {% if state %}
     <div class="access-status ok">
       <span class="access-dot" aria-hidden="true"></span>
@@ -20,8 +21,12 @@
       </div>
     </div>
     <dl class="access-facts">
+      {% if state.subscription %}
+      <div><dt>Plan</dt><dd>Radar Pro · USDC</dd></div>
+      {% else %}
       <div><dt>Saldo verificado</dt><dd>{{ state.balance }} $RADAR</dd></div>
       <div><dt>Mínimo</dt><dd>{{ min_tokens }} $RADAR</dd></div>
+      {% endif %}
       <div><dt>Caduca</dt><dd><time datetime="{{ state.expires_at }}">{{ state.expires_at }}</time></dd></div>
     </dl>
     <div class="access-actions">
@@ -45,16 +50,22 @@
       <span class="access-dot" aria-hidden="true"></span>
       <div>
         <h2 id="access-state-title">Conecta tu wallet</h2>
-        <p>Firma un mensaje para demostrar que la wallet es tuya. Después consultaremos tu saldo de $RADAR.</p>
+        <p>Firma un mensaje para demostrar que la billetera es tuya.{% if holder_enabled %} Después consultaremos tu saldo de $RADAR.{% endif %}</p>
       </div>
     </div>
+    {% if holder_enabled %}
     <dl class="access-facts">
       <div><dt>Mint del proyecto</dt><dd><code>{{ radar_mint }}</code></dd></div>
       <div><dt>Mínimo</dt><dd>{{ min_tokens }} $RADAR</dd></div>
       <div><dt>Duración</dt><dd>{{ access_hours }} horas</dd></div>
     </dl>
+    {% endif %}
     <div class="access-actions">
+      {% if config.DESKTOP_WINDOW and 'MEMERadarDesktop' in request.user_agent.string %}
+      <a class="button primary" href="/acceso/en-navegador">Abrir en el navegador para conectar</a>
+      {% else %}
       <button class="button primary" type="button" id="connect-wallet">Conectar wallet</button>
+      {% endif %}
       <a class="button secondary" href="{{ url_for('main.wallets') }}">Probar Radar Básico</a>
     </div>
     <p class="wallet-status" id="wallet-status" role="status" aria-live="polite"></p>
@@ -62,13 +73,19 @@
     <div id="access-config" data-challenge-url="{{ url_for('access.challenge') }}" data-verify-url="{{ url_for('access.verify') }}" data-csrf="{{ csrf_token() }}" hidden></div>
     <script src="{{ url_for('static', filename='access.js') }}" defer></script>
     {% endif %}
+    {% if billing_enabled and billing_wallet %}
+    <form method="post" action="{{ url_for('access.start_subscription') }}" class="access-actions">
+      <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+      <button class="button secondary" type="submit">Comprar 30 días de Radar Pro con USDC</button>
+    </form>
+    {% endif %}
   </section>
 
   <aside class="panel access-side" aria-labelledby="access-side-title">
     <h2 id="access-side-title">Qué desbloquea</h2>
     <ul class="access-list">
       <li><strong>Radar Pro</strong><span>Guarda billeteras y consulta sus cambios entre instantáneas.</span></li>
-      <li><strong>Alertas avanzadas</strong><span>En diseño. Se activarán después de validar la beta con holders.</span></li>
+      <li><strong>Alertas de saldo</strong><span>Sigue una billetera y recibe avisos de cambios mientras Radar Pro está abierto.</span></li>
       <li><strong>Comunidad</strong><span>Pruebas cerradas, prioridades del producto y avisos del lanzamiento.</span></li>
     </ul>
     <p class="fine-print">La app básica sigue siendo gratuita. El token no da acceso a la custodia de fondos ni a operaciones de trading.</p>

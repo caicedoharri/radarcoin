@@ -9,6 +9,11 @@ from .model import parse_mint
 DEFAULT_RPC = "https://api.mainnet.solana.com"
 DEFAULT_OLLAMA = "http://127.0.0.1:11434"
 RPC_HOSTS = frozenset({"api.mainnet.solana.com", "api.mainnet-beta.solana.com", "mainnet.helius-rpc.com"})
+REFERRAL_PROVIDERS = (
+    ("Trojan", "RADAR_REFERRAL_TROJAN", {"trojanonsolana.com", "www.trojanonsolana.com", "t.me"}),
+    ("Photon", "RADAR_REFERRAL_PHOTON", {"photon-sol.tinyastro.io"}),
+    ("BullX", "RADAR_REFERRAL_BULLX", {"bullx.io", "neo.bullx.io", "bull-x.io", "neo.bull-x.io"}),
+)
 
 
 class ConfigError(ValueError):
@@ -110,6 +115,25 @@ def validate_ollama(url):
     return url.rstrip("/")
 
 
+def referral_links():
+    links = []
+    for label, variable, hosts in REFERRAL_PROVIDERS:
+        value = os.getenv(variable, "").strip()
+        if not value:
+            continue
+        parts, port = parse_url(value, variable)
+        if parts.scheme != "https" or parts.hostname not in hosts or port not in {None, 443}:
+            raise ConfigError(f"{variable} debe usar una dirección HTTPS del proveedor.")
+        if parts.hostname == "t.me" and (
+            not re.fullmatch(r"/[A-Za-z0-9_]{5,64}", parts.path)
+            or not any(key == "start" and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", value)
+                       for key, value in parse_qsl(parts.query))
+        ):
+            raise ConfigError(f"{variable} debe apuntar al enlace personal del bot de Telegram.")
+        links.append((label, value))
+    return links
+
+
 def secrets_from_rpc(url):
     parts = urlsplit(url)
     values = set()
@@ -137,6 +161,12 @@ def settings():
     radar_decimals = integer("RADAR_TOKEN_DECIMALS", 6, 0, 18)
     if gate_enabled and (not radar_mint or radar_min <= 0):
         raise ConfigError("Con RADAR_GATE_ENABLED=1 define RADAR_MINT y RADAR_MIN_TOKENS mayores que cero.")
+    if radar_min * 10 ** radar_decimals > (1 << 64) - 1:
+        raise ConfigError("El saldo mínimo de $RADAR supera el máximo admitido por Solana.")
+    pro_recipient = optional_pubkey("RADAR_PRO_RECIPIENT")
+    pro_usdc = threshold("RADAR_PRO_USDC", "0", 10_000)
+    if bool(pro_recipient) != bool(pro_usdc) or pro_usdc * 1_000_000 % 1:
+        raise ConfigError("Configura RADAR_PRO_RECIPIENT y RADAR_PRO_USDC con un precio mayor que cero y hasta 6 decimales.")
     return {
         "PORT": integer("PORT", 8008, 1024, 65535),
         "SOLANA_RPC_URL": validate_rpc(os.getenv("SOLANA_RPC_URL", DEFAULT_RPC)),
@@ -156,4 +186,7 @@ def settings():
         "RADAR_MIN_TOKENS": radar_min,
         "RADAR_TOKEN_DECIMALS": radar_decimals,
         "RADAR_ACCESS_HOURS": integer("RADAR_ACCESS_HOURS", 24, 1, 720),
+        "RADAR_REFERRALS": referral_links(),
+        "RADAR_PRO_RECIPIENT": pro_recipient,
+        "RADAR_PRO_USDC": pro_usdc,
     }

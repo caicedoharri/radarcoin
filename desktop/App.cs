@@ -13,8 +13,8 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("MEME RADAR")]
 [assembly: AssemblyProduct("MEME RADAR")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 internal sealed class RadarWindow : Form
 {
@@ -99,6 +99,7 @@ internal sealed class RadarWindow : Form
             await web.EnsureCoreWebView2Async(environment);
             if (IsDisposed) return;
             web.CoreWebView2.Settings.AreDevToolsEnabled = false;
+            web.CoreWebView2.Settings.UserAgent += " MEMERadarDesktop/1.2.0";
             web.CoreWebView2.Settings.IsWebMessageEnabled = false;
             web.CoreWebView2.NavigationStarting += GuardNavigation;
             web.CoreWebView2.DownloadStarting += delegate(object view, CoreWebView2DownloadStartingEventArgs download) {
@@ -137,6 +138,12 @@ internal sealed class RadarWindow : Form
         Uri target;
         if (Uri.TryCreate(navigation.Uri, UriKind.Absolute, out target) && BelongsToApp(target))
         {
+            if (target.AbsolutePath == "/acceso/en-navegador")
+            {
+                navigation.Cancel = true;
+                if (navigation.IsUserInitiated) LaunchBrowser(new Uri(origin, "/acceso"));
+                return;
+            }
             var export = ExportRoute.Match(target.AbsolutePath);
             if (export.Success)
             {
@@ -190,6 +197,11 @@ internal sealed class RadarWindow : Form
     {
         Uri target;
         if (!Uri.TryCreate(address, UriKind.Absolute, out target) || target.Scheme != Uri.UriSchemeHttps) return;
+        LaunchBrowser(target);
+    }
+
+    private static void LaunchBrowser(Uri target)
+    {
         try { Process.Start(new ProcessStartInfo(target.AbsoluteUri) { UseShellExecute = true }); }
         catch (System.ComponentModel.Win32Exception) { }
     }

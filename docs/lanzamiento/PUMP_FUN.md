@@ -32,7 +32,7 @@ Este documento resume los datos que se revisan antes de crear la moneda en Solan
 ### Después de confirmar en cadena
 
 - Guarda la dirección mint, el enlace de la moneda, la firma de la transacción y la hora UTC. Contrasta la identidad en Pump.fun y en un explorador de Solana.
-- Publica la mint en la web con `python sites/meme-radar/publish_mint.py <MINT> --pumpfun <URL>`. La web mostrará la dirección y el enlace.
+- Ejecuta `python sites/meme-radar/publish_mint.py <MINT> --signature <FIRMA_PÚBLICA> --pumpfun <URL>`. El comando comprueba la inicialización de la mint por Pump.fun en una transacción finalizada de Solana. Publica el sitio actualizado y contrasta la dirección visible con Pump.fun.
 - Configura `RADAR_MINT` y `RADAR_MIN_TOKENS` en `.env` y prueba el acceso con una wallet con saldo y otra sin saldo.
 - Busca esa misma dirección en GMGN y Fomo y comprueba la imagen cuando se indexe. Publica la dirección verificada en la web y la cuenta oficial antes de añadir enlaces a mercados. [Búsqueda en GMGN](https://docs.gmgn.ai/index/quick-start) · [Búsqueda en Fomo](https://help.fomo.family/en/articles/14430486-navigating-the-app).
 - Mantén la aplicación básica disponible. Publica por separado qué funcionalidades se pueden usar con una licencia Pro o con un saldo de `RADAR` cuando esas integraciones hayan pasado su beta.

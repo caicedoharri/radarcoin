@@ -189,7 +189,7 @@ class Solana:
         self.url = url
         self.http = http
 
-    def _rpc(self, method, address, *, program_filter=None, **options):
+    def _rpc(self, method, address, *, program_filter=None, with_context=True, **options):
         params = [address]
         if program_filter is not None:
             params.append({"programId": program_filter})
@@ -227,11 +227,19 @@ class Solana:
             raise SolanaError("invalid_response", "El RPC de Solana devolvió un identificador inesperado.")
 
         result = reply.get("result")
+        if not with_context:
+            return result
         context = result.get("context") if isinstance(result, dict) else None
         slot = context.get("slot") if isinstance(context, dict) else None
         if type(slot) is not int or not 0 <= slot <= MAX_U64 or "value" not in result:
             raise SolanaError("invalid_response", "La respuesta de Solana carece de contexto válido.")
         return result["value"], {"slot": slot, "observed_at": utc_now()}
+
+    def transaction(self, signature):
+        return self._rpc(
+            "getTransaction", signature, with_context=False,
+            encoding="jsonParsed", maxSupportedTransactionVersion=0,
+        )
 
     def _wallet_sol(self, address):
         try:

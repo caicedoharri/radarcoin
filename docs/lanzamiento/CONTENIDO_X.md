@@ -1,10 +1,10 @@
 # Contenido de lanzamiento para X
 
-Usa `captura-app-windows.png` para mostrar el producto que existe. Si la publicación muestra una demo, identifica los datos como simulados. Si cita una prueba en Solana, conserva la fuente y la fecha. Publica únicamente desde la cuenta oficial del proyecto.
+Adjunta `Meme-Radar-Demo-Windows.mp4` desde el kit. Muestra 18 segundos de la app instalada, con la demo identificada como simulada. La captura `captura-app-windows.png` sirve para una segunda publicación. Publica desde la cuenta oficial una vez verificada la URL pública.
 
 ## Publicación de producto
 
-> MEME RADAR ya tiene app para Windows. Pega una mint de Solana y revisa suministro, autoridades y señales con sus fuentes. Puedes guardar el historial y exportar el informe. Esta captura es de la app instalada.
+> Así se ve MEME RADAR para Windows. Pega una mint de Solana y revisa el suministro y las autoridades con su fuente. Guarda los informes y expórtalos en JSON o CSV. En el video usamos la demo con datos simulados.
 
 Primera respuesta.
 
@@ -12,7 +12,7 @@ Primera respuesta.
 
 ## Publicación educativa
 
-> Un dato ausente también importa. En nuestra revisión de 100 mints, el proveedor público permitió leer el suministro, pero restringió el método de las cuentas más grandes. MEME RADAR muestra la concentración como no disponible cuando falta esa evidencia.
+> En la revisión del 28 de noviembre de 2026 probamos 100 mints de Solana. El endpoint público devolvió el suministro y restringió la consulta de las cuentas más grandes. MEME RADAR marca la concentración como no disponible cuando falta esa evidencia.
 
 Primera respuesta.
 

@@ -1,14 +1,14 @@
 :root {
   color-scheme: dark;
-  --background: #101028;
-  --panel: #191833;
-  --surface: #262347;
-  --text: #f7f5ff;
-  --muted: #bfbbd9;
-  --border: #403963;
-  --accent: #71edfa;
-  --accent-hover: #aaf8ff;
-  --on-accent: #120e2d;
+  --background: #0c141d;
+  --panel: #141d2a;
+  --surface: #1d2b37;
+  --text: #f3f8fa;
+  --muted: #bac9d0;
+  --border: #354754;
+  --accent: #63ef62;
+  --accent-hover: #9af899;
+  --on-accent: #061907;
   --red: #ffc0ba;
   --red-bg: #452724;
   --amber: #ffdc95;
@@ -33,7 +33,7 @@ body {
 }
 main { flex: 1; }
 a { color: inherit; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 p { margin: 0 0 1em; }
 h1, h2 { margin: 0; letter-spacing: -.035em; line-height: 1.13; }
@@ -45,6 +45,15 @@ time, meter { font-variant-numeric: tabular-nums; }
 .fine-print { font-size: .88rem; }
 .nowrap { white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.watch-form select {
+  display: block;
+  max-width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+  color: var(--text);
+}
 #contenido:focus { outline: none; }
 
 .frame { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }

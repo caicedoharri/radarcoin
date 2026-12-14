@@ -1,0 +1,11 @@
+{% if config.RADAR_REFERRALS %}
+<section class="panel section-panel" aria-labelledby="trading-tools-title">
+  <h2 id="trading-tools-title">Herramientas externas de Solana</h2>
+  <p>MEME RADAR puede recibir una comisión si utilizas estos enlaces de afiliado.</p>
+  <div class="access-actions">
+    {% for label, address in config.RADAR_REFERRALS %}
+    <a class="button secondary" href="{{ address }}" target="_blank" rel="noopener noreferrer sponsored">{{ label }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

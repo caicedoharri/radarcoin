@@ -7,19 +7,19 @@
 | Web oficial | Página estática en `sites/meme-radar/dist`, con logo del token, demo, descarga y sección de acceso | Publicar en el dominio oficial con HTTPS |
 | Descarga | Botón `.EXE` con verificación SHA-256 en el navegador | Medir descargas y errores de instalación |
 | Acceso Holder | Módulo `app/access.py` con reto, firma Ed25519 y saldo on-chain; página `/acceso` | Configurar la mint real y probar con una wallet con saldo |
-| Radar Pro | Seguimiento de billeteras con instantáneas y comparación de cambios en `/pro` | Abrir beta a holders y medir retención |
-| Suscripción Pro | Documentada y en diseño | Elegir pasarela, precio, recibo y bajas |
-| Afiliados | Divulgación preparada; sin enlaces activos | Solicitar códigos y validar términos por proveedor |
-| Contenido de X | Calendario y textos en `CALENDARIO_X.md` | Publicar la semana de lanzamiento |
+| Radar Pro | Instantáneas, comparación y aviso de saldo cada minuto con el panel abierto | Abrir beta a holders y medir retención |
+| Suscripción Pro | Solicitud Solana Pay y validación de USDC con referencia única y vigencia de 30 días | Configurar el destinatario y el precio en una instancia persistente y probar un pago autorizado |
+| Afiliados | Enlaces configurables por proveedor con divulgación junto al botón | Añadir las URL personales del proyecto |
+| Contenido de X | Video real de Windows, calendario y textos en `CALENDARIO_X.md` | Publicar desde la cuenta oficial cuando exista URL pública |
 | Pump.fun | Ficha y guía operativa listas | Firmar la creación y publicar la mint |
 
 ## Primera entrega
 
-La web presenta la aplicación de Windows, la descarga verificada y un visor gratuito. El visor abre un informe de demostración o un JSON exportado por la app y lo procesa en el navegador. La consulta en cadena y el historial local pertenecen a la aplicación instalada. La evidencia disponible incluye la prueba del instalador, 125 pruebas automatizadas y una ejecución histórica de 100 mints con 20 cruces independientes en campos disponibles.
+La web presenta la app de Windows, la descarga y un visor gratuito para informes demo o JSON exportados. La aplicación instalada consulta Solana y guarda el historial. La evidencia incluye el control del instalador 1.2.0, las pruebas automatizadas y la revisión histórica de 100 mints con 20 cruces independientes en los campos disponibles.
 
 | Línea de trabajo | Primera acción | Condición de activación |
 | --- | --- | --- |
-| Básico gratuito | Mostrar la demo y distribuir Windows 1.1.0 | Descarga comprobada y versión identificada |
+| Básico gratuito | Mostrar la demo y distribuir Windows 1.2.0 | Descarga comprobada y versión identificada |
 | Acceso con RADAR | Probar el acceso en devnet con una mint de prueba y un umbral fijo en unidades del token | Mint definitiva verificada, derechos publicados, servidor de acceso listo y revisión de seguridad |
 | Suscripción Pro | Probar una sola alerta útil, por ejemplo cambios de saldo o de actividad en una lista de seguimiento | Usuarios de prueba, precio y vigencia claros, método de cobro y bajas validados |
 | Afiliados | Revisar elegibilidad regional y términos de un proveedor a la vez | Enlace propio validado, divulgación visible y prueba del flujo de salida |
@@ -50,18 +50,18 @@ El acceso falla cerrado si el RPC no entrega todas las cuentas de token. La firm
 2. Probar con una wallet real que tenga la mint y otra que no.
 3. Definir la política de cambios de umbral y la ventana de gracia.
 4. Publicar términos, privacidad y aviso de riesgo.
-5. Elegir la pasarela de la suscripción Pro y probar recibo, renovación y baja.
+5. Probar una solicitud USDC con un destinatario autorizado y comprobar que la misma firma se acredita una sola vez.
 6. Medir cuántos holders usan Radar Pro y cuántos vuelven.
 
 ## Suscripción Pro
 
 El primer piloto debe medir una función concreta. Una alerta de actividad tiene un evento verificable, hora y dirección. Si se incorpora rentabilidad por billetera, documenta la ventana, datos faltantes, comisiones, transferencias y diferencia entre PnL realizado y no realizado. Los resultados históricos se muestran con sus límites y no se convierten en afirmaciones sobre operaciones futuras.
 
-Para un piloto de cobro, USDC puede servir como unidad de facturación y SOL como alternativa si el precio, la conversión y la vigencia quedan claros. Antes de cobrar, prepara la cuenta receptora, las condiciones, el recibo, las cancelaciones y el soporte. El servidor debe comprobar red, destinatario, mint del pago, importe, referencia exclusiva y confirmación de la transacción. Cada referencia se acredita una vez. Renueva con consentimiento separado.
+Activa el piloto con `RADAR_PRO_RECIPIENT` y `RADAR_PRO_USDC` en la instancia que mantendrá los recibos. La billetera se identifica con un mensaje firmado. La solicitud de Solana Pay identifica el destinatario, importe, mint de USDC y referencia. El servidor comprueba la transacción finalizada y acredita 30 días una sola vez por firma. La renovación es manual. [Especificación de Solana Pay](https://solana.com/developers/docs/tools/solana-pay/specification/version1).
 
 ## Afiliados
 
-El 20–35 % del planteamiento inicial no es una tasa general verificable. Confirma por escrito la elegibilidad y el cálculo de cada programa antes de fijar una previsión. Usa un enlace de cuenta propia cuando exista, abre el servicio externo por decisión del usuario y muestra la divulgación junto al enlace. Texto preparado «MEME RADAR puede recibir una comisión si utilizas este enlace». [Condiciones de Trojan](https://trojanonsolana.com/terms) · [Condiciones de BullX](https://bullx.gitbook.io/bullx).
+Configura `RADAR_REFERRAL_TROJAN`, `RADAR_REFERRAL_PHOTON` o `RADAR_REFERRAL_BULLX` con los enlaces personales confirmados. Al consultar una billetera, la app muestra el enlace y su divulgación. Trojan publica un esquema por niveles y BullX indica que sus tasas pueden cambiar. Registra la tasa efectiva de cada programa antes de estimar ingresos. [Programa de Trojan](https://docs.trojanonsolana.com/telegram-bot-user-guide/rewards-program) · [Condiciones de BullX](https://bull-x.io/terms-and-conditions).
 
 ## Primera semana de operación
 

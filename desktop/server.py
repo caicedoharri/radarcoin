@@ -36,7 +36,7 @@ def main():
         public_rpc = "public-solana-mainnet.rpcnode.dev"
         os.environ.setdefault("SOLANA_RPC_ALLOWED_HOSTS", public_rpc)
         os.environ.setdefault("SOLANA_RPC_URL", "https://" + public_rpc)
-        app = create_app({"DATABASE": str(data / "meme-radar.sqlite3")})
+        app = create_app({"DATABASE": str(data / "meme-radar.sqlite3"), "DESKTOP_WINDOW": True})
         with make_server("127.0.0.1", 0, app, threaded=True) as server:
             worker = Thread(target=watch_parent, args=(server, int(os.environ["MEME_RADAR_PARENT"])), daemon=True)
             worker.start()

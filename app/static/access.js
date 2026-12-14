@@ -77,7 +77,9 @@ async function connectWallet() {
     status.textContent = "Comprobando el saldo de $RADAR…";
     const verified = await postJson(config.dataset.verifyUrl, config.dataset.csrf, { wallet, signature });
     status.className = "wallet-status ok";
-    status.textContent = `Acceso verificado: ${verified.balance} $RADAR. Abriendo Radar Pro…`;
+    status.textContent = verified.subscription
+      ? "Billetera verificada. Puedes gestionar tu acceso con USDC."
+      : `Saldo verificado: ${verified.balance} $RADAR.`;
     window.setTimeout(() => window.location.reload(), 700);
   } catch (error) {
     const message = String(error?.message || error);

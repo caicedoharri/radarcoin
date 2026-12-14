@@ -40,15 +40,16 @@ def debug_port():
 
 
 class Inspector:
-    def __init__(self, socket):
+    def __init__(self, socket, timeout=5):
         self.socket = socket
         self.sequence = 0
+        self.timeout = timeout
 
     def call(self, method, **params):
         self.sequence += 1
         self.socket.send(json.dumps({"id": self.sequence, "method": method, "params": params}))
         while True:
-            message = json.loads(self.socket.recv(timeout=5))
+            message = json.loads(self.socket.recv(timeout=self.timeout))
             if message.get("id") != self.sequence:
                 continue
             if "error" in message:
@@ -87,8 +88,11 @@ def inspect_window(exe, profile, http, work, first):
         base = tab["url"].rstrip("/")
         with connect(tab["webSocketDebuggerUrl"], open_timeout=5) as ws:
             ui = Inspector(ws)
-            assert poll(lambda: ui.js("document.querySelector('.radar-art')?.naturalWidth === 1254"))
-            assert ui.js("getComputedStyle(document.body).backgroundColor") == "rgb(16, 16, 40)"
+            assert poll(lambda: ui.js(
+                "(() => { const art = document.querySelector('.radar-art'); "
+                "return art?.naturalWidth === 1024 && art?.naturalHeight === 1024; })()"
+            ))
+            assert ui.js("getComputedStyle(document.body).backgroundColor") == "rgb(12, 20, 29)"
             assert ui.js("document.documentElement.scrollWidth === document.documentElement.clientWidth")
             if not first:
                 ui.js("""document.querySelector('.navigation a[href="/historial"]').click()""")
@@ -98,6 +102,7 @@ def inspect_window(exe, profile, http, work, first):
             work.joinpath("ventana.png").write_bytes(base64.b64decode(ui.call("Page.captureScreenshot", format="png")["data"]))
             ui.js("document.querySelector('.demo-panel button').click()")
             assert poll(lambda: ui.js("!!document.querySelector('.demo-notice')"))
+            work.joinpath("informe.png").write_bytes(base64.b64decode(ui.call("Page.captureScreenshot", format="png")["data"]))
             report_path = ui.js("location.pathname")
             links = ui.js("[...document.querySelectorAll('.export-actions a')].map(a => a.getAttribute('href'))")
             assert len(links) == 2
@@ -117,9 +122,12 @@ def inspect_window(exe, profile, http, work, first):
             assert json.loads(next(downloads.glob("*.json")).read_text(encoding="utf-8"))["id"] == json_report.json()["id"]
             ui.js("""document.querySelector('.navigation a[href="/billeteras"]').click()""")
             assert poll(lambda: ui.js("location.pathname === '/billeteras' && !!document.querySelector('form')"))
+            work.joinpath("billeteras.png").write_bytes(base64.b64decode(ui.call("Page.captureScreenshot", format="png")["data"]))
+            ui.js("""document.querySelector('.navigation a[href="/acceso"]').click()""")
+            assert poll(lambda: ui.js("location.pathname === '/acceso' && !!document.querySelector('#access-state-title')"))
             ui.js("""document.querySelector('.navigation a[href="/historial"]').click()""")
             assert poll(lambda: ui.js("""location.pathname === '/historial' && !!document.querySelector('a[href^="/informe/"]')"""))
-            return {"logo": "1254×1254", "informe_demo": json_report.json()["id"],
+            return {"logo": "1024×1024", "informe_demo": json_report.json()["id"],
                     "filas_csv": len(csvrows), "descargas_en_ventana": 2, "billeteras": True, "historial": True}
     finally:
         if process.poll() is None:

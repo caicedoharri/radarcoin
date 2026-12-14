@@ -21,7 +21,7 @@
 <section class="panel section-panel paywall">
   <div>
     <p class="eyebrow">Acceso restringido</p>
-    <h2>Necesitas $RADAR para entrar.</h2>
+    <h2>Verifica tu acceso a Radar Pro.</h2>
     <p>Radar Pro guarda una lista de billeteras y compara sus saldos entre actualizaciones. El acceso se comprueba con una firma de wallet y el saldo on-chain de la mint del proyecto.</p>
     <p class="fine-print">La app básica, el análisis de mints, el historial y las exportaciones no requieren token.</p>
   </div>
@@ -37,7 +37,7 @@
       <h2 id="watch-add-title">Añadir billetera</h2>
       <p class="fine-print">Hasta {{ watch_limit }} billeteras. La etiqueta es solo para tu historial local.</p>
     </div>
-    <span class="badge good">{{ state.balance }} $RADAR</span>
+    <span class="badge good">{% if state.subscription %}Pro · USDC{% else %}{{ state.balance }} $RADAR{% endif %}</span>
   </div>
   <form class="watch-form" method="post" action="{{ url_for('access.watch_add') }}">
     <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
@@ -52,6 +52,26 @@
     <button class="button primary" type="submit">Añadir</button>
   </form>
 </section>
+
+{% if watches %}
+<section class="panel section-panel" aria-labelledby="balance-monitor-title">
+  <h2 id="balance-monitor-title">Alertas de saldo</h2>
+  <p class="fine-print">Consulta una billetera cada minuto mientras esta página está activa. Los cambios de saldo pueden incluir movimientos entre cuentas y comisiones.</p>
+  <form class="watch-form" id="balance-monitor" action="{{ url_for('access.watch_update') }}">
+    <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+    <div>
+      <label for="monitor-wallet">Billetera para seguir</label>
+      <select id="monitor-wallet" name="id">
+        {% for watch in watches %}<option value="{{ watch.id }}">{{ watch.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="button secondary" type="submit">Iniciar alertas</button>
+  </form>
+  <p id="monitor-status" role="status"></p>
+  <ul id="monitor-changes" class="diff-list" aria-live="polite"></ul>
+</section>
+<script src="{{ url_for('static', filename='monitor.js') }}" defer></script>
+{% endif %}
 
 {% for watch in watches %}
 <section class="panel section-panel watch-card" aria-labelledby="watch-title-{{ watch.id }}">
@@ -123,5 +143,6 @@
   <p>Añade una billetera pública para guardar su primera instantánea. Después podrás actualizarla y comparar los cambios.</p>
 </section>
 {% endfor %}
+{% if watches %}{% include '_referrals.html' %}{% endif %}
 {% endif %}
 {% endblock %}

@@ -8,12 +8,12 @@ Esta guía deja el lanzamiento listo para ejecutar, pero **no crea la moneda por
 
 | Elemento | Estado |
 | --- | --- |
-| App de Windows 1.1.0 | Lista, instalador verificado por SHA-256 |
-| Web oficial | Lista en `sites/meme-radar/dist` |
-| Logo del token | `assets/brand/logo-badge.png` (1024 × 1024) |
+| App de Windows 1.2.0 | Instalación, demo, exportaciones y desinstalación verificadas |
+| Web oficial | Entrega estática en `release/Meme-Radar-Web-1.2.0.zip` |
+| Logo del token | `release/Meme-Radar-PumpFun.png` (1024 × 1024) |
 | Banner de X | `assets/brand/meme-radar-x-banner.png` (1500 × 500) |
 | Acceso con `$RADAR` | Implementado; se activa al configurar la mint y el umbral |
-| Radar Pro | Beta técnica con seguimiento de billeteras; se abre a holders |
+| Radar Pro | Seguimiento con alertas de saldo y módulo de suscripción USDC en pruebas |
 | Mint de Pump.fun | Pendiente de firma y confirmación |
 | Cuenta de X | Debe existir y estar controlada por el proyecto antes del anuncio |
 | Dominio público | Debe estar publicado con HTTPS antes de añadirlo a Pump.fun |
@@ -25,7 +25,7 @@ Esta guía deja el lanzamiento listo para ejecutar, pero **no crea la moneda por
 - Nombre: **Meme Radar**.
 - Ticker: **RADAR**.
 - Red: **Solana mainnet**.
-- Imagen: `logo-badge.png`.
+- Imagen: `Meme-Radar-PumpFun.png`.
 - Web: la URL pública de `sites/meme-radar/dist`, comprobada desde una ventana sin sesión.
 - X: solo la cuenta oficial controlada por el proyecto.
 - Telegram/Discord: solo si hay moderación real. Un enlace vacío o sin moderadores es peor que no tenerlo.
@@ -77,7 +77,7 @@ No afirmes que la liquidez está bloqueada, que el contrato está auditado o que
 | --- | --- |
 | Nombre | Meme Radar |
 | Símbolo | RADAR |
-| Imagen | `assets/brand/logo-badge.png` |
+| Imagen | `release/Meme-Radar-PumpFun.png` |
 | Web | URL oficial con HTTPS |
 | X | Cuenta oficial del proyecto |
 | Telegram | Opcional, solo con moderación |

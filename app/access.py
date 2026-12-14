@@ -8,6 +8,7 @@ from flask import current_app, session
 from solders.pubkey import Pubkey
 from solders.signature import Signature
 
+from . import db
 from .model import decimal_text, parse_mint
 from .services.solana import MAX_U64, SolanaError
 
@@ -98,6 +99,8 @@ def consume_challenge(domain, wallet):
         )
     except KeyError:
         raise AccessError("challenge_invalid", "El reto de acceso no es válido.") from None
+    if not db.claim_wallet_challenge(challenge["nonce"], challenge["expires_at"], utc_now()):
+        raise AccessError("challenge_used", "El reto ya se usó. Solicita un nuevo mensaje.")
     return expected
 
 
@@ -186,15 +189,24 @@ def grant_access(wallet, raw, amount, config):
         "verified_at": now,
         "checked_at": now,
         "expires_at": _utc_after(hours=config["RADAR_ACCESS_HOURS"]),
+        "mint": config["RADAR_MINT"],
+        "minimum_raw": str(required_raw(config)),
     }
     session.pop(CHALLENGE_KEY, None)
 
 
 def access_state():
+    config = current_app.config
+    if not config["RADAR_GATE_ENABLED"]:
+        session.pop(SESSION_KEY, None)
+        return None
     state = session.get(SESSION_KEY)
     if not isinstance(state, dict):
         return None
     if not all(isinstance(state.get(key), str) for key in ("wallet", "balance_raw", "expires_at")):
+        session.pop(SESSION_KEY, None)
+        return None
+    if state.get("mint") != config["RADAR_MINT"] or state.get("minimum_raw") != str(required_raw(config)):
         session.pop(SESSION_KEY, None)
         return None
     expires = _parse_utc(state["expires_at"])
@@ -210,28 +222,24 @@ def access_state():
 
 
 def refresh_access(state):
-    """Recheck the balance at most every ten minutes. Transient RPC errors do not revoke access."""
+    """Recheck the balance every ten minutes before serving protected actions."""
     if not isinstance(state, dict):
         return None, None
     checked = _parse_utc(state.get("checked_at"))
     if checked is not None and datetime.now(timezone.utc) - checked < timedelta(minutes=RECHECK_MINUTES):
         return state, None
     config = current_app.config
-    if not config.get("RADAR_GATE_ENABLED"):
-        return state, None
     try:
         raw, amount, _result = read_balance(state["wallet"], config)
     except AccessError as error:
-        if error.status == 503:
-            return state, error.args[0]
-        session.pop(SESSION_KEY, None)
+        if error.status != 503:
+            session.pop(SESSION_KEY, None)
         return None, error.args[0]
     if raw < required_raw(config):
         session.pop(SESSION_KEY, None)
         return None, "El saldo de $RADAR ya no alcanza el mínimo. El acceso se ha cerrado."
     now = utc_now()
-    state = {**state, "balance_raw": str(raw), "balance": amount, "checked_at": now,
-             "expires_at": _utc_after(hours=config["RADAR_ACCESS_HOURS"])}
+    state = {**state, "balance_raw": str(raw), "balance": amount, "checked_at": now}
     session[SESSION_KEY] = state
     return state, None
 

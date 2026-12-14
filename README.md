@@ -4,6 +4,12 @@ Aplicación local en español para examinar una mint de Solana. Genera un inform
 
 La [edición de escritorio para Windows x64](desktop/README.md) abre el análisis en su propia ventana e incluye un instalador.
 
+## Entrega 1.2.0
+
+- `release/Meme-Radar-Setup-1.2.0-x64.exe` instala la app gratuita.
+- `release/Meme-Radar-Web-1.2.0.zip` contiene la web lista para alojamiento estático, con el mismo instalador, demo y logo.
+- `release/Meme-Radar-Kit-Lanzamiento.zip` agrupa imagen de Pump.fun, banner, video real y textos. La [ficha de lanzamiento](docs/lanzamiento/PUMP_FUN.md) incluye la comprobación en Solana.
+
 ## Instalación en Windows 11
 
 En Windows x64 necesitas Python 3.12 o 3.11 y PowerShell. La instalación descarga dependencias gratuitas de PyPI. El análisis real requiere conexión con Solana. Abre PowerShell en la carpeta extraída `meme-radar-ai` y ejecuta los comandos de instalación y arranque.
@@ -115,10 +121,10 @@ La web estática está en `sites/meme-radar/dist`. Incluye el logo del token, la
 .\.venv\Scripts\python.exe -m http.server 8010 --directory .\sites\meme-radar\dist
 ```
 
-Abre [http://127.0.0.1:8010](http://127.0.0.1:8010). La descarga se sirve en dos partes y el navegador verifica el SHA-256 antes de guardar el `.EXE`. Después de crear la moneda, publica la mint con:
+Abre [http://127.0.0.1:8010](http://127.0.0.1:8010). La descarga directa guarda un solo `.EXE`. La sección de descarga también permite comprobar su SHA-256 antes de guardarlo. Después de crear la moneda y copiar la firma pública de creación, prepara el registro con:
 
 ```powershell
-.\.venv\Scripts\python.exe .\sites\meme-radar\publish_mint.py LA_MINT_VERIFICADA --pumpfun https://pump.fun/coin/LA_MINT_VERIFICADA
+.\.venv\Scripts\python.exe .\sites\meme-radar\publish_mint.py LA_MINT --signature FIRMA_PUBLICA_DE_CREACION --pumpfun https://pump.fun/coin/LA_MINT
 ```
 
 La guía completa está en [GUIA_LANZAMIENTO_PUMP_FUN.md](docs/lanzamiento/GUIA_LANZAMIENTO_PUMP_FUN.md). El calendario de X está en [CALENDARIO_X.md](docs/lanzamiento/CALENDARIO_X.md) y los textos de prensa en [KIT_PRENSA.md](docs/lanzamiento/KIT_PRENSA.md).
@@ -138,7 +144,7 @@ Las pruebas automatizadas usan fixtures o dobles locales. `pytest.ini` guarda lo
 
 ### Verificación de la entrega
 
-- Windows x64, Python 3.12.14, 125 pruebas de pytest superadas y dependencias consistentes con `pip check`.
+- Windows x64, Python 3.12.14, 140 pruebas de pytest superadas y dependencias consistentes con `pip check`.
 - Inicio y demo comprobados en Edge en tamaños de escritorio y móvil. Por HTTP local se verificaron informes, historial SQLite y exportaciones JSON y CSV.
 - Consultas de solo lectura a BONK y USDC en Solana mainnet el 26 de noviembre de 2026. Se obtuvieron la mint, autoridades, suministro y metadatos de cadena. La RPC pública aplicó límites y el RPC alternativo bloqueó la consulta de cuentas grandes. Los informes mostraron la concentración como no disponible. El cálculo exacto y las señales se comprobaron con fixtures.
 - Ollama local con Mistral respondió con un resumen válido sobre métricas de prueba. También se comprobó el resumen determinista tras un tiempo de espera.

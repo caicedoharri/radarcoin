@@ -11,13 +11,13 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("MEME RADAR")]
 [assembly: AssemblyProduct("MEME RADAR")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 internal sealed class Installer
 {
     private const string Name = "MEME RADAR";
-    private const string Version = "1.1.0";
+    private const string Version = "1.2.0";
     private const string Marker = ".meme-radar-install";
     private const string Signature = "MemeRadar.Windows";
     private const string RegistryKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\MemeRadar.Windows";

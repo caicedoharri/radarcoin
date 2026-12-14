@@ -19,6 +19,23 @@ CREATE TABLE IF NOT EXISTS reports (
     body TEXT NOT NULL CHECK(json_extract(body, '$.mode') IS mode)
 );
 CREATE INDEX IF NOT EXISTS reports__history ON reports (created_at DESC, id DESC);
+CREATE TABLE IF NOT EXISTS used_wallet_challenges (
+    nonce TEXT PRIMARY KEY,
+    expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pro_invoices (
+    reference TEXT PRIMARY KEY,
+    wallet TEXT NOT NULL,
+    recipient TEXT NOT NULL,
+    raw_amount INTEGER NOT NULL,
+    issued_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    signature TEXT UNIQUE
+);
+CREATE TABLE IF NOT EXISTS pro_memberships (
+    wallet TEXT PRIMARY KEY,
+    expires_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS watchlist (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     owner TEXT NOT NULL,
@@ -57,6 +74,17 @@ def init_app(app):
         database = connection()
         database.execute("PRAGMA journal_mode=WAL")
         database.executescript(SCHEMA)
+
+
+def claim_wallet_challenge(nonce, expires_at, now):
+    database = connection()
+    with database:
+        database.execute("DELETE FROM used_wallet_challenges WHERE expires_at <= ?", (now,))
+        row = database.execute(
+            "INSERT OR IGNORE INTO used_wallet_challenges (nonce, expires_at) VALUES (?, ?)",
+            (nonce, expires_at),
+        )
+    return row.rowcount == 1
 
 
 def store(report):

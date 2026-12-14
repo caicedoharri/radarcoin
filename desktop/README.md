@@ -2,7 +2,7 @@
 
 El instalador coloca la aplicación en el perfil de Windows y crea un acceso en el menú Inicio. Abre MEME RADAR, prueba **Ver informe demo** y usa el campo **Dirección mint** para consultar Solana con conexión a internet.
 
-- Instalador `Meme-Radar-Setup-1.1.0-x64.exe`.
+- Instalador `Meme-Radar-Setup-1.2.0-x64.exe`.
 - Windows x64 con Microsoft Edge WebView2 Runtime. La aplicación lleva intérprete y dependencias de Python. [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 - Los datos se guardan en `%LOCALAPPDATA%\Meme Radar\Datos`. Los informes descargados aparecen en **Abrir exportaciones** dentro de la ventana. La desinstalación conserva el historial. Para configurar otra fuente RPC, guarda tu `.env` en esa carpeta.
 - El logo cuadrado está en `app/static/meme-radar-logo.png` y el icono de Windows en `desktop/meme-radar.ico`.
@@ -14,14 +14,12 @@ Desde la raíz del proyecto, ejecuta `desktop/build.py` con Python. Indica el di
 
 El control integral instala el ejecutable en un directorio aislado, abre la ventana WebView2, navega por la demo, prueba las descargas, vuelve a abrir el historial y desinstala la aplicación conservando SQLite. El verificador usa `requests` y `websockets` en el entorno de pruebas.
 
-La versión 1.1.0 pasó 125 pruebas automatizadas y el control integral en Windows x64. La demo y las descargas JSON y CSV funcionaron en la ventana instalada. El historial persistió al reabrir la aplicación y la base de datos se conservó tras desinstalar. SHA-256 del instalador `71281F397FDE0068487229FAE3C72C7C38292377401635804F9B6F6B725CE8DC`.
+La versión 1.2.0 pasó el control integral de Windows x64. La demo y las exportaciones JSON y CSV funcionaron en la ventana instalada. El historial persistió al reabrir la aplicación y la base de datos se conservó tras desinstalar. La salida del verificador indica la carpeta que contiene las capturas reales.
 
 ```powershell
-python .\desktop\verify.py .\release\Meme-Radar-Setup-1.1.0-x64.exe
+.\.venv\Scripts\python.exe .\desktop\verify.py .\release\Meme-Radar-Setup-1.2.0-x64.exe
 ```
 
 ## Identidad visual
 
-Logo original generado con ImageGen. Se utiliza en la portada, en la marca de navegación y como icono de los ejecutables de Windows.
-
-> Logo-brand. Diseña un icono cuadrado para Meme Radar: radar de búsqueda violeta y cian sobre azul medianoche, con un haz naranja que descubre tres medallones de memes originales (ajolote fucsia, gato astronauta turquesa y pato amarillo con gafas). Estética de pegatinas coleccionables, contornos gruesos, expresiones exageradas, contraste alto y silueta clara a tamaño pequeño. Centra toda la acción dentro de un círculo seguro para recorte, sin letras, símbolos monetarios ni marcas ajenas.
+El robot radar con aro verde identifica la web, la app y el icono del instalador. La imagen cuadrada para Pump.fun está en `release/Meme-Radar-PumpFun.png`.

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Radar Pro con USDC · MEME RADAR{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a class="back-link" href="{{ url_for('access.page') }}">Volver al acceso</a>
+    <h1>Radar <span class="lime">Pro</span></h1>
+    <p class="intro">30 días de acceso por {{ price }} USDC en Solana. Cada renovación se paga por separado.</p>
+  </div>
+</header>
+<section class="panel section-panel" aria-labelledby="invoice-title">
+  <h2 id="invoice-title">Solicitud de pago</h2>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <dl class="access-facts">
+    <div><dt>Pagador</dt><dd class="breakable"><code>{{ invoice.wallet }}</code></dd></div>
+    <div><dt>Destinatario</dt><dd class="breakable"><code>{{ invoice.recipient }}</code></dd></div>
+    <div><dt>Caduca</dt><dd><time datetime="{{ expires }}">{{ expires }}</time></dd></div>
+  </dl>
+  {% if not invoice.signature %}
+  <p>Abre la solicitud con una billetera compatible con Solana Pay y usa la billetera que verificaste. Después introduce la firma pública de la transacción para acreditar el pago.</p>
+  <a class="button secondary" href="{{ pay_url }}">Abrir solicitud de Solana Pay</a>
+  <form class="watch-form" method="post">
+    <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+    <div>
+      <label for="pro-signature">Firma de la transacción</label>
+      <input id="pro-signature" name="signature" type="text" required maxlength="88" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="button primary" type="submit">Verificar pago</button>
+  </form>
+  {% else %}
+  <a class="button primary" href="{{ url_for('access.pro') }}">Abrir Radar Pro</a>
+  {% endif %}
+</section>
+{% endblock %}

@@ -28,28 +28,28 @@ def main(executable, capture):
         screen.resize((900, round(screen.height * 900 / screen.width)), Image.Resampling.LANCZOS).save(
             assets / "ventana.webp", quality=86
         )
-    release = re.fullmatch(r"Meme-Radar-Setup-([0-9]+\.[0-9]+\.[0-9]+)-x64\.exe", executable.name)
-    if not release:
-        raise ValueError("El archivo debe ser un instalador Windows versionado de MEME RADAR.")
+    version = "1.2.1"  # El archivo se distribuye como RadarCoin.exe; la versión vive en windows.json.
+    if executable.name != "RadarCoin.exe":
+        raise ValueError("El archivo debe llamarse RadarCoin.exe.")
     binary = executable.read_bytes()
     if binary[:2] != b"MZ":
         raise ValueError("El archivo indicado no es un ejecutable de Windows.")
     fingerprint = hashlib.sha256(binary).hexdigest()
     copy2(executable, downloads / executable.name)
-    manifest = {"filename": executable.name, "version": release[1], "bytes": len(binary),
+    manifest = {"filename": executable.name, "version": version, "bytes": len(binary),
                 "sha256": fingerprint}
     (downloads / "windows.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     size = f"{len(binary) / 2**20:.1f}" + " MiB"
     html = BUILD / "index.html"
     source = html.read_text(encoding="utf-8")
-    source = re.sub(r'href="downloads/Meme-Radar-Setup-[0-9.]+-x64\.exe"',
+    source = re.sub(r'href="downloads/[^"]+\.exe"',
                     f'href="downloads/{executable.name}"', source)
     values = {
-        "installer-platform": f"Windows x64 · Version {release[1]} · Free basic access",
+        "installer-platform": f"Windows x64 · Version {version} · Free basic access",
         "installer-size": f"({size})",
         "download-status": f"{size} · SHA-256 is verified before saving.",
         "installer-hash": fingerprint,
-        "installer-meta": f"Windows x64 · v{release[1]} · No sign-up",
+        "installer-meta": f"Windows x64 · v{version} · No sign-up",
     }
     for identifier, value in values.items():
         source, count = re.subn(rf'(id="{identifier}"[^>]*>)[^<]*(<)', rf"\g<1>{value}\g<2>", source)
@@ -62,11 +62,11 @@ def main(executable, capture):
     if spanish_html.exists():
         size_es = size.replace(".", ",")
         spanish_values = {
-            "installer-platform": f"Windows x64 · Versión {release[1]} · Acceso básico gratuito",
+            "installer-platform": f"Windows x64 · Versión {version} · Acceso básico gratuito",
             "installer-size": f"({size_es})",
             "download-status": f"{size_es} · Se verifica SHA-256 antes de guardar.",
             "installer-hash": fingerprint,
-            "installer-meta": f"Windows x64 · v{release[1]} · Sin registro",
+            "installer-meta": f"Windows x64 · v{version} · Sin registro",
         }
         spanish_source = spanish_html.read_text(encoding="utf-8")
         for identifier, value in spanish_values.items():

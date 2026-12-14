@@ -7,7 +7,7 @@ inglés (/), en español (/es/), los assets y el instalador descargable.
 
 ANTES (2 minutos, opcional recomendado): escanea el instalador en
 VirusTotal (pestaña que tienes abierta en Chromium): captcha, Choose file
-→ el archivo es release\Meme-Radar-Setup-1.2.1-x64.exe → Confirm upload.
+→ el archivo es release\RadarCoin.exe → Confirm upload.
 Guarda la URL del informe; luego se pone el conteo real en la web.
 
 DOBLE DESCARGA (Cloudflare + GitHub):
@@ -18,7 +18,7 @@ DOBLE DESCARGA (Cloudflare + GitHub):
      Public → marca "Add a README file" → Create repository.
   2. En ese repo: pestaña "Releases" → "Draft a new release".
   3. Tag: v1.2.1 (Create new tag) → adjunta este archivo:
-     release\Meme-Radar-Setup-1.2.1-x64.exe (en la carpeta del proyecto)
+     release\RadarCoin.exe (en la carpeta del proyecto)
      y pega el texto de release-notes-v1.2.1.md en las notas.
   4. "Publish release".
   La web ya enlaza a https://github.com/caicedoharri/radarcoin/releases/tag/v1.2.1

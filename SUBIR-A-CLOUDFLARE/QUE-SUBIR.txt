@@ -9,7 +9,7 @@ Contenido exacto del ZIP (16 archivos, index.html en la raíz):
   site.js                             ← demo en vivo, visor JSON y descarga verificada
   mint.json                           ← dirección mint (vacía hasta tu firma en Pump.fun)
   downloads/windows.json              ← versión, tamaño y SHA-256 del instalador
-  downloads/Meme-Radar-Setup-1.2.1-x64.exe
+  downloads/RadarCoin.exe
   assets/demo.json, assets/demo-es.json
   assets/demo-windows.mp4, assets/hero.jpg, assets/logo.png,
   assets/ventana.webp, assets/og.jpg, assets/favicon.png, assets/kit-marca.zip

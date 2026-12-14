@@ -8,13 +8,13 @@ exactos) y un espejo de descarga.
 ## Crear la release
 
 Desde la web: repo → **Releases** → **Draft a new release** → tag `v1.2.1` →
-subir `release/Meme-Radar-Setup-1.2.1-x64.exe` → pegar las notas de abajo →
+subir `release/RadarCoin.exe` → pegar las notas de abajo →
 **Publish release**.
 
 O con GitHub CLI (tras `gh auth login` y añadir el remoto):
 
 ```powershell
-gh release create v1.2.1 release/Meme-Radar-Setup-1.2.1-x64.exe `
+gh release create v1.2.1 release/RadarCoin.exe `
   --title "MEME RADAR 1.2.1" --notes-file release-notes-v1.2.1.md
 ```
 
@@ -58,7 +58,7 @@ Estado: la subida automática quedó parada en el reCAPTCHA de VirusTotal
 ### Paso 1 — el archivo (puede hacerse antes de Cloudflare)
 
 1. En virustotal.com, pestaña **FILE** → **Choose file** →
-   `release/Meme-Radar-Setup-1.2.1-x64.exe` (sin comprimir, sin clave) →
+   `release/RadarCoin.exe` (sin comprimir, sin clave) →
    **Confirm upload** (reCAPTCHA «I am not a robot»).
 2. Espera el análisis completo (30–120 s) y copia la URL del informe
    (`https://www.virustotal.com/gui/file/<SHA-256>/...`) y el conteo real

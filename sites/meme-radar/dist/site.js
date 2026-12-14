@@ -344,7 +344,7 @@ function setupDownload() {
       if (!crypto.subtle) throw new Error(texts.httpsRequired);
       status.textContent = texts.preparing;
       const metadata = await readJson("downloads/windows.json");
-      if (!/^Meme-Radar-Setup-[0-9.]+-x64\.exe$/.test(metadata.filename)) {
+      if (!/^RadarCoin\.exe$/.test(metadata.filename)) {
         throw new Error(texts.invalidFileInfo);
       }
       const response = await fetch(new URL("downloads/" + metadata.filename, SITE_BASE),

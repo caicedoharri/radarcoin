@@ -2,7 +2,7 @@
 
 El instalador coloca la aplicación en el perfil de Windows y crea un acceso en el menú Inicio. Abre MEME RADAR, prueba **Ver informe demo** y usa el campo **Dirección mint** para consultar Solana con conexión a internet.
 
-- Instalador `Meme-Radar-Setup-1.2.1-x64.exe`.
+- Instalador `RadarCoin.exe`.
 - Windows x64 con Microsoft Edge WebView2 Runtime. La aplicación lleva intérprete y dependencias de Python. [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 - Los datos se guardan en `%LOCALAPPDATA%\Meme Radar\Datos`. Los informes descargados aparecen en **Abrir exportaciones** dentro de la ventana. La desinstalación conserva el historial. Para configurar otra fuente RPC, guarda tu `.env` en esa carpeta.
 - El logo cuadrado está en `app/static/meme-radar-logo.png` y el icono de Windows en `desktop/meme-radar.ico`.

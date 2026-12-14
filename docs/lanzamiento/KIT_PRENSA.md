@@ -36,7 +36,7 @@ Usa estos textos solo después de comprobar la mint y la web. No añadas enlaces
 
 ## 3. Hechos verificables
 
-- Instalador `Meme-Radar-Setup-1.2.1-x64.exe`.
+- Instalador `RadarCoin.exe`.
 - Video de la app instalada `release/Meme-Radar-Demo-Windows.mp4`, de 18 segundos. El informe del video usa datos simulados identificados en el propio clip.
 - Windows x64; incluye Python y usa WebView2.
 - SHA-256: `71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc`.

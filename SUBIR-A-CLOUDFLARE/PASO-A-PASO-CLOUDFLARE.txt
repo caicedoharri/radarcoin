@@ -1,0 +1,48 @@
+SUBIR LA WEB A CLOUDFLARE — PASO A PASO (radarcoin.app)
+========================================================
+
+QUÉ SUBES: únicamente el archivo radarcoin.app-web.zip de esta carpeta.
+No subas el repo completo ni el .exe suelto: el ZIP ya trae la web en
+inglés (/), en español (/es/), los assets y el instalador descargable.
+
+ANTES (2 minutos, opcional recomendado): escanea el instalador en
+VirusTotal (pestaña que tienes abierta en Chromium): captcha, Choose file
+→ el archivo es release\Meme-Radar-Setup-1.2.1-x64.exe → Confirm upload.
+Guarda la URL del informe; luego se pone el conteo real en la web.
+
+PASOS EN CLOUDFLARE:
+1. Entra en https://dash.cloudflare.com e inicia sesión con tu cuenta.
+2. En el menú lateral pulsa "Workers & Pages".
+3. Pulsa el botón "Create" (o "Create application").
+4. En la pantalla siguiente elige la pestaña "Pages".
+5. Elige "Upload assets" (subir archivos, sin Git).
+6. Nombre del proyecto: radarcoin   → pulsa "Create project" si lo pide.
+7. Arrastra radarcoin.app-web.zip a la zona de subida (o pulsa Select files
+   y elígelo desde esta carpeta SUBIR-A-CLOUDFLARE) → "Deploy site".
+8. Espera a ver "Success" / "Deployment complete". Pulsa "Visit site":
+   se abre tu web en una dirección *.pages.dev. Comprueba:
+   - carga en inglés, botón EN|ES arriba a la derecha cambia a español;
+   - el botón verde de descarga descarga el instalador 1.2.1;
+   - la demo en vivo acepta una dirección (p. ej. la mint de USDC
+     EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) y muestra datos.
+9. Vuelve al proyecto → pestaña "Custom domains" → "Set up a custom domain".
+10. Escribe radarcoin.app → "Continue" → "Activate domain".
+    Como el dominio ya está en tu Cloudflare, el DNS y el HTTPS se crean
+    solos. Espera a "Active" (unos minutos).
+11. Abre https://radarcoin.app y https://radarcoin.app/es/ y repite la
+    comprobación del paso 8.
+12. Opcional: repite el paso 9 con www.radarcoin.app para que responda
+    también con www.
+
+DESPUÉS DE PUBLICAR:
+- VirusTotal pestaña URL: escanea https://radarcoin.app y guarda su enlace.
+- Pásame los dos enlaces de VirusTotal (archivo y dominio) y el conteo real
+  de cada uno: actualizo la web con "Verify VirusTotal Scan (N/total)" y
+  recompilo el ZIP para re-subir (paso 7 con el nuevo ZIP).
+
+SI ALGO FALLA:
+- "index.html not found": subiste el contenido de otra carpeta. El ZIP
+  correcto tiene index.html en la raíz (ábrelo y compruébalo).
+- El .exe pesa 23,3 MiB: está bajo el límite de 25 MB por archivo de Pages.
+- Para actualizar la web en el futuro: proyecto → "Create deployment" →
+  sube el nuevo radarcoin.app-web.zip. Nada más que tocar.

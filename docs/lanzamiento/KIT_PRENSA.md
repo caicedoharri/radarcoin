@@ -40,7 +40,7 @@ Usa estos textos solo después de comprobar la mint y la web. No añadas enlaces
 - Video de la app instalada `release/Meme-Radar-Demo-Windows.mp4`, de 18 segundos. El informe del video usa datos simulados identificados en el propio clip.
 - Windows x64; incluye Python y usa WebView2.
 - SHA-256: `71281f397fde0068487229fae3c72c7c38292377401635804f9b6f6b725ce8dc`.
-- 144 pruebas automatizadas en la última ejecución local.
+- 145 pruebas automatizadas en la última ejecución local.
 - La app funciona sin red para la demo.
 - Las consultas reales dependen de un RPC de Solana.
 - La app no firma transacciones ni mueve fondos.

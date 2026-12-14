@@ -145,3 +145,33 @@ def test_discovery_form_renders_on_wallets_page(tmp_path):
     assert page.status_code == 200
     assert "Descubrir grupos desde un token".encode() in page.data
     assert "/descubrir".encode() in page.data
+
+
+class StubAnalyzer:
+    def __init__(self):
+        self.limits = []
+
+    def discover(self, mint, holder_limit=12):
+        self.limits.append(holder_limit)
+        return {
+            "mint": mint, "status": "verificado", "observed_at": "2026-12-14T00:00:00Z",
+            "holders_examined": 0, "wallets": [], "groups": [], "notes": [],
+        }
+
+
+def test_discovery_limit_depends_on_plan(tmp_path):
+    app = create_app({"TESTING": True, "DATABASE": str(tmp_path / "discovery-plan.sqlite3")})
+    stub = StubAnalyzer()
+    app.extensions["analyzer"] = stub
+    mint = key()
+    with app.test_client() as client:
+        with client.session_transaction() as session:
+            session["_csrf"] = "tok"
+        basic = client.post("/descubrir", data={"csrf_token": "tok", "mint": mint})
+        assert basic.status_code == 200
+        assert stub.limits == [5]
+        with client.session_transaction() as session:
+            session["pro_wallet"] = key()
+        pro = client.post("/descubrir", data={"csrf_token": "tok", "mint": mint})
+        assert pro.status_code == 200
+        assert stub.limits == [5, 12]

@@ -122,11 +122,11 @@ class Analyzer:
         finally:
             self.concurrent.release()
 
-    def discover(self, mint):
+    def discover(self, mint, holder_limit=12):
         if not self.concurrent.acquire(blocking=False):
             raise SolanaError("busy", "Hay análisis en curso. Inténtalo de nuevo en unos segundos.")
         try:
-            return self.solana.discover_groups(mint)
+            return self.solana.discover_groups(mint, holder_limit)
         finally:
             self.concurrent.release()
 

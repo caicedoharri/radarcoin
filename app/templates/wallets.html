@@ -19,8 +19,8 @@
     <label for="discover-mint">Mint del token semilla</label>
     <input name="mint" id="discover-mint" type="text" required autocomplete="off" autocapitalize="off"
       spellcheck="false" value="{{ discovery_mint }}" placeholder="Dirección mint pública de Solana">
-    <p class="field-hint">Se examinan hasta 12 dueños de las cuentas más grandes. Requiere un RPC que admita
-    <code>getTokenLargestAccounts</code>.</p>
+    <p class="field-hint">En esta sesión se examinan hasta {{ discovery_limit }} dueños (Básico: 5, Radar Pro: 12
+    con seguimiento). Requiere un RPC que admita <code>getTokenLargestAccounts</code>.</p>
     <button class="button primary" type="submit">Descubrir billeteras</button>
   </form>
 

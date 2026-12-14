@@ -83,10 +83,12 @@ def demo():
     return redirect(url_for("main.report", report_id=db.store(report)), code=303)
 
 
-def wallets_page(addresses=(), results=(), error=None, status=200, discovery=None, discovery_mint=""):
+def wallets_page(addresses=(), results=(), error=None, status=200, discovery=None,
+                 discovery_mint="", discovery_limit=5):
     return render_template(
         "wallets.html", addresses="\n".join(addresses), results=results,
         error=error, max_wallets=MAX_WALLETS, discovery=discovery, discovery_mint=discovery_mint,
+        discovery_limit=discovery_limit,
     ), status
 
 
@@ -116,19 +118,24 @@ def wallets():
 @main.post("/descubrir")
 def discover():
     check_form()
+    # Plan Básico: vista previa con 5 dueños. Radar Pro (holder $RADAR o suscripción): 12.
+    holder_limit = 12 if session.get("pro_wallet") else 5
     mint_input = request.form.get("mint", "")
     try:
         address = parse_mint(mint_input)
     except ValueError as error:
-        return wallets_page(error=str(error), discovery_mint=mint_input, status=422)
+        return wallets_page(error=str(error), discovery_mint=mint_input, status=422,
+                            discovery_limit=holder_limit)
     if any(secret in address for secret in private_values()):
-        return wallets_page(error="Introduce únicamente la dirección pública del token.", discovery_mint=address, status=422)
+        return wallets_page(error="Introduce únicamente la dirección pública del token.",
+                            discovery_mint=address, status=422, discovery_limit=holder_limit)
     try:
-        result = current_app.extensions["analyzer"].discover(address)
+        result = current_app.extensions["analyzer"].discover(address, holder_limit)
     except SolanaError as error:
         return wallets_page(error=redact(str(error)), discovery_mint=address,
-                            status=RPC_STATUS.get(error.code, 503))
-    return wallets_page(discovery=redact(result), discovery_mint=address)
+                            status=RPC_STATUS.get(error.code, 503), discovery_limit=holder_limit)
+    return wallets_page(discovery=redact(result), discovery_mint=address,
+                        discovery_limit=holder_limit)
 
 
 @main.get("/historial")

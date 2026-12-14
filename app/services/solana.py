@@ -396,18 +396,23 @@ class Solana:
         """Resolve the owners of the largest token accounts of a mint."""
         audit, notes = {}, []
         rows, status = self._read_largest(mint, None, audit, notes)
-        if status == UNAVAILABLE and urlsplit(self.url).hostname != "api.mainnet-beta.solana.com":
-            official = Solana("https://api.mainnet-beta.solana.com", self.http)
-            alt_rows, alt_status = official._read_largest(mint, None, {}, notes)
-            if alt_status != UNAVAILABLE and alt_rows:
-                rows, status = alt_rows, alt_status
-                notes.append("Las cuentas más grandes se consultaron en el RPC oficial de Solana como respaldo.")
+        if status == UNAVAILABLE:
+            configured_host = urlsplit(self.url).hostname
+            for endpoint in ("https://api.mainnet-beta.solana.com", "https://solana.api.pocket.network"):
+                if urlsplit(endpoint).hostname == configured_host:
+                    continue
+                alt_rows, alt_status = Solana(endpoint, self.http)._read_largest(mint, None, {}, notes)
+                if alt_status != UNAVAILABLE and alt_rows:
+                    rows, status = alt_rows, alt_status
+                    notes.append("Las cuentas más grandes se consultaron en un RPC público de respaldo.")
+                    break
         if status == UNAVAILABLE or not rows:
             raise SolanaError(
                 "discovery_unavailable",
                 "No se pudieron obtener las cuentas más grandes de este token en el RPC configurado "
-                "ni en el respaldo oficial. Configura un proveedor RPC que admita "
-                "getTokenLargestAccounts en tu .env para usar el descubrimiento.",
+                "ni en los respaldos públicos (suelen limitar este método). Configura un proveedor RPC "
+                "propio que admita getTokenLargestAccounts en tu .env (p. ej. el plan gratuito de Helius) "
+                "para usar el descubrimiento.",
             )
         owners, order = {}, []
         for token_account, amount, decimals in rows:

@@ -1,0 +1,24 @@
+QUÉ SE SUBE A CLOUDFLARE (y qué no)
+====================================
+
+SUBIR: radarcoin.app-web.zip (esta carpeta)
+Contenido exacto del ZIP (16 archivos, index.html en la raíz):
+  index.html                          ← inglés, raíz del dominio
+  es/index.html                       ← español, /es/
+  styles.css                          ← diseño (igual en ambos)
+  site.js                             ← demo en vivo, visor JSON y descarga verificada
+  mint.json                           ← dirección mint (vacía hasta tu firma en Pump.fun)
+  downloads/windows.json              ← versión, tamaño y SHA-256 del instalador
+  downloads/Meme-Radar-Setup-1.2.1-x64.exe
+  assets/demo.json, assets/demo-es.json
+  assets/demo-windows.mp4, assets/hero.jpg, assets/logo.png,
+  assets/ventana.webp, assets/og.jpg, assets/favicon.png, assets/kit-marca.zip
+
+NO SUBIR: el repo entero, la carpeta release/ suelta, ni el .exe por
+separado (ya va dentro del ZIP en downloads/).
+
+PLANES (resumen; detalle en docs/lanzamiento/PLANES.md):
+- Básico gratis: analizar mints, demo en vivo, hasta 5 billeteras por
+  consulta, descubrimiento top-5, historial y exportaciones.
+- Radar Pro (Holder $RADAR beta o suscripción USDC): descubrimiento top-12,
+  seguir hasta 20 billeteras/grupos y alertas de saldo cada 60 s.

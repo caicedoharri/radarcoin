@@ -32,13 +32,13 @@ for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
 assert.ok(html.includes("assets/logo.png"));
 assert.ok(html.includes("assets/hero.jpg"));
 assert.ok(html.includes("assets/og.jpg"));
-assert.ok(html.includes("Download installer .EXE"));
+assert.ok(html.includes("Download RadarCoin (Portable .ZIP)"));
 const mint = await object("mint.json");
 assert.equal(typeof mint.mint, "string");
 if (mint.mint) assert.match(mint.mint, /^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
 assert.ok(html.includes(metadata.sha256));
 const htmlEs = (await read("es/index.html")).toString("utf8");
-assert.ok(htmlEs.includes("Descargar instalador .EXE"));
+assert.ok(htmlEs.includes("Descargar RadarCoin (ZIP portable)"));
 assert.ok(htmlEs.includes("https://radarcoin.app/es/"));
 const demoEs = await object("assets/demo-es.json");
 assert.equal(readReport(demoEs, "es").mode, "DATOS SIMULADOS");

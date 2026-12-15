@@ -7,14 +7,40 @@ import re
 from pathlib import Path
 from shutil import copy2
 
-from PIL import Image
-
-
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parents[1]
 BUILD = SITE / "dist"
 BRAND = ROOT / "assets" / "brand"
+VERSION = "1.2.4"
+
+# Bloqueo de distribución por contenido. El nombre del archivo no identifica la compilación.
+# Mantener la lista fuera de dist y documentar la resolución antes de retirar una entrada.
+UNDER_REVIEW = {
+    "ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318": "1.2.1",
+    "65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28": "1.2.2",
+    "0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06": "1.2.3",
+    "cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82": "candidato",
+}
+
+
+def check_installer(executable):
+    binary = executable.read_bytes()
+    fingerprint = hashlib.sha256(binary).hexdigest()
+    if fingerprint in UNDER_REVIEW:
+        raise ValueError(f"Instalador {UNDER_REVIEW[fingerprint]} en revisión de seguridad. "
+                         "Para publicar solo la demo utiliza demo_only.py.")
+    if executable.name != "RadarCoin-Portable.zip" or binary[:2] != b"PK":
+        raise ValueError("Se esperaba la distribución portable RadarCoin-Portable.zip.")
+    notes = (ROOT / f"release-notes-v{VERSION}.md").read_text(encoding="utf-8")
+    if f"SHA-256: {fingerprint}" not in notes.splitlines():
+        raise ValueError("El SHA-256 no coincide con las notas de la versión. Revisar antes de distribuir.")
+    return binary, fingerprint
+
+
 def main(executable, capture):
+    binary, fingerprint = check_installer(executable)
+    from PIL import Image
+
     assets = BUILD / "assets"
     downloads = BUILD / "downloads"
     assets.mkdir(exist_ok=True)
@@ -28,21 +54,15 @@ def main(executable, capture):
         screen.resize((900, round(screen.height * 900 / screen.width)), Image.Resampling.LANCZOS).save(
             assets / "ventana.webp", quality=86
         )
-    version = "1.2.3"  # El archivo se distribuye como RadarCoin.exe; la versión vive en windows.json.
-    if executable.name != "RadarCoin.exe":
-        raise ValueError("El archivo debe llamarse RadarCoin.exe.")
-    binary = executable.read_bytes()
-    if binary[:2] != b"MZ":
-        raise ValueError("El archivo indicado no es un ejecutable de Windows.")
-    fingerprint = hashlib.sha256(binary).hexdigest()
-    copy2(executable, downloads / executable.name)
+    version = VERSION
+    (downloads / executable.name).write_bytes(binary)
     manifest = {"filename": executable.name, "version": version, "bytes": len(binary),
                 "sha256": fingerprint}
     (downloads / "windows.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     size = f"{len(binary) / 2**20:.1f}" + " MiB"
     html = BUILD / "index.html"
     source = html.read_text(encoding="utf-8")
-    source = re.sub(r'href="downloads/[^"]+\.exe"',
+    source = re.sub(r'href="downloads/[^"]+\.(?:exe|zip)"',
                     f'href="downloads/{executable.name}"', source)
     values = {
         "installer-platform": f"Windows x64 · Version {version} · Free basic access",
@@ -75,7 +95,7 @@ def main(executable, capture):
                 raise ValueError(f"No se encontró una sola etiqueta ES para {identifier}.")
         spanish_source = re.sub(r"virustotal\.com/gui/file/[a-f0-9]{64}",
                                 f"virustotal.com/gui/file/{fingerprint}", spanish_source)
-        spanish_source = re.sub(r'href="\.\./downloads/[^"]+\.exe"',
+        spanish_source = re.sub(r'href="../downloads/[^"]+\.(?:exe|zip)"',
                                 f'href="../downloads/{executable.name}"', spanish_source)
         spanish_html.write_text(spanish_source, encoding="utf-8")
     print(f"{executable.name} verificado · SHA-256 {fingerprint}")

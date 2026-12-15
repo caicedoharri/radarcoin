@@ -97,10 +97,11 @@ def check(ui, url, work, downloads):
     ui.call("Browser.setDownloadBehavior", behavior="allow", downloadPath=str(downloads))
     ui.js("document.querySelector('#download-button').click()")
     assert poll(lambda: ui.js("document.querySelector('#download-status').textContent.startsWith('SHA-256 verified')"))
-    exe = poll(lambda: next(downloads.glob("*.exe"), None))
     manifest = json.loads((SITE / "dist" / "downloads" / "windows.json").read_bytes())
-    assert exe.name == manifest["filename"]
-    assert hashlib.sha256(exe.read_bytes()).hexdigest() == manifest["sha256"]
+    downloaded = poll(lambda: next(downloads.glob(manifest["filename"]), None)
+                      if (downloads / manifest["filename"]).is_file() else None)
+    assert downloaded.name == manifest["filename"]
+    assert hashlib.sha256(downloaded.read_bytes()).hexdigest() == manifest["sha256"]
 
     for width, name in ((390, "movil"), (360, "movil-360"), (320, "movil-320")):
         ui.call("Emulation.setDeviceMetricsOverride", width=width, height=844, deviceScaleFactor=1, mobile=True)

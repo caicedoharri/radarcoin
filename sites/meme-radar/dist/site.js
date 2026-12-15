@@ -180,6 +180,7 @@ function drawReport(report) {
 
 const SOLANA_RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
 const TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const TOKEN_2022_ID = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 const SYSTEM_PROGRAM_ID = "11111111111111111111111111111111";
 
 async function rpcCall(method, params) {
@@ -215,7 +216,7 @@ async function lookupLive(address, lang) {
   const owner = info.value.owner;
   const parsed = info.value.data && info.value.data.parsed ? info.value.data.parsed : null;
   const short = address.slice(0, 6) + "..." + address.slice(-6);
-  if (owner === TOKEN_PROGRAM_ID && parsed && parsed.type === "mint") {
+  if ((owner === TOKEN_PROGRAM_ID || owner === TOKEN_2022_ID) && parsed && parsed.type === "mint") {
     const mintInfo = parsed.info;
     const total = Number(mintInfo.supply) / 10 ** mintInfo.decimals;
     let top10 = texts.noData;
@@ -231,7 +232,7 @@ async function lookupLive(address, lang) {
       name: short,
       explanation: texts.liveMintNote,
       rows: [
-        [texts.program, "SPL Token"],
+        [texts.program, owner === TOKEN_2022_ID ? "Token-2022" : "SPL Token"],
         [texts.supply, formatUiAmount(mintInfo.supply, mintInfo.decimals, texts.separator, texts.decimal)],
         [texts.mintAuthority, mintInfo.mintAuthority ? texts.active : texts.noAuthority],
         [texts.top10, top10]
@@ -241,9 +242,13 @@ async function lookupLive(address, lang) {
   if (owner === SYSTEM_PROGRAM_ID) {
     let tokenCount = texts.noData;
     try {
-      const accounts = await rpcCall("getTokenAccountsByOwner",
-        [address, { programId: TOKEN_PROGRAM_ID }, { encoding: "jsonParsed" }]);
-      tokenCount = String(accounts.value.length);
+      let totalAccounts = 0;
+      for (const programId of [TOKEN_PROGRAM_ID, TOKEN_2022_ID]) {
+        const accounts = await rpcCall("getTokenAccountsByOwner",
+          [address, { programId }, { encoding: "jsonParsed" }]);
+        totalAccounts += accounts.value.length;
+      }
+      tokenCount = String(totalAccounts);
     } catch {
       tokenCount = texts.noData;
     }

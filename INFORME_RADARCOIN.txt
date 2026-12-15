@@ -1,0 +1,74 @@
+RADARCOIN | REVISIÓN DE INSTALADORES PARA WINDOWS
+14 de diciembre de 2026 · Los informes de VirusTotal pueden cambiar.
+
+RECOMENDACIÓN INMEDIATA
+Dejar en pausa la descarga de Windows y mantener la demo web mientras se investigan las alertas. No desactivar el antivirus ni pedir a los usuarios que añadan exclusiones. Si ya se ejecutó uno de estos archivos, conservar los avisos y revisar el historial de protección de Windows.
+
+La copia temporal para Cloudflare Pages se llama RADARCOIN_WEB_DEMO.zip. Está en la carpeta release. Tras desplegarla, comprobar el sitio en los dos idiomas, la respuesta de la ruta antigua /downloads/RadarCoin.exe y la caché. Los archivos de GitHub Releases y los despliegues anteriores se gestionan por separado.
+
+REGISTRO DE EVIDENCIAS
+
+1. RadarCoin.exe 1.2.1, anunciado por radarcoin.app y por su manifiesto público
+24.460.800 bytes. La huella del manifiesto coincide con la copia histórica en Git 5d425c1. No se descargó el ejecutable servido por el dominio.
+SHA-256 ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318
+https://www.virustotal.com/gui/file/ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318/detection
+4/61. CrowdStrike Falcon, SecureAge, Symantec y Trapmine. Microsoft figuraba sin detección. El resultado coincide con los cuatro motores de la segunda captura.
+En la copia histórica, cuatro archivos de la aplicación difieren del código del mismo commit (analysis.py, routes.py, services/solana.py y templates/wallets.html). Los cambios examinados afectan a consultas de titulares, límites del plan y proveedores RPC. La diferencia impide certificar que se construyó desde ese commit.
+
+2. RadarCoin-Candidato.exe, identificado por la primera captura y el informe de VirusTotal
+25.390.803 bytes. La copia local instance/RadarCoin-InnoZip-candidate.exe coincide con la huella de ese informe. El tamaño del adjunto coincide. Un fallo de DNS impidió descargar el adjunto para calcular su huella independientemente.
+SHA-256 cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82
+https://www.virustotal.com/gui/file/cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82/detection
+2/68. Microsoft identifica Trojan:Win32/Wacatac.B!ml y DeepInstinct indica MALICIOUS.
+
+3. RadarCoin.exe 1.2.3, copias de release, dist y ZIP local de distribución
+18.001.275 bytes. El manifiesto de GitHub en main anuncia la misma huella.
+SHA-256 0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06
+https://www.virustotal.com/gui/file/0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06/detection
+1/68. DeepInstinct indica MALICIOUS. Microsoft figuraba sin detección.
+
+La versión 1.2.2, anterior a la 1.2.3, tenía otra huella según el manifiesto histórico de Git 251c2d6.
+SHA-256 65f36254a34f6c36b51b07dd423e65b45f358c5a1900b9a794d607e8fe99db28
+Se conserva en revisión por las alertas históricas. No se le atribuyen resultados de las otras tres versiones.
+
+ALCANCE TÉCNICO
+Se analizaron los dos instaladores locales Inno Setup con Microsoft Defender, que informó “found no threats” en ambos. Los dos carecen de firma Authenticode. No se ejecutó ningún instalador. Al comparar los datos descomprimidos de los dos instaladores, de 68.910.494 bytes cada uno, se observaron 17 bytes distintos, limitados a la fecha de compilación PE y al identificador GUID del lanzador. Esta comparación no abarca toda la lógica del instalador. Los archivos de app y desktop/server.py tienen correspondencia en el contenido y se contrastaron las dependencias con el entorno local. Esto no es una verificación independiente del origen de las dependencias.
+En la sección Behavior de ambos informes Inno Setup aparecen avisos de creación de ejecutables, almacén de certificados y carga de DLL de Python. La inspección del código revisado no encontró una instrucción del proyecto para añadir certificados raíz. Falta atribuir los eventos a procesos concretos en un entorno de prueba aislado. No se ha confirmado ni una infección ni un falso positivo.
+
+SOLICITUDES DE REVISIÓN | BORRADORES SIN ENVIAR
+Mantener separados los informes. Incluir únicamente el archivo que corresponda a cada huella y solo si el fabricante lo solicita. No adjuntar el proyecto, datos de usuario, secretos ni la configuración local.
+
+A. MICROSOFT | Elegir Software developer
+https://www.microsoft.com/en-us/wdsi/filesubmission
+
+Subject — Review request for RadarCoin-Candidato.exe, Trojan:Win32/Wacatac.B!ml
+
+I am requesting an analyst review of the Windows test installer of MEME RADAR by RadarCoin. The SHA-256 of the file reported by VirusTotal is cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82. VirusTotal reports Microsoft's Trojan:Win32/Wacatac.B!ml verdict, while a local Microsoft Defender custom scan of the same hash reported no threats. This unsigned Inno Setup build includes a .NET launcher, WebView2 libraries and a Python runtime that serves the application on loopback. The app reads public Solana data. Please review the exact sample, identify any component or behavior of concern and advise whether the detection is correct. The release installer on our site is a different file.
+Report https://www.virustotal.com/gui/file/cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82/detection
+
+B. DEEP INSTINCT | Prioridad para el instalador previsto 1.2.3
+https://www.deepinstinct.com/contact-us
+Directorio de proveedores https://docs.virustotal.com/docs/false-positive-contacts
+
+Subject — Review request for MEME RADAR 1.2.3, RadarCoin.exe
+
+Please review the DeepInstinct MALICIOUS verdict for our unsigned Windows installer, SHA-256 0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06. This Inno Setup package includes our .NET application, WebView2 libraries and a local Python runtime. It is designed to display public Solana data through a loopback web server. The public sandbox also lists certificate-store and Python DLL alerts. We have not established their cause and would appreciate attribution to the relevant component or process. Please let us know if remediation is required or if this is a false detection.
+Report https://www.virustotal.com/gui/file/0ad12e583aa07c42fd3e79b129644422c60ac84817a6b995b85500e93de09d06/detection
+Please also review our separate test build if appropriate. Its report is https://www.virustotal.com/gui/file/cddfc317883e086dff6aaf797eefae39d1a5c1b6c450663a01fa4237af88df82/detection
+
+C. VERSIÓN PÚBLICA 1.2.1 | Enviar por separado a CrowdStrike, SecureAge, Symantec y Trapmine
+Directorio https://docs.virustotal.com/docs/false-positive-contacts
+
+Subject — RadarCoin.exe 1.2.1, request for investigation
+
+Please review your detection of our earlier Windows installer, SHA-256 ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318. It is an unsigned .NET installer containing MEME RADAR, a Python runtime and WebView2 libraries for public Solana analytics. We are investigating the alert and would appreciate a technical determination of the affected component and recommended remediation. Please review this specific hash, as later versions use different installers.
+Report https://www.virustotal.com/gui/file/ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318/detection
+
+ANTES DE REANUDAR LA DISTRIBUCIÓN
+Revisar el motivo de los avisos con los proveedores. Validar las dependencias contra fuentes originales, reconstruir desde una revisión identificada en un entorno limpio y comprobar el comportamiento de instalación y desinstalación en un entorno aislado. Firmar el instalador y el lanzador con una identidad de editor verificable si se dispone de ella. Registrar la huella del binario final, comprobar que coincide con las descargas reales y consultar el informe de ese mismo archivo. La firma y los recuentos de VirusTotal por sí solos no demuestran que un programa sea seguro.
+
+Referencias
+https://radarcoin.app/downloads/windows.json
+https://github.com/caicedoharri/radarcoin/blob/main/sites/meme-radar/dist/downloads/windows.json
+https://docs.virustotal.com/docs/false-positive
+https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus

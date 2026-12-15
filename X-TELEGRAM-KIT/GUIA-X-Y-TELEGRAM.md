@@ -72,15 +72,12 @@ Paste a mint → supply, authorities, concentration. Discover groups → follow 
 Try it live without downloading: radarcoin.app
 ```
 
-**Post 3 — descarga segura:**
-```
-Download RadarCoin.exe (v1.2.1) here:
-🌐 radarcoin.app (SHA-256 verified in your browser before saving)
-🐙 github.com/caicedoharri/radarcoin/releases/tag/v1.2.1
+**Post 3 · Demo durante la revisión del instalador**
 
-SHA-256: ddbda3d7b097220b2f13747e9089f7fd19ef0c188bf4f6d77bf93b4378e61318
-VirusTotal: file 4/61 ML flags (Microsoft & Kaspersky clean) · domain 0/93 clean.
-Unsigned build — Windows may warn about unknown publisher. Verify the hash.
+Publicar después de comprobar que se ha pausado la descarga en la web pública.
+
+```
+Windows downloads are paused while we review security alerts. Please leave previous installers unopened. Try the MEME RADAR web demo with simulated data at https://radarcoin.app/#demo. No wallet connection required.
 ```
 
 5. Deja los comentarios desactivados en el canal al inicio (evita bots y

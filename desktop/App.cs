@@ -14,10 +14,10 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("RadarCoin")]
 [assembly: AssemblyProduct("MEME RADAR")]
 [assembly: AssemblyCompany("RadarCoin — radarcoin.app")]
-[assembly: AssemblyDescription("MEME RADAR installer for Windows (radarcoin.app)")]
+[assembly: AssemblyDescription("MEME RADAR for Windows (radarcoin.app)")]
 [assembly: AssemblyCopyright("Copyright © 2026 RadarCoin")]
-[assembly: AssemblyVersion("1.2.2.0")]
-[assembly: AssemblyFileVersion("1.2.2.0")]
+[assembly: AssemblyVersion("1.2.4.0")]
+[assembly: AssemblyFileVersion("1.2.4.0")]
 
 internal sealed class RadarWindow : Form
 {
@@ -81,8 +81,11 @@ internal sealed class RadarWindow : Form
             string script = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "desktop", "server.py");
             ready = Path.Combine(data, "session-" + Guid.NewGuid().ToString("N") + ".port");
             var launch = new ProcessStartInfo(Path.Combine(runtime, "pythonw.exe"), "-I -B \"" + script + "\"") {
-                UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = data
+                UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = runtime
             };
+            // User reports and downloads are data, never a search location for code.
+            launch.EnvironmentVariables["PATH"] = runtime + ";" + Path.Combine(runtime, "DLLs")
+                + ";" + Environment.SystemDirectory;
             launch.EnvironmentVariables["MEME_RADAR_DATA"] = data;
             launch.EnvironmentVariables["MEME_RADAR_READY"] = ready;
             launch.EnvironmentVariables["MEME_RADAR_PARENT"] = Process.GetCurrentProcess().Id.ToString();
@@ -102,7 +105,7 @@ internal sealed class RadarWindow : Form
             await web.EnsureCoreWebView2Async(environment);
             if (IsDisposed) return;
             web.CoreWebView2.Settings.AreDevToolsEnabled = false;
-            web.CoreWebView2.Settings.UserAgent += " MEMERadarDesktop/1.2.0";
+            web.CoreWebView2.Settings.UserAgent += " MEMERadarDesktop/" + Application.ProductVersion;
             web.CoreWebView2.Settings.IsWebMessageEnabled = false;
             web.CoreWebView2.NavigationStarting += GuardNavigation;
             web.CoreWebView2.DownloadStarting += delegate(object view, CoreWebView2DownloadStartingEventArgs download) {
@@ -233,8 +236,7 @@ internal sealed class RadarWindow : Form
         }
     }
 
-    [STAThread]
-    private static void Main(string[] args)
+    internal static void Run(string[] args)
     {
         string profile = args.Length == 2 && args[0] == "--profile"
             ? Path.GetFullPath(args[1])

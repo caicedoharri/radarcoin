@@ -2,7 +2,9 @@
 import importlib.util
 import shutil
 import subprocess
+from hashlib import sha256
 from pathlib import Path
+from tempfile import mkdtemp
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("desktop_build", ROOT / "desktop" / "build.py")
@@ -14,14 +16,20 @@ SITE_PACKAGES = ROOT / ".venv" / "Lib" / "site-packages"
 SDK = ROOT / "instance" / "webview-sdk"
 CSC = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 ISCC = Path.home() / "AppData" / "Local" / "Programs" / "Inno Setup 6" / "ISCC.exe"
-PAYLOAD = ROOT / "instance" / "inno-payload"
-ISS = ROOT / "instance" / "radarcoin.iss"
+VERSION = "1.2.4"
 
 
 def main():
-    if PAYLOAD.exists():
-        shutil.rmtree(PAYLOAD)
-    PAYLOAD.mkdir(parents=True)
+    output = ROOT / "release" / VERSION
+    output.mkdir(parents=True, exist_ok=True)
+    exe = output / "RadarCoin.exe"
+    if exe.exists():
+        raise FileExistsError(f"Ya existe una compilación de {VERSION}. Usa otra versión.")
+    work = Path(mkdtemp(prefix=f"build-{VERSION}-", dir=ROOT / "instance"))
+    PAYLOAD = work / "payload"
+    ISS = work / "radarcoin.iss"
+    print("Componentes:", PAYLOAD, flush=True)
+    PAYLOAD.mkdir()
     mod.local_python(PYTHON_ROOT.resolve(), SITE_PACKAGES.resolve(), PAYLOAD / "runtime")
     shutil.copytree(ROOT / "app", PAYLOAD / "app", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     (PAYLOAD / "desktop").mkdir()
@@ -37,8 +45,9 @@ def main():
     iss_template = """[Setup]
 AppId=__APPID__
 AppName=MEME RADAR
-AppVersion=1.2.3
-AppVerName=MEME RADAR 1.2.3
+AppVersion=__VERSION__
+AppVerName=MEME RADAR __VERSION__
+VersionInfoVersion=__VERSION__.0
 AppPublisher=RadarCoin
 AppPublisherURL=https://radarcoin.app
 AppSupportURL=https://radarcoin.app
@@ -64,7 +73,8 @@ Filename: "{app}\\Meme Radar.exe"; Description: "{cm:LaunchProgram,MEME RADAR}";
 """
     iss = (iss_template
            .replace("__APPID__", "{{9B2F3A41-7C6D-4E58-A1B2-3C4D5E6F7788}}")
-           .replace("__OUTDIR__", str(ROOT / "release"))
+           .replace("__VERSION__", VERSION)
+           .replace("__OUTDIR__", str(work))
            .replace("__PAYLOAD__", str(PAYLOAD)))
     ISS.write_text(iss, encoding="utf-8-sig")
     result = subprocess.run([str(ISCC), "/Qp", str(ISS)], capture_output=True, text=True, timeout=900)
@@ -72,8 +82,11 @@ Filename: "{app}\\Meme Radar.exe"; Description: "{cm:LaunchProgram,MEME RADAR}";
     print(result.stderr[-1500:])
     if result.returncode != 0:
         raise SystemExit(result.returncode)
-    exe = ROOT / "release" / "RadarCoin.exe"
+    if mod.integrity_manifest(PAYLOAD, PAYLOAD / "Meme Radar.exe") != (work / "integrity.sha256").read_text(encoding="utf-8"):
+        raise RuntimeError("Los componentes cambiaron durante la compilación.")
+    (work / exe.name).rename(exe)
     print("instalador:", exe, exe.stat().st_size, "bytes")
+    print("SHA-256:", sha256(exe.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

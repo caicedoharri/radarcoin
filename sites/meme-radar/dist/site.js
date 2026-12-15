@@ -22,6 +22,7 @@ const TEXT = {
     verifiedReady: "SHA-256 verified. The installer is ready in your downloads.",
     timeout: "Download timed out. Please try again.",
     onSolana: "Pump.fun · on Solana",
+    demoMintText: "DucklingAFD3v...f6bb3c",
     liveData: "LIVE DATA",
     liveInvalid: "Enter a valid Solana address (base58, 32-44 characters).",
     liveReading: "Reading public Solana data…",
@@ -58,6 +59,7 @@ const TEXT = {
     verifiedReady: "SHA-256 verificado. El instalador está listo en tus descargas.",
     timeout: "Tiempo de descarga agotado. Vuelve a intentarlo.",
     onSolana: "Pump.fun · en Solana",
+    demoMintText: "PatitoAFD3v...f6bb3c",
     liveData: "DATOS EN VIVO",
     liveInvalid: "Introduce una dirección de Solana válida (base58, 32-44 caracteres).",
     liveReading: "Leyendo datos públicos de Solana…",
@@ -124,6 +126,8 @@ export function readReport(report, lang = "en") {
     return [label, key === "top10_pct" ? value + "%" : value];
   });
   return {
+    mintText: typeof report.mint === "string" && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(report.mint)
+      ? report.mint.slice(0, 6) + "..." + report.mint.slice(-6) : null,
     mode: report.mode === "demo" ? texts.simulated : texts.imported,
     name: limitedText(metrics.name?.value, texts.solanaReport, 70),
     explanation: limitedText(report.explanation, texts.fallbackExplanation, 320),
@@ -156,6 +160,9 @@ function drawView(view) {
   const texts = TEXT[lang];
   document.querySelector("#report-mode").textContent = view.mode;
   document.querySelector("#report-name").textContent = view.name;
+  const mintLine = document.querySelector(".report-mint");
+  const mintLabel = view.mintText || (view.mode === texts.simulated ? texts.demoMintText : null);
+  if (mintLine && mintLabel && mintLine.firstChild) mintLine.firstChild.nodeValue = mintLabel + " ";
   document.querySelector("#report-reading").textContent = view.explanation;
   const cards = view.rows.map(([label, value]) => {
     const row = document.createElement("div");
@@ -227,7 +234,31 @@ async function lookupLive(address, lang) {
     } catch {
       top10 = texts.noData;
     }
+    if (top10 === texts.noData) {
+      try {
+        const entries = await rpcCall("getProgramAccounts",
+          [owner, { encoding: "jsonParsed", filters: [{ memcmp: { offset: 0, bytes: address } }] }]);
+        const list = Array.isArray(entries) ? entries : entries?.value;
+        if (Array.isArray(list) && list.length > 0 && list.length <= 5000) {
+          const byOwner = new Map();
+          for (const entry of list) {
+            const holderInfo = entry?.account?.data?.parsed?.info;
+            if (!holderInfo || holderInfo.mint !== address) continue;
+            const amount = BigInt(holderInfo.tokenAmount?.amount || "0");
+            byOwner.set(holderInfo.owner, (byOwner.get(holderInfo.owner) || 0n) + amount);
+          }
+          const topAmounts = [...byOwner.values()].sort((a, b) => (a > b ? -1 : 1)).slice(0, 10);
+          const supplyRaw = BigInt(mintInfo.supply);
+          if (topAmounts.length && supplyRaw > 0n) {
+            top10 = (Number(topAmounts.reduce((acc, v) => acc + v, 0n)) / Number(supplyRaw) * 100).toFixed(1) + "%";
+          }
+        }
+      } catch {
+        top10 = texts.noData;
+      }
+    }
     return {
+      mintText: short,
       mode: texts.liveData,
       name: short,
       explanation: texts.liveMintNote,
@@ -254,6 +285,7 @@ async function lookupLive(address, lang) {
     }
     const sol = formatUiAmount(String(info.value.lamports), 9, texts.separator, texts.decimal);
     return {
+      mintText: short,
       mode: texts.liveData,
       name: short,
       explanation: texts.liveWalletNote,

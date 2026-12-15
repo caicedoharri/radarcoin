@@ -1,7 +1,7 @@
 const TEXT = {
   en: {
     program: "Program", supply: "Supply", mintAuthority: "Mint authority", top10: "Top 10 concentration",
-    selectJson: "Select a JSON file exported by MEME RADAR.",
+    selectJson: "Select a JSON file exported by RADARCOIN.",
     noMetrics: "This file has no metrics from a token report.",
     noData: "No data", active: "Active", noAuthority: "No active authority",
     simulated: "SIMULATED DATA", imported: "IMPORTED REPORT", solanaReport: "Solana report",
@@ -37,7 +37,7 @@ const TEXT = {
   },
   es: {
     program: "Programa", supply: "Suministro", mintAuthority: "Autoridad de emisión", top10: "Concentración top 10",
-    selectJson: "Selecciona un JSON exportado por MEME RADAR.",
+    selectJson: "Selecciona un JSON exportado por RADARCOIN.",
     noMetrics: "El archivo carece de métricas de un informe de token.",
     noData: "Sin datos", active: "Activa", noAuthority: "Sin autoridad activa",
     simulated: "DATOS SIMULADOS", imported: "INFORME IMPORTADO", solanaReport: "Informe de Solana",

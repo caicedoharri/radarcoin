@@ -39,7 +39,11 @@ Kit en esta carpeta `RAGEOLI-KIT/` (y copias en tu Escritorio):
 4. Description (pegar):
    `Meet RAGEOLI. The world's angriest little ravioli. Born in Italy, raised by chaos. Every inconvenience makes him boil. 🍝🔥`
 5. Links: Website = tu URL de Cloudflare · X = `https://x.com/RageoliMeme`
-6. Mayhem Mode: **OFF** (supplies 1.000 millones normal, cuenta limpia)
+6. Mayhem Mode: **ON** (decisión del creador para RAGEOLI): el bot oficial de Pump.fun
+   compra/vende al azar durante las primeras 24 h (supply temporal de 2.000 millones;
+   lo no vendido se quema al terminar). Da volumen/movimiento inicial a cambio de
+   volatilidad alta y presión vendedora del propio bot. No sumar compras de varias
+   wallets propias encima: eso sí parece manipulación y queda en cadena.
 7. Initial buy: 0 o una cantidad pequeña declarada. **Create coin** → confirma en tu wallet.
 8. Copia la **mint** de la URL del token (`pump.fun/coin/<MINT>`).
 

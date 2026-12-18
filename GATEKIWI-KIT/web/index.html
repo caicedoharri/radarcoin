@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="GateKiwi — AI said I could fly">
+<meta property="og:description" content="The angriest flightless bird on Solana. Browse memes and make your own — free, no wallet needed.">
+<meta property="og:image" content="./assets/hero-airport.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>GateKiwi • Taller de memes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142331;background:#fff9eb;font:16px/1.45 system-ui,sans-serif}
+header,main,footer{max-width:1040px;margin:auto;padding:20px 5%}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid}strong{font:italic 1000 29px Arial;letter-spacing:-1.6px}strong span{color:#d82c16}
+small,label,.tag,footer{font:bold 12px/1.4 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+main{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%;padding-block:36px}
+canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:6px 6px #142331;border:3px solid;margin-bottom:16px}
+h1{font:1000 clamp(34px,4vw,55px)/.99 Arial;letter-spacing:-2px;margin:12px 0}
+.tag{background:#ffdf62;padding:5px 8px;display:inline-block}p{margin:15px 0}label{display:block;margin-top:16px}
+input,select,button{font:inherit;color:inherit;padding:10px 12px;border:2px solid;border-radius:8px;background:white}input,select{width:100%;margin-top:5px;font:normal 16px system-ui;letter-spacing:normal}
+button,a{cursor:pointer;font-weight:700;color:inherit}button{background:#ffdf62;box-shadow:3px 3px #142331}
+button:active{transform:translate(2px,2px);box-shadow:none}.controls{margin-top:22px}a{font-size:14px}
+footer{border-top:2px dashed #142331}#post{white-space:pre-line;font-size:15px;margin-top:8px;user-select:all}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:28px;padding-block:22px}main>div{max-width:440px;margin:auto}header small{font-size:10px}h1{font-size:38px}}
+.heroimg{display:block;width:100%;height:auto;border-radius:14px;border:3px solid #142331;box-shadow:6px 6px #142331}
+</style>
+<header><strong>Gate<span>Kiwi</span></strong><small>✈ &nbsp; Flight club &nbsp; / &nbsp; 001</small></header>
+<main><figure style="grid-column:1/-1;margin:0"><img class="heroimg" src="./assets/hero-airport.webp" alt="GateKiwi — AI said I could fly" width="1600" height="900"></figure>
+<div><canvas id="card" width="1080" height="1350" aria-label="Vista previa del meme"></canvas>
+<small>Texto para acompañar la imagen</small><p id="post"></p></div>
+<div><span class="tag">Taller de memes</span><h1>Un kiwi pide pista.</h1>
+<p>La IA dice que puede volar. El kiwi se lo cree. Escribe el siguiente intento o prueba una de las dieciocho versiones.</p>
+<div class="row"><label>Idioma del meme<select id="lang"><option>EN</option><option>ES</option><option>IT</option></select></label>
+<label>Intento<select id="number"><option>01 · Alas</option><option>02 · Modo avión</option><option>03 · Equipaje</option><option>04 · Taxi</option><option>05 · Taberna</option><option>06 · Espacio</option></select></label></div>
+<label>GateKiwi<input id="kiwi" maxlength="44"></label>
+<label>Respuesta de la IA<input id="answer" maxlength="44"></label>
+<div class="row controls"><button id="save" disabled>Descargar meme ↓</button><a id="raw" download="GateKiwi.png">Guardar avatar</a></div>
+</div></main>
+<footer><span>GateKiwi &nbsp; / &nbsp; 0 m de altitud</span><span>Funciona sin conexión</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const jokes=[
+[['How do I fly?','Step 1. Spread your wings.','He got stuck on step one. What should he try next?'],
+['Still on the ground.','Turn on airplane mode.','Lost Wi-Fi. Gained zero altitude. Any other ideas?'],
+['Can I board now?','Yes, as carry-on luggage.','First flight booked. Nobody tell him where he’s sitting.'],
+['Try airplane mode.','Now I can’t even call a taxi.','Lost Wi-Fi. Lost the taxi too.'],
+['Hey AI, how do I fly?','Step 1: Spread your wings.','He got stuck on step one.'],
+['Zero gravity. Still no wings.','Gravity was never the problem.','Houston, we have a problem: altitude.']],
+[['¿Cómo hago para volar?','Paso 1. Abre las alas.','Se quedó en el primer paso. ¿Qué debería intentar ahora?'],
+['Sigo en tierra.','Activa el modo avión.','Se quedó sin wifi y a cero metros del suelo. ¿Alguna otra idea?'],
+['¿Ya puedo embarcar?','Sí, como equipaje de mano.','Primer vuelo reservado. Que nadie le diga dónde le toca ir.'],
+['Pon modo avión, dice.','Ahora ni un taxi puedo pedir.','Sin wifi y sin taxi. Altitud: cero.'],
+['Oye IA, ¿cómo vuelo?','Paso 1: abre las alas.','Se quedó en el primer paso.'],
+['Gravedad cero. Alas, tampoco.','La gravedad nunca fue el problema.','Houston, tenemos un problema: la altitud.']],
+[['Come faccio a volare?','Primo passo. Apri le ali.','Si è bloccato al primo passo. Cosa dovrebbe provare adesso?'],
+['Sono ancora a terra.','Attiva la modalità aereo.','Niente più Wi-Fi. Altitudine zero. Altre idee?'],
+['Posso salire a bordo?','Sì, come bagaglio a mano.','Primo volo prenotato. Non ditegli dove ha il posto.'],
+['Modalità aereo, dice.','Ora non posso chiamare nemmeno un taxi.','Niente Wi-Fi. Niente taxi. Altitudine zero.'],
+['Ehi IA, come faccio a volare?','Passo 1: apri le ali.','Bloccato al primo passo.'],
+['Gravità zero. Ali nemmeno.','La gravità non è mai stato il problema.','Houston, abbiamo un problema: l’altitudine.']]
+];
+const art=new Image(), c=$('card'), g=c.getContext('2d');
+function stripe(y,speaker,line,bg,fg){
+ g.fillStyle=bg;g.fillRect(0,y,1080,135);
+ g.fillStyle=fg;g.font='bold 27px monospace';g.fillText(speaker,36,y+37);
+ let size=66;do{g.font='900 '+size+'px Arial';size--}while(g.measureText(line).width>1005&&size>19);
+ g.fillText(line,34,y+107,1005);
+}
+function draw(){
+ if(!art.naturalWidth)return;
+ g.drawImage(art,0,135,1080,1080);
+ stripe(0,'GATEKIWI   /   0'+($('number').selectedIndex+1),$('kiwi').value,'#142331','#fff9eb');
+ stripe(1215,['AI','IA','IA'][$('lang').selectedIndex],$('answer').value,'#ffdf62','#142331');
+}
+const sceneArt=['./GateKiwi.png','./GateKiwi.png','./GateKiwi.png','./assets/scenes/taxi.webp','./assets/scenes/taberna.webp','./assets/scenes/espacio.webp'];
+function preset(){
+ const [a,b,p]=jokes[$('lang').selectedIndex][$('number').selectedIndex];
+ $('kiwi').value=a;$('answer').value=b;$('post').textContent=p;
+ const src=sceneArt[$('number').selectedIndex];
+ if(art.getAttribute('src')!==src){art.src=src;}
+ draw();
+}
+$('lang').onchange=$('number').onchange=preset;
+$('kiwi').oninput=$('answer').oninput=draw;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL();a.download='GateKiwi-'+$('lang').value+'-0'+($('number').selectedIndex+1)+'.png';a.click()};
+art.onload=()=>{draw();$('save').disabled=false};
+art.src=$('raw').href='./GateKiwi.png';preset();
+</script>
+</html>

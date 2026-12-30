@@ -45,6 +45,24 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Port 8010
 
 `Bypass` se aplica únicamente a ese proceso de PowerShell. El servidor escucha en `127.0.0.1` con depuración desactivada.
 
+## Safe Top 10 (Auto-Filter)
+
+En la pantalla principal de Meme Radar, pulsa **Safe Top 10 (Auto-Filter)**. La lista muestra hasta diez resultados, ordenados por el puntaje de riesgo de RugCheck (de menor a mayor), con enlaces a GMGN y Solscan. En consola, ejecuta el mismo escáner con el entorno virtual del proyecto.
+
+```powershell
+.\.venv\Scripts\python.exe .\scanner.py
+```
+
+La consola guarda `safe-top-AAAA-MM-DD.json` y `safe-top-AAAA-MM-DD.csv` en `instance/safe-top`, con fecha UTC. Puedes elegir otra carpeta con `--output-dir`. Un escaneo sin resultados guarda el informe y el CSV con encabezados. El JSON distingue un ranking vacío de un fallo de cobertura.
+
+La búsqueda reúne perfiles, tokens impulsados, comunidades y anuncios de DEX Screener, mints de las listas públicas de RugCheck y búsquedas por tramos de liquidez y valoración de DexPaprika. El JSON indica cuántas mints aportó cada fuente antes de deduplicarlas entre sí. El escaneo puede tardar varios minutos por el límite de consultas públicas de RugCheck. [DEX Screener](https://docs.dexscreener.com/api/reference) · [RugCheck](https://fluxrpc.com/docs/rugcheck/getting-started) · [DexPaprika](https://docs.dexpaprika.com/tutorials/token-screener)
+
+Para cada candidato toma el pool de mayor liquidez que DEX Screener informa con la mint como activo base. Exige liquidez superior a 30.000 USD, capitalización informada de 60.000 a 2.000.000 USD, más de una hora desde la creación del pool y una razón de volumen de 24 horas a liquidez inferior a 40. [Referencia de DEX Screener](https://docs.dexscreener.com/api/reference)
+
+RugCheck debe indicar que al menos el 99% de la liquidez del mismo pool está bloqueada o quemada. El filtro exige menos del 5% de suministro asociado a redes detectadas, hasta cinco cuentas vinculadas activas y ninguna alerta `danger`. La detección de redes se limita a las señales y a la cobertura de RugCheck. [Informe de RugCheck](https://fluxrpc.com/docs/rugcheck/getTokenReport) · [Detección de insiders](https://fluxrpc.com/docs/rugcheck/insider-trading-detection)
+
+El RPC público de Solana confirma las autoridades de emisión y congelación revocadas. Para pasar el límite de concentración, las cuentas del censo deben sumar el suministro leído en cadena y los diez mayores propietarios deben reunir menos del 20%. Se incluyen los propietarios de cuentas de pools. Los Token-2022 pasan esta comprobación solo si sus extensiones de mint son compatibles con el análisis. Si el RPC no permite completar el censo, el candidato queda fuera. El escáner funciona con APIs públicas, sin claves ni conexión de billetera. [Solana RPC](https://solana.com/developers/docs/rpc/http/getprogramaccounts) · [Extensiones de Solana](https://solana.com/developers/docs/tokens/extensions)
+
 ## Configuración
 
 Edita `.env` y reinicia la aplicación. Cada línea activa contiene un par literal `NOMBRE=valor`. Los comentarios ocupan líneas completas. Las variables ya definidas en PowerShell tienen prioridad.
@@ -144,7 +162,7 @@ Las pruebas automatizadas usan fixtures o dobles locales. `pytest.ini` guarda lo
 
 ### Verificación de la entrega
 
-- Windows x64, Python 3.12.14, 146 pruebas de pytest superadas y dependencias consistentes con `pip check`.
+- Windows x64, Python 3.12.14, 176 pruebas de pytest superadas y dependencias consistentes con `pip check`.
 - Inicio y demo comprobados en Edge en tamaños de escritorio y móvil. Por HTTP local se verificaron informes, historial SQLite y exportaciones JSON y CSV.
 - Consultas de solo lectura a BONK y USDC en Solana mainnet el 26 de noviembre de 2026. Se obtuvieron la mint, autoridades, suministro y metadatos de cadena. La RPC pública aplicó límites y el RPC alternativo bloqueó la consulta de cuentas grandes. Los informes mostraron la concentración como no disponible. El cálculo exacto y las señales se comprobaron con fixtures.
 - Ollama local con Mistral respondió con un resumen válido sobre métricas de prueba. También se comprobó el resumen determinista tras un tiempo de espera.

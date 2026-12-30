@@ -2,11 +2,14 @@
 
 import math
 import re
+from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 from itertools import islice
 from urllib.parse import urlsplit
+
+from solders.pubkey import Pubkey
 
 from app.model import decimal_text, metric, parse_mint, utc_now
 from app.services.http import HttpError
@@ -297,6 +300,51 @@ class Solana:
             "getTransaction", signature, with_context=False,
             encoding="jsonParsed", maxSupportedTransactionVersion=0,
         )
+
+    def mint_accounts(self, mints):
+        value, _ = self._rpc("getMultipleAccounts", mints, encoding="jsonParsed")
+        if not isinstance(value, list) or len(value) != len(mints):
+            raise SolanaError("invalid_response", "El RPC devolvió un lote de cuentas inesperado.")
+        return value
+
+    def holder_balances(self, mint, program, supply):
+        mint_bytes = bytes(Pubkey.from_string(mint))
+        state_filter = {"dataSize": 165} if program == SPL_TOKEN_PROGRAM else "tokenAccountState"
+        entries, _ = self._rpc(
+            PROGRAM_ACCOUNTS, program, encoding="base64", withContext=True,
+            filters=[{"memcmp": {"offset": 0, "bytes": mint}}, state_filter],
+            dataSlice={"offset": 0, "length": 72},
+        )
+        invalid = "El RPC devolvió un censo de cuentas inválido o incompleto."
+        if not isinstance(entries, list):
+            raise SolanaError("invalid_response", invalid)
+
+        balances = {}
+        accounts = set()
+        for entry in entries:
+            try:
+                address = _address(entry["pubkey"])
+                account = entry["account"]
+                data = account["data"]
+                if not isinstance(data, list) or len(data) != 2:
+                    raise ValueError
+                encoded, encoding = data
+                if (address is None or address in accounts or account["owner"] != program
+                        or encoding != "base64" or not isinstance(encoded, str) or len(encoded) != 96):
+                    raise ValueError
+                raw = b64decode(encoded, validate=True)
+                if len(raw) != 72 or raw[:32] != mint_bytes:
+                    raise ValueError
+            except (KeyError, TypeError, ValueError):
+                raise SolanaError("invalid_response", invalid) from None
+            accounts.add(address)
+            # The SPL account prefix is mint (32), owner (32), and raw balance (u64 LE).
+            owner = raw[32:64]
+            balance = int.from_bytes(raw[64:72], "little")
+            balances[owner] = balances.get(owner, 0) + balance
+        if sum(balances.values()) != supply:
+            raise SolanaError("invalid_response", invalid)
+        return balances.values()
 
     def _wallet_sol(self, address):
         try:

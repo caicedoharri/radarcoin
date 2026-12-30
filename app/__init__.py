@@ -9,6 +9,7 @@ from .access_routes import access_bp
 from .analysis import Analyzer
 from .config import secrets_from_rpc, settings
 from .routes import csrf_token, index_page, main
+from .services.scanner import SafeScanner
 
 
 def create_app(overrides=None):
@@ -28,6 +29,7 @@ def create_app(overrides=None):
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
     app.json.sort_keys = False
     app.extensions["analyzer"] = Analyzer(app.config)
+    app.extensions["safe_scanner"] = SafeScanner()
     app.extensions["rpc_secrets"] = secrets_from_rpc(app.config["SOLANA_RPC_URL"])
     db.init_app(app)
     app.jinja_env.globals["csrf_token"] = csrf_token

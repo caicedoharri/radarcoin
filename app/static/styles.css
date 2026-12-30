@@ -312,6 +312,17 @@ meter::-moz-meter-bar { background: var(--accent); border-radius: 99px; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .85rem; }
 .section-heading h2 { margin: 0; }
 .section-heading p { margin: .45rem 0 0; }
+.safe-scan-heading { align-items: center; }
+.safe-scan-heading .button:disabled { cursor: wait; opacity: .65; }
+.safe-scan-status { margin: 0; color: var(--muted); font-size: .9rem; }
+.safe-scan-status.error { color: var(--red); }
+.safe-scan-notes { margin: .5rem 0 0; padding-inline-start: 1.15rem; }
+.safe-scan-table { margin-top: .75rem; }
+.safe-scan-table caption { padding-bottom: .45rem; text-align: left; }
+.safe-scan-table tbody th { overflow-wrap: anywhere; }
+.safe-scan-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.safe-scan-table small { display: block; font-weight: 400; }
+.safe-scan-table td a { display: block; }
 .pool-note { font-size: .91rem; }
 .account-source .badge { margin-inline-start: .4em; }
 .signals, .evidence-list, .notes-panel ul { margin: 0; }

@@ -34,41 +34,6 @@
   </section>
 </div>
 
-<section class="panel section-panel" id="safe-scan" aria-labelledby="safe-scan-title"
-    data-scan-url="{{ url_for('main.safe_top') }}">
-  <div class="section-heading safe-scan-heading">
-    <div>
-      <h2 id="safe-scan-title">Escáner de Solana</h2>
-      <p class="muted">Busca candidatos en varias fuentes públicas y verifica cada resultado en solo lectura.</p>
-    </div>
-    <button class="button secondary" type="button" aria-controls="safe-scan-results" disabled>Safe Top 10 (Auto-Filter)</button>
-  </div>
-  <noscript><p class="field-hint">Activa JavaScript para ejecutar el escáner desde esta vista.</p></noscript>
-  <p class="safe-scan-status" role="status"></p>
-  <div id="safe-scan-results" aria-busy="false">
-    <ul class="safe-scan-notes fine-print" hidden></ul>
-    <div class="table-wrap" role="region" aria-label="Tokens que pasan los filtros de seguridad" tabindex="0" hidden>
-      <table class="safe-scan-table">
-        <caption class="fine-print">Puntaje de riesgo de RugCheck. Un valor menor indica menos riesgo según el informe.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Token</th>
-            <th scope="col">Riesgo</th>
-            <th scope="col">Liquidez</th>
-            <th scope="col">Cap. de mercado</th>
-            <th scope="col">Top 10 holders</th>
-            <th scope="col">LP bloqueada / quemada</th>
-            <th scope="col">Billeteras vinculadas</th>
-            <th scope="col">Enlaces</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-<script src="{{ url_for('static', filename='safe-scan.js') }}" defer></script>
-
 <section class="source-strip" aria-labelledby="sources-title">
   <h2 id="sources-title">Fuentes configuradas</h2>
   <ul class="source-list">

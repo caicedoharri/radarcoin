@@ -305,66 +305,6 @@ def test_scanner_uses_owner_balances_across_accounts_and_requires_full_supply_co
     assert report["skipped_unverified"] == 1
 
 
-@pytest.fixture
-def client(tmp_path):
-    app = create_app({
-        "TESTING": True,
-        "DATABASE": str(tmp_path / "scanner.sqlite3"),
-        "SOLANA_RPC_URL": PRIVATE_RPC,
-    })
-    app.extensions["safe_scanner"].rug_interval = 0
-    return app.test_client()
-
-
-def test_scanner_page_does_not_query_providers_on_load(client, monkeypatch):
-    def unexpected(*args, **kwargs):
-        pytest.fail("Cargar la página no debe consultar proveedores externos.")
-
-    monkeypatch.setattr(JsonHttp, "request_json", unexpected)
-    page = client.get("/")
-    assert page.status_code == 200
-    assert b"Safe Top 10 (Auto-Filter)" in page.data
-
-
-def test_scanner_endpoint_uses_only_public_reads_without_wallet_or_api_key(client, monkeypatch):
-    providers = PublicProviders()
-    mint, = providers.mints
-    providers.pairs[mint] = pair(
-        mint, providers.pairs[mint]["pairAddress"], created=datetime.now(timezone.utc) - timedelta(hours=2),
-    )
-
-    def request_json(_client, method, url, **kwargs):
-        return providers.request_json(method, url, **kwargs)
-
-    monkeypatch.setattr(JsonHttp, "request_json", request_json)
-    response = client.get("/api/safe-top")
-    assert response.status_code == 200
-    assert response.headers["Cache-Control"] == "no-store"
-    assert response.json["tokens"][0]["mint"] == mint
-    assert providers.rpc_reads == [mint]
-    assert providers.census_reads == [mint]
-    assert "private-test-key" not in response.get_data(as_text=True)
-
-
-def test_scanner_endpoint_returns_json_when_discovery_unavailable(client, monkeypatch):
-    attempted_hosts = set()
-
-    def failed(_http, method, url, **kwargs):
-        assert method == "GET"
-        attempted_hosts.add(urlsplit(url).hostname)
-        raise HttpError("upstream")
-
-    monkeypatch.setattr(JsonHttp, "request_json", failed)
-    response = client.get("/api/safe-top")
-    assert attempted_hosts == DISCOVERY_HOSTS
-    assert response.status_code == 503
-    assert response.is_json
-    assert response.json["tokens"] == []
-    assert response.json["discovery"] == {"DEX Screener": 0, "RugCheck": 0, "DexPaprika": 0}
-    assert response.json["warnings"]
-    assert "private-test-key" not in response.get_data(as_text=True)
-
-
 def test_scanner_cli_exports_json_and_spreadsheet_safe_csv(tmp_path, monkeypatch):
     import scanner
     from app.services.scanner import SafeScanner

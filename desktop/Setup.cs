@@ -14,8 +14,8 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("RadarCoin — radarcoin.app")]
 [assembly: AssemblyDescription("MEME RADAR installer for Windows (radarcoin.app)")]
 [assembly: AssemblyCopyright("Copyright © 2026 RadarCoin")]
-[assembly: AssemblyVersion("1.2.5.0")]
-[assembly: AssemblyFileVersion("1.2.5.0")]
+[assembly: AssemblyVersion("1.2.6.0")]
+[assembly: AssemblyFileVersion("1.2.6.0")]
 
 internal sealed class Installer
 {

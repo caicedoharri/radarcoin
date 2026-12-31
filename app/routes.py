@@ -59,11 +59,6 @@ def index():
     return index_page()
 
 
-@main.get("/api/safe-top")
-def safe_top():
-    result = current_app.extensions["safe_scanner"].scan()
-    return jsonify(result), 200 if result["available"] else 503
-
 
 @main.post("/analizar")
 def analyze():

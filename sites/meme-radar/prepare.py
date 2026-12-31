@@ -11,7 +11,7 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parents[1]
 BUILD = SITE / "dist"
 BRAND = ROOT / "assets" / "brand"
-VERSION = "1.2.5"
+VERSION = "1.2.6"
 
 # Bloqueo de distribución por contenido. El nombre del archivo no identifica la compilación.
 # Mantener la lista fuera de dist y documentar la resolución antes de retirar una entrada.
